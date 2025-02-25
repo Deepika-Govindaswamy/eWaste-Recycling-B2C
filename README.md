@@ -1,4 +1,4 @@
-|----Group Members-----|
+|     Group Members    |
 |----------------------| 
 | Deepika Govindaswamy |
 |     Beining Guo      |
@@ -6,5 +6,4 @@
 |      Yiming Li       |
 |     Wenshan Yan      |
 |      Wenhu Yang      |
-|     Ziteng Zhao      |
-|----------------------| 
+|     Ziteng Zhao      | 
