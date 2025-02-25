@@ -1,4 +1,4 @@
-     Group Members
+|----Group Members-----|
 |----------------------| 
 | Deepika Govindaswamy |
 |     Beining Guo      |
