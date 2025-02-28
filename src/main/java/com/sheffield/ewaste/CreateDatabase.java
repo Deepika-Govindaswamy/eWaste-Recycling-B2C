@@ -8,7 +8,7 @@ import java.sql.Statement;
 public class CreateDatabase {
     //数据库地址
     private String URL =
-            "jdbc:mysql://localhost:3306/eWasteDB?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowMultiQueries=true&serverTimezone=UTC";
+            "jdbc:mysql://localhost:3306/eWasteDB?useUnicode=true&characterEncoding=UTF-8&useSSL=false&allowMultiQueries=true&serverTimezone=UTC&allowPublicKeyRetrieval=true";
     //数据库用户名
     private String USER = "root";
     //数据库密码
