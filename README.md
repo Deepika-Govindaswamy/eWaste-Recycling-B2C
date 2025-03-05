@@ -13,13 +13,13 @@
 
 
 ## 1. Technology Stack
-- **Backend**: Java, Spring Boot, Spring MVC, Spring Security (JWT pending)
-- **Database**: MySQL, Redis (pending), Flyway (pending)
+- **Backend**: Java, Spring Boot, Spring MVC, Spring Security (JWT to be determined)
+- **Database**: MySQL, Redis (to be determined), Flyway (to be determined)
 - **Frontend**: Vue 3, Axios
 - **Payment**: PayPal & Stripe (Sandbox mode)
 - **Logging**: Logback
 - **API Documentation**: Swagger/Postman
-- **Others**: GitLab, Docker (pending)
+- **Others**: GitLab, Docker (to be determined)
 
 ## II. Functional Requirements
 
