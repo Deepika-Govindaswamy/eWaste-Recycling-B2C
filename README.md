@@ -9,7 +9,7 @@
 |     Ziteng Zhao      | 
 
 # eWaste Recycling and Data Processing System - Development Plan 
-**2025/03/05 JIALIN Li**
+**2025/03/05 JIALIN LI**
 
 
 ## 1. Technology Stack
