@@ -37,9 +37,6 @@ public class DeviceOwnerController {
         List<DeviceEntity> devices = deviceRepository.findByDeviceOwner_DeviceOwnerId(deviceOwnerId);
         return devices.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(devices);
     }
-
-
-
 }
 
 
