@@ -42,11 +42,12 @@ public class StaffController {
     @GetMapping("/all-device-owners")
     public ResponseEntity<List<DeviceOwnerEntity>> fetchAllDeviceOwner(Pageable pageable){
         //desc for default better change to SortOr, to add a default option when there is no sort way
+        //deviceOwnerId should be same as its entity
         Page<DeviceOwnerEntity> page = deviceOwnerRepository.findAll(
                 PageRequest.of(
                         pageable.getPageNumber(),
                         pageable.getPageSize(),
-                        pageable.getSortOr(Sort.by(Sort.Direction.DESC, "id"))
+                        pageable.getSortOr(Sort.by(Sort.Direction.DESC, "deviceOwnerId"))
                 )
         );
         //return the location of the get
