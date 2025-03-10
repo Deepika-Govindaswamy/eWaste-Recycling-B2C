@@ -4,6 +4,9 @@ import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 
 @Getter
 @Setter
@@ -11,7 +14,7 @@ import lombok.Setter;
 public class DeviceEntity {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Integer deviceId;
 
     private String deviceName;
@@ -22,7 +25,9 @@ public class DeviceEntity {
 
     private String deviceBrand;
 
-    private String deviceStatus;
+    @CreationTimestamp
+    @Column(updatable = false, insertable = false, name = "device-crestion-time")
+    private LocalDateTime createdAt;
 
     @ManyToOne
     @JoinColumn(name = "device_owner_id", nullable = false)

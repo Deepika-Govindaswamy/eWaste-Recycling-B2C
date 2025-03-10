@@ -3,6 +3,9 @@ package com.sheffield.ewaste.Entities;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;
+import org.hibernate.annotations.CreationTimestamp;
+
+import java.time.LocalDateTime;
 import java.util.List;
 
 @Getter
@@ -12,7 +15,7 @@ import java.util.List;
 public class DeviceOwnerEntity {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue (strategy = GenerationType.IDENTITY)
     private Integer deviceOwnerId;
 
     private String firstName;
@@ -24,6 +27,10 @@ public class DeviceOwnerEntity {
     private String password;
 
     private String email;
+
+    @CreationTimestamp
+    @Column(updatable = false, insertable = false, name = "time-of-creation")
+    private LocalDateTime createdUserAt;
 
     @OneToMany(mappedBy = "deviceOwner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
     private List<DeviceEntity> devices;
