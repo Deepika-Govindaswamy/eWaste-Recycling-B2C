@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.Entities;
+package com.sheffield.ewaste.staff;
 
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;

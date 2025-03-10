@@ -1,14 +1,11 @@
-package com.sheffield.ewaste.Controllers;
+package com.sheffield.ewaste.DeviceOwner;
 
-import com.sheffield.ewaste.Entities.DeviceEntity;
-import com.sheffield.ewaste.Entities.DeviceOwnerEntity;
-import com.sheffield.ewaste.Repositories.DeviceOwnerRepository;
-import com.sheffield.ewaste.Repositories.DeviceRepository;
+import com.sheffield.ewaste.ElectronicDevice.DeviceEntity;
+import com.sheffield.ewaste.ElectronicDevice.DeviceRepository;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping ("/devOwner")

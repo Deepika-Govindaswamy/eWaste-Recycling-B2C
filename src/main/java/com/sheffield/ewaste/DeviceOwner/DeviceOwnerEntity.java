@@ -1,5 +1,6 @@
-package com.sheffield.ewaste.Entities;
+package com.sheffield.ewaste.DeviceOwner;
 
+import com.sheffield.ewaste.ElectronicDevice.DeviceEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

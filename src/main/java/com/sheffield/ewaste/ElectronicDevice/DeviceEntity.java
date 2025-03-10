@@ -1,6 +1,7 @@
-package com.sheffield.ewaste.Entities;
+package com.sheffield.ewaste.ElectronicDevice;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.Setter;

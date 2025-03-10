@@ -1,8 +1,6 @@
 package com.sheffield.ewaste.staff;
 
 
-import com.sheffield.ewaste.Entities.DeviceEntity;
-import com.sheffield.ewaste.Entities.StaffEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 /**

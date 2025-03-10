@@ -1,7 +1,7 @@
 package com.sheffield.ewaste.staff;
 
-import com.sheffield.ewaste.Entities.DeviceOwnerEntity;
-import com.sheffield.ewaste.Repositories.DeviceOwnerRepository;
+import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
+import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
