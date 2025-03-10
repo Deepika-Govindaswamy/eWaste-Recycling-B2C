@@ -10,9 +10,6 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
-import java.nio.file.FileSystems;
-import java.nio.file.Path;
-import java.util.Base64;
 
 @Service
 public class QRCodeService {
@@ -28,13 +25,5 @@ public class QRCodeService {
         MatrixToImageWriter.writeToStream(bitMatrix, "PNG", outputStream);
 
         return outputStream.toByteArray();
-    }
-
-
-    public void generateQRCodeImage(String data, String filePath) throws WriterException, IOException {
-        QRCodeWriter qrCodeWriter = new QRCodeWriter();
-        BitMatrix bitMatrix = qrCodeWriter.encode(data, BarcodeFormat.QR_CODE, WIDTH, HEIGHT);
-        Path path = FileSystems.getDefault().getPath(filePath);
-        MatrixToImageWriter.writeToPath(bitMatrix, "PNG", path);
     }
 }
