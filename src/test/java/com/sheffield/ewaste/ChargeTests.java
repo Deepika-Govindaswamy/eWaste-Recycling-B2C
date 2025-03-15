@@ -1,19 +1,23 @@
 package com.sheffield.ewaste;
 
-import com.sheffield.ewaste.DeviceOwner.PaymentIntegrataion.CreateCharge;
+import com.sheffield.ewaste.payment.ChargeService;
 import com.stripe.model.Charge;
-import com.stripe.param.ChargeCreateParams;
 import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.TestPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-public class CreateChargeTests {
-    private CreateCharge createCharge;
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
+
+public class ChargeTests {
+    @Autowired
+    private ChargeService chargeService;
 
     @Test
     void testAPI() throws Exception {
-        createCharge = new CreateCharge();
-        Charge charge = createCharge.chargeCreditCard("tok_visa",10);
+        Charge charge = chargeService.chargeCreditCard("tok_visa",10);
 
         assertThat(charge.getPaid()).isTrue(); // payment status
         assertThat(charge.getStatus()).isEqualTo("succeeded"); // charge status

@@ -1,7 +1,9 @@
 package com.sheffield.ewaste.DeviceOwner;
 
+import com.google.api.services.customsearch.v1.CustomSearchAPIRequest;
 import com.sheffield.ewaste.ElectronicDevice.DeviceEntity;
 import com.sheffield.ewaste.ElectronicDevice.DeviceRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -33,16 +35,6 @@ public class DeviceOwnerController {
     public ResponseEntity<List<DeviceEntity>> viewDeviceStatus(@RequestParam("deviceOwnerId") Integer deviceOwnerId) {
         List<DeviceEntity> devices = deviceRepository.findByDeviceOwner_DeviceOwnerId(deviceOwnerId);
         return devices.isEmpty() ? ResponseEntity.notFound().build() : ResponseEntity.ok(devices);
-    }
-
-    /**
-     * the url and what entity what field will return is still to be determined, so I put string here
-     * @return a suggestion about rare devices
-     */
-    @GetMapping("/device_form/rare")
-    public String DeviceRareMessage(){
-        String rareMessage = "You can sell you rare devices in below list (list to be determined)";
-        return rareMessage;
     }
 }
 
