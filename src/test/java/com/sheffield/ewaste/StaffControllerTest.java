@@ -35,8 +35,7 @@ public class StaffControllerTest {
     @Test
     void shouldReturnASortedDeviceOwnerList(){
         /**
-         * 06032025
-         * failed because mysql configure
+         * test connection
          */
         ResponseEntity<String> response = restTemplate.getForEntity("/staff/all-device-owners",String.class);
         assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
