@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 @Service
-public class StaffManagement {
+public class StaffManagementService {
 
     private final StaffRepository staffRepository;
     private final AdminRepository adminRepository;
@@ -19,7 +19,7 @@ public class StaffManagement {
      * @param adminRepository repository for Admin entity operations
      */
     @Autowired
-    public StaffManagement(StaffRepository staffRepository, AdminRepository adminRepository) {
+    public StaffManagementService(StaffRepository staffRepository, AdminRepository adminRepository) {
         this.staffRepository = staffRepository;
         this.adminRepository = adminRepository;
     }
@@ -173,6 +173,72 @@ public class StaffManagement {
 
         return result;
     }
+
+    /**
+     * Update staff permissions
+     * @param adminId
+     * @param staffId the ID of the staff to update
+     * @return the updated StaffEntity if successful, null otherwise
+     */
+     @Transactional
+     public StaffEntity updateUserManagement(String adminId, String staffId, Boolean userManagement) {
+         if (validateAdmin(adminId) == null) {
+             return null;
+         }
+
+         StaffEntity staff = staffRepository.findById(staffId).orElse(null);
+         if (staff == null) {
+             return null;
+         }
+
+         staff.setUserManagement(userManagement);
+         return staffRepository.save(staff);
+     }
+
+     @Transactional
+     public StaffEntity updateDeviceManagement(String adminId, String staffId, Boolean deviceManagement) {
+         if (validateAdmin(adminId) == null) {
+             return null;
+         }
+
+         StaffEntity staff = staffRepository.findById(staffId).orElse(null);
+         if (staff == null) {
+             return null;
+         }
+
+         staff.setDeviceManagement(deviceManagement);
+         return staffRepository.save(staff);
+     }
+
+     @Transactional
+     public StaffEntity updateOrderManagement(String adminId, String staffId, Boolean orderManagement) {
+         if (validateAdmin(adminId) == null) {
+             return null;
+         }
+
+         StaffEntity staff = staffRepository.findById(staffId).orElse(null);
+         if (staff == null) {
+             return null;
+         }
+
+         staff.setOrderManagement(orderManagement);
+         return staffRepository.save(staff);
+     }
+
+     @Transactional
+     public StaffEntity updatePageManagement(String adminId, String staffId, Boolean pageManagement) {
+         if (validateAdmin(adminId) == null) {
+             return null;
+         }
+
+         StaffEntity staff = staffRepository.findById(staffId).orElse(null);
+         if (staff == null) {
+             return null;
+         }
+
+         staff.setPageManagement(pageManagement);
+         return staffRepository.save(staff);
+     }
 
 
 }
