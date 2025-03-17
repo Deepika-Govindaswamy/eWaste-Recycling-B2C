@@ -1,0 +1,57 @@
+package com.sheffield.ewaste.DeviceOwner;
+
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.google.zxing.WriterException;
+import com.sheffield.ewaste.ElectronicDevice.DeviceEntity;
+import com.sheffield.ewaste.ElectronicDevice.DeviceRepository;
+import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.bind.annotation.RestController;
+import com.fasterxml.jackson.databind.SerializationFeature;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.*;
+
+@RestController
+@RequiredArgsConstructor
+public class QRCodeController {
+
+    private final QRCodeService qrCodeService;
+    private final DeviceRepository deviceRepository;
+
+    @GetMapping("/generate-qr")
+    public ResponseEntity<byte[]> generateQRCode(@RequestParam Integer deviceOwnerId, String refferalCharges) throws WriterException, IOException {
+
+        Optional<DeviceEntity> deviceOwnerDetails = deviceRepository.findById(deviceOwnerId);
+
+        if (deviceOwnerDetails.isEmpty()) {
+            return ResponseEntity.notFound().build();
+        }
+
+        Map<String, String> qrcodeDataMap = new HashMap<>();
+
+        qrcodeDataMap.put("Device Name: ",deviceOwnerDetails.get().getDeviceName());
+        qrcodeDataMap.put("Device Type: ",deviceOwnerDetails.get().getDeviceType());
+        qrcodeDataMap.put("Device Model: ",deviceOwnerDetails.get().getDeviceBrand());
+        qrcodeDataMap.put("Coupon Link: ", "https://www.dominos.co.uk/blog/vouchers/");
+        qrcodeDataMap.put("Refferal Charges: ", refferalCharges);
+
+        ObjectMapper objectMapper = new ObjectMapper();
+        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+
+        String qrcodeDataString = objectMapper.writeValueAsString(qrcodeDataMap);
+
+        byte[] qrCodeImage = qrCodeService.generateQRCode(qrcodeDataString);
+
+        return ResponseEntity.ok()
+                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
+                .contentType(MediaType.IMAGE_PNG)
+                .body(qrCodeImage);
+    }
+
+}
