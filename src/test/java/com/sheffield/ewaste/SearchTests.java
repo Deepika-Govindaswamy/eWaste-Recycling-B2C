@@ -9,6 +9,8 @@ import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
+import java.net.URI;
+
 /**
  * the property configure should copy to test environment or do like this, the mistake kill one hour of mine :-(
  * @TestPropertySource(properties = {
@@ -18,7 +20,7 @@ import org.springframework.http.ResponseEntity;
  * })
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class GoogleSearchTests {
+public class SearchTests {
     @Autowired
     TestRestTemplate restTemplate;
 
@@ -39,9 +41,7 @@ public class GoogleSearchTests {
 
     @Test
     void shouldReturnExceptingValueList(){
-        ResponseEntity<String> createResponse = restTemplate.getForEntity("/device_suggestion/value/current", String.class);
+        ResponseEntity<String> createResponse = restTemplate.getForEntity("/device_suggestion/value/current?deviceName=iPhone15secondhand", String.class);
         Assertions.assertThat(createResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
-
-        System.out.println(createResponse.getHeaders().getLocation().getPath());
     }
 }

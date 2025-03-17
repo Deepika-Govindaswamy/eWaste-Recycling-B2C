@@ -10,7 +10,7 @@ import java.net.URLEncoder;
  * tell Spring boot this is a service layer
  */
 @Service
-public class GoogleSearchService {
+public class SearchService {
     /**
      * api key
      */

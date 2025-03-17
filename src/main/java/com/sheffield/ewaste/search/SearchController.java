@@ -18,13 +18,13 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/device_suggestion")
 public class SearchController {
     @Autowired
-    private GoogleSearchService googleSearchService;
+    private SearchService searchService;
 
     /**
      * the url and what entity what field will return is still to be determined, so I put string here
      * @return a suggestion about rare devices
      */
-    @GetMapping("value/rare")
+    @GetMapping("/value/rare")
     public String deviceRareMessage(){
         String rareMessage = "You can sell you rare devices in below list (list to be determined)";
         return rareMessage;
@@ -38,7 +38,7 @@ public class SearchController {
     @GetMapping("/value/current")
     public ResponseEntity<String> searchDevices(@RequestParam("deviceName") String deviceName) {
         try{
-            return ResponseEntity.ok(googleSearchService.search(deviceName));
+            return ResponseEntity.ok(searchService.search(deviceName));
         } catch (Exception e) {
             return ResponseEntity.notFound().build();
         }
