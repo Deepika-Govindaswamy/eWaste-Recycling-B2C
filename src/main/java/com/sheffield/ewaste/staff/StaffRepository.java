@@ -12,4 +12,4 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * JpaRepository is a powerful interface provided by Spring Data JPA
  * It extends PagingAndSortingRepository & CrudRepository, so I do not need extends PagingAndSortingRepository again
  */
-public interface StaffRepository extends JpaRepository<StaffEntity, Integer> { }
+public interface StaffRepository extends JpaRepository<StaffEntity, String> { }
