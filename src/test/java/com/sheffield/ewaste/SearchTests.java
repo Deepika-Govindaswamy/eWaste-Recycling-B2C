@@ -1,15 +1,18 @@
 package com.sheffield.ewaste;
 
 
+import com.sheffield.ewaste.device_value.SearchResult;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.test.web.client.TestRestTemplate;
+import org.springframework.core.ParameterizedTypeReference;
+import org.springframework.http.HttpMethod;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 
-import java.net.URI;
+import java.util.List;
 
 /**
  * the property configure should copy to test environment or do like this, the mistake kill one hour of mine :-(
@@ -41,7 +44,19 @@ public class SearchTests {
 
     @Test
     void shouldReturnExceptingValueList(){
-        ResponseEntity<String> createResponse = restTemplate.getForEntity("/device_suggestion/value/current?deviceName=iPhone15secondhand", String.class);
-        Assertions.assertThat(createResponse.getStatusCode()).isEqualTo(HttpStatus.OK);
+        String url = "/device_suggestion/value/current?deviceName=iPhone15secondhand";
+        ResponseEntity<List<SearchResult>> response = restTemplate
+                //refer the type is List<SearchResult>
+                .exchange(
+                        url,
+                        HttpMethod.GET,
+                        null,
+                        //used to retain type information when run
+                        new ParameterizedTypeReference<List<SearchResult>>() {}
+                );
+
+        System.out.println(response.getBody());
+
+        Assertions.assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
     }
 }

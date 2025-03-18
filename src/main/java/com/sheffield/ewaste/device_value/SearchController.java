@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.search;
+package com.sheffield.ewaste.device_value;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -7,9 +7,11 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 /**
- * Device value, forgive me, it is so hard to avoid identity or class and give it a new relevant name can indicate the
- * device is current/rare/recycle/unknown :->
+ * Device value, indicate the
+ * device is current/rare/recycle/unknown
  *
  * The class is a controller to handle different value of device and return suggestion, for instance,
  * the current device can return a list of expecting value
@@ -36,10 +38,17 @@ public class SearchController {
      * @return list of result
      */
     @GetMapping("/value/current")
-    public ResponseEntity<String> searchDevices(@RequestParam("deviceName") String deviceName) {
+    public ResponseEntity<List<SearchResult>> searchDevices(@RequestParam("deviceName") String deviceName) {
         try{
+            if(searchService.search(deviceName).isEmpty()){
+                return ResponseEntity.notFound().build();
+            }
+
             return ResponseEntity.ok(searchService.search(deviceName));
         } catch (Exception e) {
+            /**404
+             *
+             */
             return ResponseEntity.notFound().build();
         }
     }
