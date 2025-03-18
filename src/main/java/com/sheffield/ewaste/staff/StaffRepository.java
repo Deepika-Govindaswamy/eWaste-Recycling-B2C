@@ -3,6 +3,8 @@ package com.sheffield.ewaste.staff;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
+import java.util.Optional;
+
 /**
  * YimingLi 06/03/2025
  * staff repository to operate data
@@ -12,4 +14,6 @@ import org.springframework.data.jpa.repository.JpaRepository;
  * JpaRepository is a powerful interface provided by Spring Data JPA
  * It extends PagingAndSortingRepository & CrudRepository, so I do not need extends PagingAndSortingRepository again
  */
-public interface StaffRepository extends JpaRepository<StaffEntity, String> { }
+public interface StaffRepository extends JpaRepository<StaffEntity, String> {
+    Optional<StaffEntity> findByName(String name);
+}

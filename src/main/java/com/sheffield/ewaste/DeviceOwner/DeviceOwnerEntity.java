@@ -29,6 +29,8 @@ public class DeviceOwnerEntity {
 
     private String email;
 
+    private Boolean state = true;
+
     @CreationTimestamp
     @Column(updatable = false, insertable = false, name = "time-of-creation")
     private LocalDateTime createdUserAt;
