@@ -24,12 +24,11 @@ public class StaffManagementController {
      * Create new staff
      */
     @PostMapping("/create")
-    public ResponseEntity<?> createStaff(@RequestBody Map<String, String> requestBody) {
+    public ResponseEntity<String> createStaff(@RequestParam String adminId, @RequestBody StaffEntity staff) {
         // Get parameters from request body
-        String adminId = requestBody.get("adminId");
-        String staffId = requestBody.get("staffId");
-        String name = requestBody.get("name");
-        String password = requestBody.get("password");
+        String staffId = staff.getId();
+        String name = staff.getName();
+        String password = staff.getPassword();
         
         // Check required fields
         if (adminId == null || staffId == null || name == null || password == null) {
@@ -42,18 +41,15 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("The admin does not exist or has no permission.");
         }
         
-        return ResponseEntity.status(HttpStatus.CREATED).body(newStaff);
+        return ResponseEntity.ok("Staff created successfully");
     }
 
     /**
      * Delete the account of staff
      */
     @DeleteMapping("/delete")
-    public ResponseEntity<?> deleteStaff(@RequestBody Map<String, String> requestBody) {
+    public ResponseEntity<String> deleteStaff(@RequestParam String adminId, @RequestParam String staffId) {
 
-        String adminId = requestBody.get("adminId");
-        String staffId = requestBody.get("staffId");
-        
         if (adminId == null || staffId == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
         }
@@ -70,11 +66,8 @@ public class StaffManagementController {
     /**
      * Block the account of staff
      */
-    @PutMapping("/block")
-    public ResponseEntity<?> blockStaff(@RequestBody Map<String, String> requestBody) {
-
-        String adminId = requestBody.get("adminId");
-        String staffId = requestBody.get("staffId");
+    @PatchMapping("/block")
+    public ResponseEntity<String> blockStaff(@RequestParam String adminId, @RequestParam String staffId) {
 
         if (adminId == null || staffId == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -86,17 +79,14 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("The admin does not exist or has no permission or staff does not exist");
         }
         
-        return ResponseEntity.ok(blockedStaff);
+        return ResponseEntity.ok("The staff is blocked successfully");
     }
 
     /**
      * Unblock the account of staff
      */
-    @PutMapping("/unblock")
-    public ResponseEntity<?> unblockStaff(@RequestBody Map<String, String> requestBody) {
-
-        String adminId = requestBody.get("adminId");
-        String staffId = requestBody.get("staffId");
+    @PatchMapping("/unblock")
+    public ResponseEntity<String> unblockStaff(@RequestParam String adminId, @RequestParam String staffId) {
 
         if (adminId == null || staffId == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -108,19 +98,19 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Administrator does not exist, lacks permission, or staff does not exist");
         }
         
-        return ResponseEntity.ok(unblockedStaff);
+        return ResponseEntity.ok("The staff is unblocked successfully");
     }
 
     /**
      * Search staff by name
      */
     @GetMapping("/search/name")
-    public ResponseEntity<?> findStaffByName(@RequestParam String adminId, @RequestParam String name) {
+    public ResponseEntity<List<StaffEntity>> findStaffByName(@RequestParam String adminId, @RequestParam String staffName) {
 
-        List<StaffEntity> staffList = staffService.findStaffByName(adminId, name);
+        List<StaffEntity> staffList = staffService.findStaffByName(adminId, staffName);
 
         if (staffList.isEmpty()) {
-            return ResponseEntity.ok().body("No staff found");
+            return ResponseEntity.noContent().build();
         }
         
         return ResponseEntity.ok(staffList);
@@ -130,12 +120,12 @@ public class StaffManagementController {
      * Search staff by state
      */
     @GetMapping("/search/state")
-    public ResponseEntity<?> findStaffByState(@RequestParam String adminId, @RequestParam Boolean state) {
+    public ResponseEntity<List<StaffEntity>> findStaffByState(@RequestParam String adminId, @RequestParam Boolean staffState) {
 
-        List<StaffEntity> staffList = staffService.findStaffByState(adminId, state);
+        List<StaffEntity> staffList = staffService.findStaffByState(adminId, staffState);
 
         if (staffList.isEmpty()) {
-            return ResponseEntity.ok().body("No staff found");
+            return ResponseEntity.noContent().build();
         }
         
         return ResponseEntity.ok(staffList);
@@ -144,13 +134,9 @@ public class StaffManagementController {
     /**
      * Update user-management permission
      */
-    @PutMapping("/permissions/user-management")
-    public ResponseEntity<?> updateUserManagement(@RequestBody Map<String, Object> requestBody) {
+    @PatchMapping("/permissions/user-management")
+    public ResponseEntity<String> updateUserManagement(@RequestParam String adminId, @RequestParam String staffId, @RequestParam Boolean userManagement) {
 
-        String adminId = (String) requestBody.get("adminId");
-        String staffId = (String) requestBody.get("staffId");
-        Boolean userManagement = (Boolean) requestBody.get("userManagement");
-        
         if (adminId == null || staffId == null || userManagement == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
         }
@@ -161,18 +147,14 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Admin does not exist, or lacks permission, or staff does not exist");
         }
         
-        return ResponseEntity.ok(updatedStaff);
+        return ResponseEntity.ok("The permission of user-management is changed successfully");
     }
 
     /**
      * Update device-management permission
      */
-    @PutMapping("/permissions/device-management")
-    public ResponseEntity<?> updateDeviceManagement(@RequestBody Map<String, Object> requestBody) {
-
-        String adminId = (String) requestBody.get("adminId");
-        String staffId = (String) requestBody.get("staffId");
-        Boolean deviceManagement = (Boolean) requestBody.get("deviceManagement");
+    @PatchMapping("/permissions/device-management")
+    public ResponseEntity<String> updateDeviceManagement(@RequestParam String adminId, @RequestParam String staffId, @RequestParam Boolean deviceManagement) {
 
         if (adminId == null || staffId == null || deviceManagement == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -185,18 +167,14 @@ public class StaffManagementController {
                     .body("Administrator does not exist, or lacks permission, or staff does not exist");
         }
         
-        return ResponseEntity.ok(updatedStaff);
+        return ResponseEntity.ok("The permission of device-management is changed successfully");
     }
 
     /**
      * Update order-management permission
      */
-    @PutMapping("/permissions/order-management")
-    public ResponseEntity<?> updateOrderManagement(@RequestBody Map<String, Object> requestBody) {
-
-        String adminId = (String) requestBody.get("adminId");
-        String staffId = (String) requestBody.get("staffId");
-        Boolean orderManagement = (Boolean) requestBody.get("orderManagement");
+    @PatchMapping("/permissions/order-management")
+    public ResponseEntity<String> updateOrderManagement(@RequestParam String adminId, @RequestParam String staffId, @RequestParam Boolean orderManagement) {
 
         if (adminId == null || staffId == null || orderManagement == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -208,18 +186,14 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Administrator does not exist, or lacks permission, or staff does not exist");
         }
         
-        return ResponseEntity.ok(updatedStaff);
+        return ResponseEntity.ok("The permission of order-management is changed successfully");
     }
 
     /**
      * Update page-management permission
      */
-    @PutMapping("/permissions/page-management")
-    public ResponseEntity<?> updatePageManagement(@RequestBody Map<String, Object> requestBody) {
-
-        String adminId = (String) requestBody.get("adminId");
-        String staffId = (String) requestBody.get("staffId");
-        Boolean pageManagement = (Boolean) requestBody.get("pageManagement");
+    @PatchMapping("/permissions/page-management")
+    public ResponseEntity<String> updatePageManagement(@RequestParam String adminId, @RequestParam String staffId, @RequestParam Boolean pageManagement) {
 
         if (adminId == null || staffId == null || pageManagement == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
@@ -231,6 +205,6 @@ public class StaffManagementController {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Administrator does not exist, or lacks permission, or staff does not exist");
         }
         
-        return ResponseEntity.ok(updatedStaff);
+        return ResponseEntity.ok("The permission of page-management is changed successfully");
     }
 }
