@@ -8,6 +8,9 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 
 /**
  * Device value, indicate the
@@ -23,33 +26,50 @@ public class SearchController {
     private SearchService searchService;
 
     /**
-     * the url and what entity what field will return is still to be determined, so I put string here
-     * @return a suggestion about rare devices
-     */
-    @GetMapping("/value/rare")
-    public String deviceRareMessage(){
-        String rareMessage = "You can sell you rare devices in below list (list to be determined)";
-        return rareMessage;
-    }
-
-    /**
      * get user device info and search in google custom search api
+     * https://developers.google.com/custom-search/docs/element#supported_attributes
      * @param deviceName device information
      * @return list of result
      */
-    @GetMapping("/value/current")
-    public ResponseEntity<List<SearchResult>> searchDevices(@RequestParam("deviceName") String deviceName) {
+    @GetMapping("/value/rare")
+    public ResponseEntity<List<SearchResult>> searchDevices(
+            @RequestParam(value = "deviceName", required = false) String deviceName,
+            @RequestParam(value = "deviceType", required = false) String deviceType,
+            @RequestParam(value = "deviceClassification", required = false) String deviceClassification
+    ) {
         try{
-            if(searchService.search(deviceName).isEmpty()){
+            String keyWord = buildSearchQuery(deviceName, deviceType, deviceClassification);
+
+            if(searchService.search(keyWord).isEmpty()){
                 return ResponseEntity.notFound().build();
             }
 
-            return ResponseEntity.ok(searchService.search(deviceName));
+            return ResponseEntity.ok(searchService.search(keyWord));
         } catch (Exception e) {
             /**404
              *
              */
             return ResponseEntity.notFound().build();
         }
+    }
+
+    /**
+     * build the string used to search
+     * @param deviceName device information
+     * @param deviceType device information
+     * @param deviceClassification device information
+     * @return keyword to search
+     */
+    private String buildSearchQuery(
+            String deviceName,
+            String deviceType,
+            String deviceClassification) {
+        return Stream.of(
+                deviceName,
+                deviceType,
+                deviceClassification
+        )
+                .filter(Objects::nonNull) //filter the part is null
+                .collect(Collectors.joining(" ")); //connect using space
     }
 }

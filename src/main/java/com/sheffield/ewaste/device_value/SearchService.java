@@ -36,6 +36,7 @@ public class SearchService {
 
     /**
      * search the excepting value via custom search api
+     * there is no need to add a search limit, it seems google default limit in 10
      * @param keyword device owner's device info
      * @return suggestion of the device
      * @throws Exception network error
@@ -49,9 +50,11 @@ public class SearchService {
         /**
          * create url
          */
-        String url = String.format(generalSearchRequest+"?key=%s&cx=%s&q=%s", apiKey, engineID, keywordEncoded);
-
-        System.out.println(url);
+        String url = String.format(generalSearchRequest
+                +"?key=%s&cx=%s&q=%s",
+                apiKey,
+                engineID,
+                keywordEncoded);
 
         /**
          * send via restTemplate

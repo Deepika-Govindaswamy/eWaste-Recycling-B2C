@@ -27,24 +27,9 @@ public class SearchTests {
     @Autowired
     TestRestTemplate restTemplate;
 
-    /**
-     * device owner should get suggestion about rare device
-     */
-    @Test
-    void shouldReturnRareSuggestion(){
-        /**
-         * test connection
-         */
-        ResponseEntity<String> response = restTemplate.getForEntity("/device_suggestion/value/rare",String.class);
-        Assertions.assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
-
-        String expectedSuggestion = "You can sell you rare devices in below list (list to be determined)";
-        Assertions.assertThat(response.getBody()).isEqualTo(expectedSuggestion);
-    }
-
     @Test
     void shouldReturnExceptingValueList(){
-        String url = "/device_suggestion/value/current?deviceName=iPhone15secondhand";
+        String url = "/device_suggestion/value/rare?deviceName=iPhone15 secondhand apple";
         ResponseEntity<List<SearchResult>> response = restTemplate
                 //refer the type is List<SearchResult>
                 .exchange(
@@ -54,8 +39,6 @@ public class SearchTests {
                         //used to retain type information when run
                         new ParameterizedTypeReference<List<SearchResult>>() {}
                 );
-
-        System.out.println(response.getBody());
 
         Assertions.assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);
     }
