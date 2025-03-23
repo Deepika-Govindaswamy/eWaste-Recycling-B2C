@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.DeviceOwner;
+package com.sheffield.ewaste.DeviceOwner.QRCodeGeneration;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.zxing.WriterException;
@@ -12,7 +12,6 @@ import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 import com.fasterxml.jackson.databind.SerializationFeature;
-
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.*;
@@ -21,7 +20,7 @@ import java.util.*;
 @RequiredArgsConstructor
 public class QRCodeController {
 
-    private final QRCodeService qrCodeService;
+    private final QRCodeGenerator qrCodeGenerator;
     private final DeviceRepository deviceRepository;
 
     @GetMapping("/generate-qr")
@@ -35,6 +34,7 @@ public class QRCodeController {
 
         Map<String, String> qrcodeDataMap = new HashMap<>();
 
+        //  Append device data into map to be displayed on scanning qr code.
         qrcodeDataMap.put("Device Name: ",deviceOwnerDetails.get().getDeviceName());
         qrcodeDataMap.put("Device Type: ",deviceOwnerDetails.get().getDeviceType());
         qrcodeDataMap.put("Device Model: ",deviceOwnerDetails.get().getDeviceBrand());
@@ -46,8 +46,10 @@ public class QRCodeController {
 
         String qrcodeDataString = objectMapper.writeValueAsString(qrcodeDataMap);
 
-        byte[] qrCodeImage = qrCodeService.generateQRCode(qrcodeDataString);
+        // Generate qr code containing device data
+        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrcodeDataString);
 
+        // send qr code image as http response
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
                 .contentType(MediaType.IMAGE_PNG)

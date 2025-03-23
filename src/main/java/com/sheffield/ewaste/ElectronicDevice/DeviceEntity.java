@@ -9,6 +9,7 @@ import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
 
+// Table tha contains device details
 @Getter
 @Setter
 @Entity
@@ -26,8 +27,16 @@ public class DeviceEntity {
 
     private String deviceBrand;
 
+    private String deviceStorageCapacity;
+
+    private String deviceColor;
+
+    private String deviceGrade;
+
+    private String deviceFeature;
+
     @CreationTimestamp
-    @Column(updatable = false, insertable = false, name = "device-crestion-time")
+    @Column(updatable = false,  name = "device_creation_time")
     private LocalDateTime createdAt;
 
     @ManyToOne
