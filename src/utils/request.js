@@ -11,10 +11,9 @@ const instance = axios.create({baseURL})
 instance.interceptors.response.use(
     result => {
         //判断业务状态码
-        if(result.data.code===0){
+        if(result.status===200){
             return result.data;
         }
-
         //操作失败
         //alert(result.data.msg?result.data.msg:'服务异常')
         ElMessage.error(result.data.msg?result.data.msg:'error')

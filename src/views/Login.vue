@@ -4,24 +4,49 @@ import { ref } from 'vue'
 import { ElMessage } from 'element-plus'
 import { useRouter } from 'vue-router'
 import { useTokenStore } from '@/stores/token.js'
+import { userLoginService } from '@/api/staff.js'
 const router = useRouter();
 const loginData = ref({
-    username: '',
-    password: ''
+    name: '',
+    password: '',
+    role: ''
 })
-const rules = {
-    //表单校验
-}
+const value = ref('')
+const options = [
+  {
+    value: 'admin',
+    label: 'admin',
+  },
+  {
+    value: 'staff',
+    label: 'staff',
+  }]
+
 const tokenStore = useTokenStore();
-const login = () =>{  
-    console.log(loginData.value.username)
-   //let result =  await userLoginService(registerData.value);
-   //ElMessage.success(result.msg ? result.msg : 'success!')
-   ////把得到的token存储到pinia中
-   //tokenStore.setToken(result.data)
-   ////跳转到首页 路由完成跳转
-   //router.push('/')
-}
+
+const login = async () => {
+  try {
+    let result = await userLoginService(loginData.value);
+    console.log("login return:", result);
+    console.log(result.data)
+      //const user = result.data;
+      // 进一步处理用户信息或存储token
+      //ElMessage.success("登录成功");
+      //router.push('/');  // 跳转到主页
+
+    const user = result.data;
+    const tokenStore = useTokenStore();
+    tokenStore.setToken(result);
+
+    console.log("new token:", tokenStore.token);
+    ElMessage.success('login success!');
+
+    router.push('/home');
+  } catch (error) {
+    console.error("Error:", error);
+    ElMessage.error(error.message || 'try again');
+  }
+};
 
 </script>
 
@@ -36,14 +61,18 @@ const login = () =>{
                     <h1>Login</h1>
                 </el-form-item>
                 <el-form-item>
-                    <el-input :prefix-icon="User" placeholder="Input User Name" v-model="loginData.username"></el-input>
+                    <el-input :prefix-icon="User" placeholder="Input User Name" v-model="loginData.name"></el-input>
                 </el-form-item>
                 <el-form-item>
                     <el-input name="password" :prefix-icon="Lock" type="password" placeholder="Input Password" v-model="loginData.password"></el-input>
                 </el-form-item>
+                <el-form-item>
+                    <el-select v-model="loginData.role" placeholder="Select" size="large">
+                        <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" /></el-select>
+                </el-form-item>
                 <el-form-item class="flex">
                     <div class="flex">
-                        <el-checkbox>remember me</el-checkbox>
+                        <el-checkbox>forget password?</el-checkbox>
                     </div>
                 </el-form-item>
                 <!-- Login Button -->

@@ -1,10 +1,11 @@
 import request from '@/utils/request.js'
 
 //for login
-export const userLoginService=()=>{
+export const userLoginService=(loginData)=>{
     const params = new URLSearchParams();
-    for(let key in loginData){
-        params.append(key,loginData[key])
-    }
-    //return request.post('/user/login',params)
+    return request.post('/api/login',loginData,{
+        headers: {
+          'Content-Type': 'application/json'  // 发送 JSON 数据
+        }
+      })
 }

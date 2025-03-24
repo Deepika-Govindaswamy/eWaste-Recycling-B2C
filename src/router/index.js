@@ -12,7 +12,8 @@ import ItemManagement from '@/views/ItemManagement.vue';
 
 const routes = [
     { path: '/login', component: LoginVue },
-    { path: '/', component: LayoutVue,
+    { path: '/', redirect: '/login' },
+    { path: '/home', component: LayoutVue,
         //redirect: '/Welcome',component: Welcome,
         children:[
             {path:'/UserManagement', component:UserManagement},

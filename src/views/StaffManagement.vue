@@ -39,8 +39,8 @@ const categorys = ref([
             </div>
         </template>
         <el-table :data="categorys" style="width: 100%">
-            <el-table-column label="序号" width="100" type="index"> </el-table-column>
-            <el-table-column label="分类名称" prop="categoryName"></el-table-column>
+            <el-table-column label="Id" width="100" type="index"> </el-table-column>
+            <el-table-column label="StaffName" prop="categoryName"></el-table-column>
             <el-table-column label="分类别名" prop="categoryAlias"></el-table-column>
             <el-table-column label="操作" width="100">
                 <template #default="{ row }">
