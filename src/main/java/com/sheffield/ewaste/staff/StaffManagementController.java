@@ -21,6 +21,20 @@ public class StaffManagementController {
     }
 
     /**
+     * Get all staff members
+     */
+    @GetMapping("/all")
+    public ResponseEntity<List<StaffEntity>> getAllStaff(@RequestParam String adminId) {
+        List<StaffEntity> staffList = staffService.getAllStaff(adminId);
+
+        if (staffList.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        
+        return ResponseEntity.ok(staffList);
+    }
+
+    /**
      * Create new staff
      */
     @PostMapping("/create")

@@ -38,6 +38,19 @@ public class StaffManagementService {
     }
 
     /**
+     * Get all staff members
+     * @param adminId
+     * @return list of all staff members, empty list if admin has no permission
+     */
+    public List<StaffEntity> getAllStaff(String adminId) {
+        if (validateAdmin(adminId) == null) {
+            return new ArrayList<>();
+        }
+        
+        return staffRepository.findAll();
+    }
+
+    /**
      * Create a new staff account
      * @param adminId the ID of the admin creating the staff account
      * @param staffId the auto-generated id of the new staff
