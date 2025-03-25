@@ -2,7 +2,7 @@ package com.sheffield.ewaste.payment;
 
 import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
-import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -15,16 +15,19 @@ public class ChargeController {
     @Autowired
     private ChargeService chargeService;
 
-//    @PostMapping("/charge")
-//    public ResponseEntity<Charge> chargeCard(@RequestParam String token, @RequestParam double amount) throws Exception {
-//        Charge charge = chargeService.chargeCreditCard(token, amount);
-//        return ResponseEntity.ok(charge);
-//    }
-
+    /**
+     * handle payment
+     *
+     * @param token received the frontend token
+     * @param amount send amount
+     * @return charge data transfer object
+     * @throws StripeException exception  of payment
+     */
     @PostMapping("/charge")
-    @Operation(summary = "charge method", description = "The charge method is not complete")
-    public Charge createCharge(@RequestParam String token, @RequestParam int amount) throws StripeException {
+    @Tag(name = "eWaste API", description = "charge function")
+    public ChargeDTO createCharge(@RequestParam String token, @RequestParam int amount) throws StripeException {
         Charge charge = chargeService.chargeCreditCard(token, amount);
-        return charge;
+        return new ChargeDTO(charge);
     }
 }
+
