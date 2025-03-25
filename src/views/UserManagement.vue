@@ -4,49 +4,74 @@ import {
     Delete
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-const categorys = ref([
-    /*{
-        "id": 3,
-        "categoryName": "美食",
-        "categoryAlias": "my",
-        "createTime": "2023-09-02 12:06:59",
-        "updateTime": "2023-09-02 12:06:59"
-    },
-    {
-        "id": 4,
-        "categoryName": "娱乐",
-        "categoryAlias": "yl",
-        "createTime": "2023-09-02 12:08:16",
-        "updateTime": "2023-09-02 12:08:16"
-    },
-    {
-        "id": 5,
-        "categoryName": "军事",
-        "categoryAlias": "js",
-        "createTime": "2023-09-02 12:08:33",
-        "updateTime": "2023-09-02 12:08:33"
-    } */
-   {
-        "id":1,
-        userName:"Ella",
-        email:"1234@567.com",
-        state: "normal"
-   },
-   {
-        "id":2,
-        userName:"Bob",
-        email:"1234@567.com",
-        state: "banned"
-   }
-])
+import { useTokenStore } from '@/stores/token.js'
+const categorys = ref([])
 
 import { UserListService } from '@/api/user.js'
+import { UserBanService } from '@/api/user.js'
+import { UserUnbanService } from '@/api/user.js'
+import { UserDeleteService } from '@/api/user.js'
 const getAllCategory = async () => {
-    let result = await articleCategoryListService();
-    categorys.value = result.data;
+    try {
+        const tokenStore = useTokenStore();
+        let result = await UserListService();
+        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('Token:', tokenStore.token);
+        categorys.value = result;
+        console.log(categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
 }
 getAllCategory();
+const block = async (row) => {
+    try {
+        console.log(row.deviceOwnerId)
+        const tokenStore = useTokenStore();
+        let result = await UserBanService(row.deviceOwnerId);
+        categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('Token:', tokenStore.token);
+        console.log(categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+}
+const unblock = async (row) => {
+    try {
+        console.log(row.deviceOwnerId)
+        const tokenStore = useTokenStore();
+        let result = await UserUnbanService(row.deviceOwnerId);
+        categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('Token:', tokenStore.token);
+        console.log(categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+}
 const dialogVisible = ref(false)
+const deletrow = ref(null)
+
+const openDeleteDialog = (row) => {
+  deletrow.value = row; // 存储整行数据，而不是 id
+  dialogVisible.value = true; // 显示弹窗
+};
+
+const deleteUser = async () => {
+    try {
+        const tokenStore = useTokenStore();
+        let result = await UserDeleteService(deletrow.value.deviceOwnerId);
+        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('Token:', tokenStore.token);
+        console.log(categorys.value)
+        categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        dialogVisible.value = false;
+        deletrow.value = null;
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+}
 
 
 </script>
@@ -58,15 +83,15 @@ const dialogVisible = ref(false)
             </div>
         </template>
         <el-table :data="categorys" style="width: 100%">
-            <el-table-column label="Id" width="100" type="index"> </el-table-column>
-            <el-table-column label="UserName" prop="userName"></el-table-column>
+            <el-table-column label="deviceOwnerId" prop="deviceOwnerId" width="100"> </el-table-column>
+            <el-table-column label="UserName" prop="username"></el-table-column>
             <el-table-column label="Email" prop="email"></el-table-column>
             <el-table-column label="State" prop="state"></el-table-column>
             <el-table-column label="option" width="100">
                 <template #default="{ row }">
-                    <el-link type="warning" v-if="row.state==='normal'">block</el-link>
-                    <el-link type="success" v-else>unlock</el-link>
-                    <el-link type="danger" @Click="dialogVisible = true">delete</el-link>
+                    <el-link type="warning" v-if="row.state===true" @Click="block(row)">block</el-link>
+                    <el-link type="success" v-else @Click="unblock(row)">unlock</el-link>
+                    <el-link type="danger" @Click="openDeleteDialog(row)">delete</el-link>
                 </template>
             </el-table-column>
             <template #empty>
@@ -81,7 +106,7 @@ const dialogVisible = ref(false)
             <template #footer>
                 <span class="dialog-footer">
                     <el-button @click="dialogVisible = false">cancel</el-button>
-                    <el-button type="primary"> confirm </el-button>
+                    <el-button type="primary" @Click="deleteUser()"> confirm </el-button>
                 </span>
             </template>
         </el-dialog>

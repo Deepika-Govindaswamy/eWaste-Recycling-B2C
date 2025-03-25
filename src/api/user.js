@@ -4,5 +4,32 @@ import { useTokenStore } from '../stores/token'
 export const UserListService = ()=>{
     const tokenStore = useTokenStore()
     //通过请求头Authorization携带token
-    return request.get('/category', { headers: { 'Authorization': tokenStore.token } })//看api
+    return request.get('/api/management/device-owners', { headers: { 'Authorization': tokenStore.token } })//看api
+}
+export const UserBanService=(id)=>{
+    console.log(id)
+    const params = new URLSearchParams();
+    return request.patch(`/api/management/device-owners/${id}/ban`,id,{
+        headers: {
+          'Content-Type': 'application/json'  // 发送 JSON 数据
+        }
+      })
+}
+export const UserUnbanService=(id)=>{
+    console.log(id)
+    const params = new URLSearchParams();
+    return request.patch(`/api/management/device-owners/${id}/unban`,id,{
+        headers: {
+          'Content-Type': 'application/json'  // 发送 JSON 数据
+        }
+      })
+}
+export const UserDeleteService=(id)=>{
+    console.log(id)
+    const params = new URLSearchParams();
+    return request.delete(`/api/management/device-owners/${id}`,id,{
+        headers: {
+          'Content-Type': 'application/json'  // 发送 JSON 数据
+        }
+      })
 }
