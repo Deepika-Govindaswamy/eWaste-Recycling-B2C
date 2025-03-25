@@ -38,7 +38,8 @@ public class DeviceOwnerManagementService {
         Optional<DeviceOwnerEntity> optionalOwner = deviceOwnerRepository.findById(deviceOwnerId);
         if (optionalOwner.isPresent()) {
             DeviceOwnerEntity owner = optionalOwner.get();
-            owner.setState(false); // false Display hidden deviceOwnerRepository.save(owner);
+            owner.setState(false);
+            deviceOwnerRepository.save(owner);
             return true;
         }
         return false;
