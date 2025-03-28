@@ -4,54 +4,88 @@ import {
     Delete
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-const categorys = ref([
-    {
-        "id": 3,
-        "categoryName": "美食",
-        "categoryAlias": "my",
-        "createTime": "2023-09-02 12:06:59",
-        "updateTime": "2023-09-02 12:06:59"
-    },
-    {
-        "id": 4,
-        "categoryName": "娱乐",
-        "categoryAlias": "yl",
-        "createTime": "2023-09-02 12:08:16",
-        "updateTime": "2023-09-02 12:08:16"
-    },
-    {
-        "id": 5,
-        "categoryName": "军事",
-        "categoryAlias": "js",
-        "createTime": "2023-09-02 12:08:33",
-        "updateTime": "2023-09-02 12:08:33"
+import { ElMessageBox } from 'element-plus'
+import { useTokenStore } from '@/stores/token.js'
+import { DeviceListService } from '@/api/device.js'
+import { DeviceDeleteService } from '@/api/device.js'
+import { ElMessage } from 'element-plus'
+const categorys = ref([])
+const useStore = useTokenStore();
+const userInfo = JSON.parse(useStore.token);
+const dialogVisibleDelete = ref(false)
+const deleterow = ref('')
+
+const getDeviceCategory = async() => {
+    try {
+        let result = await DeviceListService(userInfo.id);
+        categorys.value = result;
+        console.log(categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); 
     }
-])
+}
+getDeviceCategory(userInfo.id);
+
+const openDeleteDialog = (row) => {
+  deleterow.value = row.id; 
+  dialogVisibleDelete.value = true; 
+};
+
+const deleteDevice = async () => {
+    try {
+      const tokenStore = useTokenStore();
+      let result = await DeviceDeleteService(userInfo.id,deleterow.value);
+      getDeviceCategory(userInfo.id);
+      ElMessage.success('Delete success!');
+      dialogVisibleDelete.value = false;
+      console.log("search result",categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+}
+
+
+
+
 </script>
 <template>
     <el-card class="page-container">
         <template #header>
             <div class="header">
-                <span>文章分类</span>
+                <span>Item Management</span>
                 <div class="extra">
-                    <el-button type="primary">添加分类</el-button>
+                    <el-button type="primary">add a new kind of device</el-button>
                 </div>
             </div>
         </template>
         <el-table :data="categorys" style="width: 100%">
-            <el-table-column label="序号" width="100" type="index"> </el-table-column>
-            <el-table-column label="分类名称" prop="categoryName"></el-table-column>
-            <el-table-column label="分类别名" prop="categoryAlias"></el-table-column>
-            <el-table-column label="操作" width="100">
+            <el-table-column label="device ID" width="100" type="index"> </el-table-column>
+            <el-table-column label="type" prop="id"></el-table-column>
+            <el-table-column label="brand" prop="brand"></el-table-column>
+            <el-table-column label="storage" prop="storage"></el-table-column>
+            <el-table-column label="color" prop="color"></el-table-column>
+            <el-table-column label="price" prop="price"></el-table-column>
+            <el-table-column label="option" width="100">
                 <template #default="{ row }">
                     <el-button :icon="Edit" circle plain type="primary" ></el-button>
-                    <el-button :icon="Delete" circle plain type="danger"></el-button>
+                    <el-button :icon="Delete" circle plain type="danger" @Click="openDeleteDialog(row)"></el-button>
                 </template>
             </el-table-column>
             <template #empty>
-                <el-empty description="没有数据" />
+                <el-empty description="no data" />
             </template>
         </el-table>
+        <el-dialog v-model="dialogVisibleDelete" title="Delete Device" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+            <div>are you sure to delete this?</div>
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @click="dialogVisibleDelete = false">cancel</el-button>
+                    <el-button type="primary" @Click="deleteDevice()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
     </el-card>
 </template>
 

@@ -15,12 +15,12 @@ const getAllCategory = async () => {
     try {
         const tokenStore = useTokenStore();
         let result = await UserListService();
-        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('API Response:', result); 
         console.log('Token:', tokenStore.token);
         categorys.value = result;
         console.log(categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 getAllCategory();
@@ -29,7 +29,7 @@ const block = async (row) => {
         console.log(row.deviceOwnerId)
         const tokenStore = useTokenStore();
         let result = await UserBanService(row.deviceOwnerId);
-        categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        getAllCategory();
         console.log('API Response:', result); // 打印 API 返回的数据
         console.log('Token:', tokenStore.token);
         console.log(categorys.value)
@@ -42,7 +42,7 @@ const unblock = async (row) => {
         console.log(row.deviceOwnerId)
         const tokenStore = useTokenStore();
         let result = await UserUnbanService(row.deviceOwnerId);
-        categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        getAllCategory();
         console.log('API Response:', result); // 打印 API 返回的数据
         console.log('Token:', tokenStore.token);
         console.log(categorys.value)
@@ -72,7 +72,9 @@ const deleteUser = async () => {
         console.error('Error fetching categories:', error); // 捕获错误并打印
     }
 }
-
+const formatState = (row) => {
+  return row.state === false ? 'banned' : 'normal';
+};
 
 </script>
 <template>
@@ -86,7 +88,7 @@ const deleteUser = async () => {
             <el-table-column label="deviceOwnerId" prop="deviceOwnerId" width="100"> </el-table-column>
             <el-table-column label="UserName" prop="username"></el-table-column>
             <el-table-column label="Email" prop="email"></el-table-column>
-            <el-table-column label="State" prop="state"></el-table-column>
+            <el-table-column label="State" prop="state" :formatter="formatState"></el-table-column>
             <el-table-column label="option" width="100">
                 <template #default="{ row }">
                     <el-link type="warning" v-if="row.state===true" @Click="block(row)">block</el-link>

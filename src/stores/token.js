@@ -9,7 +9,9 @@ export const useTokenStore = defineStore('token',()=>{
           console.error("Invalid user data, cannot generate token.");
           return;
         }
-        token.value = btoa(`${user.id}:${user.role}`); // Base64 编码用户数据
+        //token.value = btoa(`${user.id}:${user.role}`); // Base64 编码用户数据
+        const tokenStore = useTokenStore();
+        tokenStore.token = JSON.stringify(user);
         console.log("token:", token.value);
       };
 

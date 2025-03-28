@@ -1,4 +1,5 @@
 <script setup>
+import { useTokenStore } from '@/stores/token.js'
 import {
     UserFilled,
     User,
@@ -12,6 +13,10 @@ import {
     CaretBottom
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
+import StatisticManagement from './StatisticManagement.vue';
+const useStore = useTokenStore();
+const userInfo = JSON.parse(useStore.token);
+console.log("当前用户信息： ",userInfo)
 </script>
 
 <template>
@@ -21,19 +26,19 @@ import avatar from '@/assets/default.png'
             <div class="el-aside__logo"></div>
             <el-menu active-text-color="#ffd04b" background-color="#232323"  text-color="#fff"
                 router>
-                <el-menu-item index="/UserManagement">
+                <el-menu-item index="/UserManagement" v-if="userInfo.userManagement">
                     <el-icon>
                         <UserFilled />
                     </el-icon>
                     <span>User Management</span>
                 </el-menu-item>
-                <el-menu-item index="/StaffManagement">
+                <el-menu-item index="/StaffManagement" v-if="userInfo.staffManagement">
                     <el-icon>
                         <User />
                     </el-icon>
                     <span>Staff Management</span>
                 </el-menu-item>
-                <el-sub-menu >
+                <el-sub-menu v-if="userInfo.orderManagement">
                     <template #title>
                         <el-icon><Notification /></el-icon>
                         <span>Order Management</span>
@@ -47,15 +52,15 @@ import avatar from '@/assets/default.png'
                         <span>Data Order</span>
                     </el-menu-item>
                 </el-sub-menu>
-                <el-menu-item index="ItemManagement">
+                <el-menu-item index="/ItemManagement" v-if="userInfo.deviceManagement">
                     <el-icon><Files /></el-icon>
-                    <span>Item Management</span>
+                    <span>Device Management</span>
                 </el-menu-item>
-                <el-menu-item index="PageManagement">
+                <el-menu-item index="/PageManagement" v-if="userInfo.pageManagement">
                     <el-icon><DocumentAdd /></el-icon>
                     <span>Page Management</span>
                 </el-menu-item>
-                <el-menu-item index="StatisticManagement">
+                <el-menu-item index="/StatisticManagement" v-if="userInfo.statisticManagement">
                     <el-icon><TrendCharts /></el-icon>
                     <span>Statistic Management</span>
                 </el-menu-item>

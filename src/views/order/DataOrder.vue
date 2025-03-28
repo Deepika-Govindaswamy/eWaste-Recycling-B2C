@@ -6,50 +6,56 @@ import {
 import { ref } from 'vue'
 const categorys = ref([
     {
-        "id": 3,
-        "categoryName": "美食",
-        "categoryAlias": "my",
-        "createTime": "2023-09-02 12:06:59",
-        "updateTime": "2023-09-02 12:06:59"
+        "id": "000001",
+        "device_type": "mobile phone",
+        "ownerId": "01",
+        "fee": " ",
+        "states": "unknown"
     },
     {
-        "id": 4,
-        "categoryName": "娱乐",
-        "categoryAlias": "yl",
-        "createTime": "2023-09-02 12:08:16",
-        "updateTime": "2023-09-02 12:08:16"
+        "id": "000004",
+        "device_type": "laptop",
+        "ownerId": "01",
+        "fee": "10",
+        "states": "finished"
     },
     {
-        "id": 5,
-        "categoryName": "军事",
-        "categoryAlias": "js",
-        "createTime": "2023-09-02 12:08:33",
-        "updateTime": "2023-09-02 12:08:33"
+        "id": "000005",
+        "device_type": "tablet",
+        "ownerId": "03",
+        "fee": "9",
+        "states": "unfinished"
     }
 ])
+
+const tableRowClassName = ({ row }) => {
+  if (row.states === "unknown") {
+    return "warning-row"; // 给 unknown 状态的行添加 class
+  }
+  return "";
+};
 </script>
 <template>
     <el-card class="page-container">
         <template #header>
             <div class="header">
-                <span>文章分类</span>
-                <div class="extra">
-                    <el-button type="primary">添加分类</el-button>
-                </div>
+                <span>Data Order</span>
             </div>
         </template>
-        <el-table :data="categorys" style="width: 100%">
-            <el-table-column label="序号" width="100" type="index"> </el-table-column>
-            <el-table-column label="分类名称" prop="categoryName"></el-table-column>
-            <el-table-column label="分类别名" prop="categoryAlias"></el-table-column>
-            <el-table-column label="操作" width="100">
+        <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName">
+            <el-table-column label="order Id" width="100" type="index" prop="id"> </el-table-column>
+            <el-table-column label="device type" prop="device_type"></el-table-column>
+            <el-table-column label="ownerId" prop="ownerId"></el-table-column>
+            <el-table-column label="fee" prop="fee"></el-table-column>
+            <el-table-column label="states" prop="states"></el-table-column>
+            <el-table-column label="option" width="100">
                 <template #default="{ row }">
                     <el-button :icon="Edit" circle plain type="primary" ></el-button>
                     <el-button :icon="Delete" circle plain type="danger"></el-button>
                 </template>
             </el-table-column>
             <template #empty>
-                <el-empty description="没有数据" />
+                <el-empty description="no data" />
             </template>
         </el-table>
     </el-card>
@@ -65,5 +71,8 @@ const categorys = ref([
         align-items: center;
         justify-content: space-between;
     }
+}
+.warning-row {
+  background-color: #ffcccc !important; /* 轻微的红色背景 */
 }
 </style>

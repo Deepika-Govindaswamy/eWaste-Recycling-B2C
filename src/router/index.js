@@ -8,6 +8,7 @@ import UserManagement from '@/views/UserManagement.vue';
 import QROrder from '@/views/order/QROrder.vue';
 import DataOrder from '@/views/order/DataOrder.vue';
 import ItemManagement from '@/views/ItemManagement.vue';
+import StatisticManagement from '@/views/StatisticManagement.vue';
 
 
 const routes = [
@@ -18,11 +19,11 @@ const routes = [
         children:[
             {path:'/UserManagement', component:UserManagement},
             {path:'/StaffManagement',component:StaffManagement},
-            {path:'/order/QROder',component:QROrder},
+            {path:'/order/QROrder',component:QROrder},
             {path:'/order/DataOrder',component:DataOrder},
             {path:'/ItemManagement',component:ItemManagement},
             {path:'/PageManagement',component:PageManagement},
-            {path:'/StatisticManagement',component:StaffManagement},
+            {path:'/StatisticManagement',component:StatisticManagement},
         ]
      }
 ]

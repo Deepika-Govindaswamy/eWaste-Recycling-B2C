@@ -29,10 +29,6 @@ const login = async () => {
     let result = await userLoginService(loginData.value);
     console.log("login return:", result);
     console.log(result.data)
-      //const user = result.data;
-      // 进一步处理用户信息或存储token
-      //ElMessage.success("登录成功");
-      //router.push('/');  // 跳转到主页
 
     const user = result.data;
     const tokenStore = useTokenStore();
