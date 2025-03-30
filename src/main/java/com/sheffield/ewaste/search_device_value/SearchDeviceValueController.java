@@ -1,6 +1,5 @@
-package com.sheffield.ewaste.device_value;
+package com.sheffield.ewaste.search_device_value;
 
-import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -22,9 +21,9 @@ import java.util.stream.Stream;
  */
 @RestController
 @RequestMapping("/device_suggestion")
-public class SearchController {
+public class SearchDeviceValueController {
     @Autowired
-    private SearchService searchService;
+    private SearchDeviceValueService searchDeviceValueService;
 
     /**
      * get user device info and search in google custom search api
@@ -33,7 +32,7 @@ public class SearchController {
      * @return list of result
      */
     @GetMapping("/value/rare")
-    public ResponseEntity<List<SearchResult>> searchDevices(
+    public ResponseEntity<List<SearchDeviceValueResult>> searchDevices(
             @RequestParam(value = "deviceName", required = false) String deviceName,
             @RequestParam(value = "deviceType", required = false) String deviceType,
             @RequestParam(value = "deviceClassification", required = false) String deviceClassification
@@ -41,11 +40,11 @@ public class SearchController {
         try{
             String keyWord = buildSearchQuery(deviceName, deviceType, deviceClassification);
 
-            if(searchService.search(keyWord).isEmpty()){
+            if(searchDeviceValueService.search(keyWord).isEmpty()){
                 return ResponseEntity.notFound().build();
             }
 
-            return ResponseEntity.ok(searchService.search(keyWord));
+            return ResponseEntity.ok(searchDeviceValueService.search(keyWord));
         } catch (Exception e) {
             /**404
              *

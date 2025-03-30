@@ -1,19 +1,28 @@
 package com.sheffield.ewaste.payment;
 
+import com.sheffield.ewaste.data_retrieval.EmailService;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.mail.MailException;
+import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+
+import java.util.concurrent.CompletableFuture;
 
 @RestController
 @RequestMapping("/payment")
 public class ChargeController {
     @Autowired
     private ChargeService chargeService;
+    @Autowired
+    private EmailService emailService;
 
     /**
      * handle payment
@@ -25,9 +34,30 @@ public class ChargeController {
      */
     @PostMapping("/charge")
     @Tag(name = "eWaste API", description = "charge function")
-    public ChargeDTO createCharge(@RequestParam String token, @RequestParam int amount) throws StripeException {
-        Charge charge = chargeService.chargeCreditCard(token, amount);
-        return new ChargeDTO(charge);
+    public ResponseEntity<ChargeDTO> createCharge(
+            @RequestParam String token,
+            @RequestParam int amount,
+            @RequestParam String customerEmail){
+        try{
+            //first charge
+            Charge charge = chargeService.chargeCreditCard(token, amount);
+            boolean emailIsSend = false;
+
+            //second try charge async
+            CompletableFuture.runAsync(() -> {
+                try {
+                    emailService.dataRetrievalConfirm(customerEmail, charge.getCurrency());
+                } catch (MailException e) {
+                    e.printStackTrace();
+                }
+            });
+
+            //return result
+            return ResponseEntity.ok(new ChargeDTO(charge));
+        } catch (StripeException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
+        }
+
     }
 }
 

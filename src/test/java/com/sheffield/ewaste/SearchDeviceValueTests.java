@@ -1,7 +1,7 @@
 package com.sheffield.ewaste;
 
 
-import com.sheffield.ewaste.device_value.SearchResult;
+import com.sheffield.ewaste.search_device_value.SearchDeviceValueResult;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,21 +23,21 @@ import java.util.List;
  * })
  */
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class SearchTests {
+public class SearchDeviceValueTests {
     @Autowired
     TestRestTemplate restTemplate;
 
     @Test
     void shouldReturnExceptingValueList(){
         String url = "/device_suggestion/value/rare?deviceName=iPhone15 secondhand apple";
-        ResponseEntity<List<SearchResult>> response = restTemplate
-                //refer the type is List<SearchResult>
+        ResponseEntity<List<SearchDeviceValueResult>> response = restTemplate
+                //refer the type is List<SearchDeviceValueResult>
                 .exchange(
                         url,
                         HttpMethod.GET,
                         null,
                         //used to retain type information when run
-                        new ParameterizedTypeReference<List<SearchResult>>() {}
+                        new ParameterizedTypeReference<List<SearchDeviceValueResult>>() {}
                 );
 
         Assertions.assertThat(response.getStatusCode()).isEqualTo(HttpStatus.OK);

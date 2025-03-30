@@ -1,6 +1,6 @@
-package com.sheffield.ewaste.device_value;
+package com.sheffield.ewaste.search_device_value;
 
-public class SearchResult {
+public class SearchDeviceValueResult {
     private String title; //result title
     private String link; //result link
     private String snippet; //result brief
@@ -40,7 +40,7 @@ public class SearchResult {
 
     @Override
     public String toString() {
-        return "SearchResult{" +
+        return "SearchDeviceValueResult{" +
                 "title='" + title + '\'' +
                 ", link='" + link + '\'' +
                 ", snippet='" + snippet + '\'' +

@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.device_value;
+package com.sheffield.ewaste.search_device_value;
 
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
@@ -15,7 +15,7 @@ import java.util.List;
  * tell Spring boot this is a service layer
  */
 @Service
-public class SearchService {
+public class SearchDeviceValueService {
     /**
      * api key
      */
@@ -41,7 +41,7 @@ public class SearchService {
      * @return suggestion of the device
      * @throws Exception network error
      */
-    public List<SearchResult> search(String keyword) throws Exception {
+    public List<SearchDeviceValueResult> search(String keyword) throws Exception {
         /**
          * formal keyword
          */
@@ -80,7 +80,7 @@ public class SearchService {
      * @return search result
      * @throws JsonProcessingException parse error
      */
-    private List<SearchResult> parseJsonResponse(String jsonResponse) throws JsonProcessingException {
+    private List<SearchDeviceValueResult> parseJsonResponse(String jsonResponse) throws JsonProcessingException {
         /**
          * Deserialization the json
          */
@@ -92,27 +92,27 @@ public class SearchService {
         JsonNode jsonNode = objectMapper.readTree(jsonResponse);
         JsonNode itemsNode = jsonNode.get("items");
 
-        List<SearchResult> searchResults = new ArrayList<>();
+        List<SearchDeviceValueResult> searchDeviceValueResults = new ArrayList<>();
 
         for(JsonNode item: itemsNode) {
             //extract each search result in item
-            SearchResult searchResult = new SearchResult();
-            searchResult.setTitle(item.get("title").asText());
-            searchResult.setLink(item.get("link").asText());
-            searchResult.setSnippet(item.get("snippet").asText());
+            SearchDeviceValueResult searchDeviceValueResult = new SearchDeviceValueResult();
+            searchDeviceValueResult.setTitle(item.get("title").asText());
+            searchDeviceValueResult.setLink(item.get("link").asText());
+            searchDeviceValueResult.setSnippet(item.get("snippet").asText());
 
             //split item and extract image url if available//make sure it cope every single letter
             JsonNode pagemapNode = item.path("pagemap");
             if(pagemapNode.has("cse_image")) {
                 JsonNode cseImageNode = pagemapNode.path("cse_image").get(0);
                 if(cseImageNode != null) {
-                    searchResult.setImageUrl(cseImageNode.path("src").asText());
+                    searchDeviceValueResult.setImageUrl(cseImageNode.path("src").asText());
                 }
             }
 
-            searchResults.add(searchResult);
+            searchDeviceValueResults.add(searchDeviceValueResult);
         }
 
-        return searchResults;
+        return searchDeviceValueResults;
     }
 }
