@@ -12,7 +12,7 @@ public class EmailTests {
 
     @Test
     void testSendEmail() {
-        emailService.dataRetrievalConfirm("@example.com", "ORDER_123");
+        emailService.DataRetrievalConfirm("yli685@Sheffield.ac.uk", "ORDER_123testest");
     }
 
 }

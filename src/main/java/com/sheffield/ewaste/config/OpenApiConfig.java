@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.api_doc_config;
+package com.sheffield.ewaste.config;
 
 import io.swagger.v3.oas.models.OpenAPI;
 import io.swagger.v3.oas.models.info.Info;

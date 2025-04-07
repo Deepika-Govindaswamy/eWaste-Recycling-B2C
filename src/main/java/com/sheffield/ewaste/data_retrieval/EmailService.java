@@ -12,16 +12,13 @@ import org.springframework.stereotype.Service;
 public class EmailService {
     private final JavaMailSender mailSender;
 
-    @Value("${spring.mail.username}")
-    private String fromEmail; //the email sender
-
     public EmailService(JavaMailSender mailSender) {
         this.mailSender = mailSender;
     }
 
-    public void dataRetrievalConfirm(String to, String text) {
+    public void DataRetrievalConfirm(String to, String text) {
         SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom(fromEmail);
+        message.setFrom("ewastercom610306@gmail.com");
         message.setTo(to);
         message.setSubject("subject");
         message.setText(text);

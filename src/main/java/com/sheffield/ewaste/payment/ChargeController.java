@@ -8,7 +8,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.mail.MailException;
-import org.springframework.web.ErrorResponse;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
@@ -46,7 +45,7 @@ public class ChargeController {
             //second try charge async
             CompletableFuture.runAsync(() -> {
                 try {
-                    emailService.dataRetrievalConfirm(customerEmail, charge.getCurrency());
+                    emailService.DataRetrievalConfirm(customerEmail, charge.getCurrency());
                 } catch (MailException e) {
                     e.printStackTrace();
                 }
