@@ -3,7 +3,7 @@ package com.sheffield.ewaste.payment;
 import com.stripe.model.Charge;
 
 /**
- * wrap inform and send to front end
+ * wrap information so front end able to read
  */
 public class ChargeDTO {
     private String id;
@@ -15,7 +15,7 @@ public class ChargeDTO {
 
     public ChargeDTO(Charge charge) {
         this.id = charge.getId();
-        this.amount = charge.getAmount() / 100.0; // 转换为标准货币单位
+        this.amount = charge.getAmount() / 100.0; // convert to correct number
         this.currency = charge.getCurrency();
         this.status = charge.getStatus();
         this.created = charge.getCreated();
