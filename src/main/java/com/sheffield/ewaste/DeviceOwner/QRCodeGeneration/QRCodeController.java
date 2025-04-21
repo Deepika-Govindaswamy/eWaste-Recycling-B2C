@@ -24,7 +24,7 @@ public class QRCodeController {
     private final DeviceRepository deviceRepository;
 
     @GetMapping("/generate-qr")
-    public ResponseEntity<byte[]> generateQRCode(@RequestParam Integer deviceOwnerId, String refferalCharges) throws WriterException, IOException {
+    public ResponseEntity<byte[]> generateQRCode(@RequestParam Integer deviceOwnerId, @RequestParam Boolean recycle) throws WriterException, IOException {
 
         Optional<DeviceEntity> deviceOwnerDetails = deviceRepository.findById(deviceOwnerId);
 
@@ -34,12 +34,18 @@ public class QRCodeController {
 
         Map<String, String> qrcodeDataMap = new HashMap<>();
 
+        // This data should be fetched from order table once it has been implemented.
+        String refferalCharges = "10";
+
         //  Append device data into map to be displayed on scanning qr code.
         qrcodeDataMap.put("Device Name: ",deviceOwnerDetails.get().getDeviceName());
         qrcodeDataMap.put("Device Type: ",deviceOwnerDetails.get().getDeviceType());
         qrcodeDataMap.put("Device Model: ",deviceOwnerDetails.get().getDeviceBrand());
         qrcodeDataMap.put("Coupon Link: ", "https://www.dominos.co.uk/blog/vouchers/");
-        qrcodeDataMap.put("Refferal Charges: ", refferalCharges);
+
+        if (recycle) {
+            qrcodeDataMap.put("Refferal Charges: ", refferalCharges);
+        }
 
         ObjectMapper objectMapper = new ObjectMapper();
         objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
