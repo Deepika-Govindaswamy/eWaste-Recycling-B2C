@@ -3,6 +3,8 @@ package com.sheffield.ewaste.staff;
 import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
 import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -57,5 +59,28 @@ public class DeviceOwnerManagementService {
             return true;
         }
         return false;
+    }
+
+    public Page<DeviceOwnerEntity> searchDeviceOwners(
+            String name, Boolean state, int page, int size) {
+
+        PageRequest pageable = PageRequest.of(page, size);
+
+        if (name != null && state != null) {
+            return deviceOwnerRepository.findByNameContainingAndState(name, state, pageable);
+        } else if (name != null) {
+            return deviceOwnerRepository.findByNameContaining(name, pageable);
+        } else if (state != null) {
+            return deviceOwnerRepository.findByState(state, pageable);
+        } else {
+            return deviceOwnerRepository.findAll(pageable);
+        }
+    }
+
+    /**
+     * Get details of a single DeviceOwner
+     */
+    public Optional<DeviceOwnerEntity> getDeviceOwnerById(Integer id) {
+        return deviceOwnerRepository.findById(id);
     }
 }

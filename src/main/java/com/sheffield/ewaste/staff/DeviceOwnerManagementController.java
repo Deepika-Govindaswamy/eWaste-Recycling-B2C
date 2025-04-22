@@ -2,6 +2,7 @@ package com.sheffield.ewaste.staff;
 
 import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.Page;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -64,5 +65,31 @@ public class DeviceOwnerManagementController {
         } else {
             return ResponseEntity.notFound().build();
         }
+    }
+    /**
+     * GET /api/management/device-owners/{id}
+     * Get details of a single DeviceOwner
+     */
+    @GetMapping("/{id}")
+    public ResponseEntity<DeviceOwnerEntity> getDeviceOwnerById(@PathVariable Integer id) {
+        return deviceOwnerManagementService.getDeviceOwnerById(id)
+                .map(ResponseEntity::ok)
+                .orElseGet(() -> ResponseEntity.notFound().build());
+    }
+
+    /**
+     * GET /api/management/device-owners/search
+     * Search and paginate by name, state
+     */
+    @GetMapping("/search")
+    public ResponseEntity<Page<DeviceOwnerEntity>> searchDeviceOwners(
+            @RequestParam(required = false) String name,
+            @RequestParam(required = false) Boolean state,
+            @RequestParam(defaultValue = "0") int page,
+            @RequestParam(defaultValue = "10") int size) {
+
+        Page<DeviceOwnerEntity> results =
+                deviceOwnerManagementService.searchDeviceOwners(name, state, page, size);
+        return ResponseEntity.ok(results);
     }
 }
