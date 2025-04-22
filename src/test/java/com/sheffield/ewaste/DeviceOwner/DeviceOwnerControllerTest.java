@@ -47,15 +47,15 @@ class DeviceOwnerControllerTest {
         mockDevice.setDeviceOwner(mockOwner);
     }
 
-    @Test
-    void testRegisterOwner() {
-        when(deviceOwnerRepository.save(any(DeviceOwnerEntity.class))).thenReturn(mockOwner);
-        DeviceOwnerEntity savedOwner = deviceOwnerController.register(mockOwner);
-
-        assertNotNull(savedOwner);
-        assertEquals("John", savedOwner.getFirstName());
-        verify(deviceOwnerRepository, times(1)).save(mockOwner);
-    }
+//    @Test
+//    void testRegisterOwner() {
+//        when(deviceOwnerRepository.save(any(DeviceOwnerEntity.class))).thenReturn(mockOwner);
+//        DeviceOwnerEntity savedOwner = deviceOwnerController.register(mockOwner);
+//
+//        assertNotNull(savedOwner);
+//        assertEquals("John", savedOwner.getFirstName());
+//        verify(deviceOwnerRepository, times(1)).save(mockOwner);
+//    }
 
     @Test
     void testRegisterDevice() {

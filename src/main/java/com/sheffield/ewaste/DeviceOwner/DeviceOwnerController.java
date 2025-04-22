@@ -22,6 +22,32 @@ public class DeviceOwnerController {
         this.deviceRepository = deviceRepository;
     }
 
+    /**
+     * Login interface: receive username and password,
+     * after successful login, user should be redirected to the home page
+     * this returns a http response that will indicate if login is successful or failed.
+     * URL: POST /deviceOwner/userLogin
+     */
+
+    @GetMapping("/userLoggingIn")
+    public ResponseEntity userLogin (@RequestParam String username, @RequestParam String password) {
+
+        boolean found = deviceOwnerRepository.existsByUsernameAndPassword(username, password);
+
+        String response = null;
+
+        if (found) {
+            response = "User logged in";
+            System.out.println("Logged in user: " + username);
+            return ResponseEntity.ok(response);
+        }
+
+        response = "User login failed";
+        System.out.println("Cannot login user: " + username);
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+
+    }
+
     // Create new device-owner
     @PostMapping ("/registerOwner")
     public DeviceOwnerEntity register(@RequestBody DeviceOwnerEntity deviceOwnerEntity) {

@@ -2,8 +2,7 @@ package com.sheffield.ewaste.DeviceOwner;
 
 import com.sheffield.ewaste.ElectronicDevice.DeviceEntity;
 import jakarta.persistence.*;
-import lombok.Getter;
-import lombok.Setter;
+import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
 import java.time.LocalDateTime;
@@ -12,6 +11,9 @@ import java.util.List;
 @Getter
 @Setter
 @Entity
+@Builder
+@NoArgsConstructor
+@AllArgsConstructor
 @Table (name = "Device_Owner")
 public class DeviceOwnerEntity {
 
@@ -34,7 +36,7 @@ public class DeviceOwnerEntity {
     private String name;
 
     @CreationTimestamp
-    @Column(updatable = false, insertable = false, name = "time-of-creation")
+    @Column(updatable = false, insertable = true, name = "time-of-creation")
     private LocalDateTime createdUserAt;
 
     @OneToMany(mappedBy = "deviceOwner", cascade = CascadeType.ALL, fetch = FetchType.LAZY)
