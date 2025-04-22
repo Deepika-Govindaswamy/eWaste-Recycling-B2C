@@ -9,7 +9,7 @@ import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
 @Entity
-@Table(name = "orders")  // 如果你的数据库 schema 不是默认的，或 IntelliJ 报表不存在，可加 schema="..."
+@Table(name = "orders")
 @JsonInclude(JsonInclude.Include.NON_NULL)
 @Getter
 @Setter
