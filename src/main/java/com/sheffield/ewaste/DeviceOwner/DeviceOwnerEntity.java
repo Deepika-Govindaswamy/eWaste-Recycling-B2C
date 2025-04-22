@@ -31,6 +31,8 @@ public class DeviceOwnerEntity {
 
     private Boolean state = true;
 
+    private String name;
+
     @CreationTimestamp
     @Column(updatable = false, insertable = false, name = "time-of-creation")
     private LocalDateTime createdUserAt;
