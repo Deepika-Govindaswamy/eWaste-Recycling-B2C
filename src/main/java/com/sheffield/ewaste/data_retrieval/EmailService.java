@@ -16,12 +16,12 @@ public class EmailService {
         this.mailSender = mailSender;
     }
 
-    public void DataRetrievalConfirm(String to, String text) {
+    public void DataRetrievalConfirm(EmailContent emailContent) {
         SimpleMailMessage message = new SimpleMailMessage();
         message.setFrom("ewastercom610306@gmail.com");
-        message.setTo(to);
-        message.setSubject("subject");
-        message.setText(text);
+        message.setTo(emailContent.getEmailTo());
+        message.setSubject(emailContent.emailSubject());
+        message.setText(emailContent.emailContent());
         mailSender.send(message);
     }
 }
