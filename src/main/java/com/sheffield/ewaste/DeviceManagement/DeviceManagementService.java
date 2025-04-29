@@ -230,4 +230,59 @@ public class DeviceManagementService {
         device.setPrice(price);
         return deviceRepository.save(device);
     }
+
+    /**
+     * Batch input device from txt file
+     * @param staffId
+     * @param fileContent the content of the txt file
+     * @return a message showing the result of batch input
+     */
+    @Transactional
+    public String batchImportDevices(String staffId, String fileContent) {
+        if (validateStaff(staffId) == null) {
+            return null;
+        }
+
+        // Split the content into lines
+        String[] lines = fileContent.split("\\n");
+        List<MarketDeviceEntity> devices = new ArrayList<>();
+
+        // Validate format of each line
+        for (String line : lines) {
+            // Skip empty lines
+            if (line.trim().isEmpty()) {
+                continue;
+            }
+
+            // Check if line matches the required format: "type brand name storage color price"
+            String[] parts = line.trim().split("\\s+");
+            if (parts.length != 6) {
+                return "The text format is incorrect. Format should be: 'type brand name storage color price'.";
+            }
+
+            String type = parts[0];
+            String brand = parts[1];
+            String name = parts[2];
+            String storage = parts[3];
+            String color = parts[4];
+            Float price = Float.parseFloat(parts[5]);
+
+            MarketDeviceEntity device = new MarketDeviceEntity();
+            device.setType(type);
+            device.setBrand(brand);
+            device.setName(name);
+            device.setStorage(storage);
+            device.setColor(color);
+            device.setPrice(price);
+
+            devices.add(device);
+        }
+
+        for (MarketDeviceEntity device : devices) {
+            deviceRepository.save(device);
+        }
+
+        return "Batch creation of devices is successful.";
+    }
+
 } 
