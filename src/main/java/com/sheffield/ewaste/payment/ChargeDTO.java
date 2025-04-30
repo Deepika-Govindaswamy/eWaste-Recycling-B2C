@@ -26,23 +26,4 @@ public class ChargeDTO {
         return id;
     }
 
-    public double getAmount() {
-        return amount;
-    }
-
-    public String getCurrency() {
-        return currency;
-    }
-
-    public String getStatus() {
-        return status;
-    }
-
-    public long getCreated() {
-        return created;
-    }
-
-    public boolean isPaid() {
-        return paid;
-    }
 }

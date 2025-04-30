@@ -30,7 +30,7 @@ public class ChargeController {
      * @param token received the frontend token
      * @param amount send amount
      * @return charge data transfer object
-     * @throws StripeException exception  of payment
+     * @throws StripeException exception when payment
      */
     @PostMapping("/charge")
     @Tag(name = "eWaste API", description = "charge function")
@@ -40,12 +40,14 @@ public class ChargeController {
             @RequestParam String dataType,
             @RequestParam String dataSize,
             @RequestParam String dataDuration,
-            @RequestParam String customerEmail){
+            @RequestParam String customerEmail,
+            @RequestParam String secureLink)
+    {
         try{
             //first charge
             Charge charge = chargeService.chargeCreditCard(token, amount);
 
-            //second try charge async
+            //second try charge then send email
             CompletableFuture.runAsync(() -> {
                 try {
                     EmailContent emailContent = new EmailContent(
@@ -53,7 +55,8 @@ public class ChargeController {
                             Double.toString(amount),
                             dataType,
                             dataSize,
-                            dataDuration);
+                            dataDuration,
+                            secureLink);
                     emailService.DataRetrievalConfirm(emailContent);
                 } catch (MailException e) {
                     e.printStackTrace();
@@ -65,7 +68,6 @@ public class ChargeController {
         } catch (StripeException e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).build();
         }
-
     }
 }
 
