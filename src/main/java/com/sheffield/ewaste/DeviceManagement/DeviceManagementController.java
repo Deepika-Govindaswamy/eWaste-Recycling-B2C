@@ -4,7 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -36,7 +39,7 @@ public class DeviceManagementController {
     /**
      * Create new device
      */
-    @PostMapping("/create")
+    @PostMapping("/create/single-create")
     public ResponseEntity<String> createDevice(@RequestParam String staffId, @RequestBody MarketDeviceEntity device) {
 
         String type = device.getType();
@@ -184,4 +187,35 @@ public class DeviceManagementController {
         
         return ResponseEntity.ok("Device price updated successfully");
     }
+
+    /**
+     * Batch input devices from txt file
+     */
+    @PostMapping("/create/batch-create")
+    public ResponseEntity<String> batchImportDevices(@RequestParam String staffId, @RequestParam("file") MultipartFile file) {
+        if (staffId == null || file == null || file.isEmpty()) {
+            return ResponseEntity.badRequest().body("Missing required fields.");
+        } else if (!file.getOriginalFilename().endsWith(".txt")) {
+            return ResponseEntity.badRequest().body("Only txt files are supported.");
+        }
+
+        try {
+            String fileContent = new String(file.getBytes(), StandardCharsets.UTF_8);
+
+            String result = deviceService.batchImportDevices(staffId, fileContent);
+
+            if (result == null) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Staff does not exist or has no device management permission.");
+            }
+
+            if (!result.equals("Batch creation of devices is successful.")) {
+                return ResponseEntity.badRequest().body(result);
+            }
+
+            return ResponseEntity.ok(result);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Read file failed: " + e.getMessage());
+        }
+    }
+
 } 

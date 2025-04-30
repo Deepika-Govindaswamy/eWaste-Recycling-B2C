@@ -1,5 +1,6 @@
 package com.sheffield.ewaste.payment;
 
+import com.sheffield.ewaste.data_retrieval.EmailContent;
 import com.sheffield.ewaste.data_retrieval.EmailService;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
@@ -35,17 +36,25 @@ public class ChargeController {
     @Tag(name = "eWaste API", description = "charge function")
     public ResponseEntity<ChargeDTO> createCharge(
             @RequestParam String token,
-            @RequestParam int amount,
+            @RequestParam double amount,
+            @RequestParam String dataType,
+            @RequestParam String dataSize,
+            @RequestParam String dataDuration,
             @RequestParam String customerEmail){
         try{
             //first charge
             Charge charge = chargeService.chargeCreditCard(token, amount);
-            boolean emailIsSend = false;
 
             //second try charge async
             CompletableFuture.runAsync(() -> {
                 try {
-                    emailService.DataRetrievalConfirm(customerEmail, charge.getCurrency());
+                    EmailContent emailContent = new EmailContent(
+                            customerEmail,
+                            Double.toString(amount),
+                            dataType,
+                            dataSize,
+                            dataDuration);
+                    emailService.DataRetrievalConfirm(emailContent);
                 } catch (MailException e) {
                     e.printStackTrace();
                 }

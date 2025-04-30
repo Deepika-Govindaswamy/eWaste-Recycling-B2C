@@ -253,5 +253,59 @@ public class StaffManagementService {
         return staffRepository.save(staff);
     }
 
+    /**
+     * Batch input staff from txt file
+     * @param adminId
+     * @param fileContent the content of the txt file
+     * @return a message showing the result of batch input
+     */
+    @Transactional
+    public String batchImportStaff(String adminId, String fileContent) {
+
+        if (validateAdmin(adminId) == null) {
+            return null;
+        }
+
+        // Split the content into lines
+        String[] lines = fileContent.split("\\n");
+        List<StaffEntity> staffs = new ArrayList<>();
+
+        for (String line : lines) {
+            if (line.trim().isEmpty()) {
+                continue;
+            }
+
+            // Check if line matches the required format
+            String[] parts = line.trim().split("\\s+");
+            if (parts.length != 3) {
+                return "The text format is incorrect. Format should be: 'staffId name password'.";
+            }
+
+            String staffId = parts[0];
+            String name = parts[1];
+            String password = parts[2];
+
+            StaffEntity staff = new StaffEntity();
+            staff.setId(staffId);
+            staff.setName(name);
+            staff.setPassword(password);
+
+            staff.setUserManagement(true);
+            staff.setDeviceManagement(true);
+            staff.setOrderManagement(true);
+            staff.setPageManagement(true);
+            staff.setState(true);
+
+            staffs.add(staff);
+        }
+
+        // Just when all lines have correct format, save all staff entities in a batch
+        for (StaffEntity staff : staffs) {
+            staffRepository.save(staff);
+        }
+
+        return "Batch creation of staff is successful.";
+    }
+
 
 }

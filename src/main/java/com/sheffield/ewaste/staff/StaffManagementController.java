@@ -4,7 +4,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 import java.util.Map;
 
@@ -37,7 +40,7 @@ public class StaffManagementController {
     /**
      * Create new staff
      */
-    @PostMapping("/create")
+    @PostMapping("/create/single-create")
     public ResponseEntity<String> createStaff(@RequestParam String adminId, @RequestBody StaffEntity staff) {
         // Get parameters from request body
         String staffId = staff.getId();
@@ -220,5 +223,35 @@ public class StaffManagementController {
         }
         
         return ResponseEntity.ok("The permission of page-management is changed successfully");
+    }
+
+    /**
+     * Batch input staff from txt file
+     */
+    @PostMapping("/create/batch-create")
+    public ResponseEntity<String> batchImportStaff(@RequestParam String adminId, @RequestParam("file") MultipartFile file) {
+        if (adminId == null || file == null || file.isEmpty()) {
+            return ResponseEntity.badRequest().body("Missing required fields.");
+        } else if (!file.getOriginalFilename().endsWith(".txt")) {
+            return ResponseEntity.badRequest().body("Only txt files are supported.");
+        }
+
+        try {
+            String fileContent = new String(file.getBytes(), StandardCharsets.UTF_8);
+
+            String result = staffService.batchImportStaff(adminId, fileContent);
+
+            if (result == null) {
+                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Administrator does not exist or lacks permission.");
+            }
+
+            if (!result.equals("Batch creation of staff is successful.")) {
+                return ResponseEntity.badRequest().body(result);
+            }
+
+            return ResponseEntity.ok(result);
+        } catch (IOException e) {
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Read file failed: " + e.getMessage());
+        }
     }
 }
