@@ -240,24 +240,21 @@ public class DeviceManagementService {
     @Transactional
     public String batchImportDevices(String staffId, String fileContent) {
         if (validateStaff(staffId) == null) {
-            return null;
+            return "Staff does not exist or has no device management permission.";
         }
 
-        // Split the content into lines
         String[] lines = fileContent.split("\\n");
         List<MarketDeviceEntity> devices = new ArrayList<>();
 
-        // Validate format of each line
         for (String line : lines) {
-            // Skip empty lines
             if (line.trim().isEmpty()) {
                 continue;
             }
 
-            // Check if line matches the required format: "type brand name storage color price"
+            // Check if each line has 6 parts
             String[] parts = line.trim().split("\\s+");
             if (parts.length != 6) {
-                return "The text format is incorrect. Format should be: 'type brand name storage color price'.";
+                return "The text format is incorrect. Format of each line should be: 'type brand name storage color price'.";
             }
 
             String type = parts[0];
@@ -265,6 +262,34 @@ public class DeviceManagementService {
             String name = parts[2];
             String storage = parts[3];
             String color = parts[4];
+
+            if (!type.matches("[a-zA-Z]+")) {
+                return "The type of device can only consist of letters.";
+            }
+
+            if (!brand.matches("[a-zA-Z]+")) {
+                return "The brand of device can only consist of letters.";
+            }
+
+            if (!name.matches("[a-zA-Z0-9_\\-\\.\\/]+")) {
+                return "The name of device can only consist of letters, numbers, hyphen(-), underscore(_), dot(.) and slash(/).";
+            }
+
+            // Check if storage is "null" or consists of numbers
+            if (!storage.equals("null") && !storage.matches("\\d+")) {
+                return "The storage of device can only be 'null' or consist of numbers.";
+            }
+
+            List<String> Colors = List.of("red", "orange", "yellow", "green", "blue", "purple", "black", "gray", "white", "gold", "brown", "pink");
+            if (!Colors.contains(color.toLowerCase())) {
+                return "The color of device can only be: red, orange, yellow, green, blue, purple, black, gray, white, gold, brown, pink.";
+            }
+
+            // Check if price is a valid floating number
+            if (!parts[5].matches("\\d+(\\.\\d+)?")) {
+                return "The price of device can only consist of numbers and dot(.).";
+            }
+
             Float price = Float.parseFloat(parts[5]);
 
             MarketDeviceEntity device = new MarketDeviceEntity();

@@ -204,10 +204,6 @@ public class DeviceManagementController {
 
             String result = deviceService.batchImportDevices(staffId, fileContent);
 
-            if (result == null) {
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Staff does not exist or has no device management permission.");
-            }
-
             if (!result.equals("Batch creation of devices is successful.")) {
                 return ResponseEntity.badRequest().body(result);
             }

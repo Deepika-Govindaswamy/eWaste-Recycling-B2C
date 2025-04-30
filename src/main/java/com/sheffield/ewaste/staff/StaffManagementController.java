@@ -241,10 +241,6 @@ public class StaffManagementController {
 
             String result = staffService.batchImportStaff(adminId, fileContent);
 
-            if (result == null) {
-                return ResponseEntity.status(HttpStatus.FORBIDDEN).body("Administrator does not exist or lacks permission.");
-            }
-
             if (!result.equals("Batch creation of staff is successful.")) {
                 return ResponseEntity.badRequest().body(result);
             }

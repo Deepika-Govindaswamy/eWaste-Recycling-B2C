@@ -263,7 +263,7 @@ public class StaffManagementService {
     public String batchImportStaff(String adminId, String fileContent) {
 
         if (validateAdmin(adminId) == null) {
-            return null;
+            return "Administrator does not exist or lacks permission.";
         }
 
         // Split the content into lines
@@ -275,15 +275,26 @@ public class StaffManagementService {
                 continue;
             }
 
-            // Check if line matches the required format
             String[] parts = line.trim().split("\\s+");
             if (parts.length != 3) {
-                return "The text format is incorrect. Format should be: 'staffId name password'.";
+                return "The text format is incorrect. Format of each line should be: 'staffId name password'.";
             }
 
             String staffId = parts[0];
             String name = parts[1];
             String password = parts[2];
+
+            if (!staffId.matches("\\d+")) {
+                return "The staffId can only consist of numbers.";
+            }
+
+            if (!name.matches("[a-zA-Z]+")) {
+                return "The name of staff can only consist of letters.";
+            }
+
+            if (password.length() < 6 || password.length() > 20) {
+                return "A password can only consist of 6 to 20 characters.";
+            }
 
             StaffEntity staff = new StaffEntity();
             staff.setId(staffId);
