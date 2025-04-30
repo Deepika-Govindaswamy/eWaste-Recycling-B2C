@@ -17,7 +17,7 @@ public class DeviceEntity {
 
     @Id
     @GeneratedValue (strategy = GenerationType.IDENTITY)
-    private Integer deviceId;
+    private Long deviceId;
 
     private String deviceName;
 

@@ -43,7 +43,7 @@ class DeviceOwnerControllerTest {
         mockOwner.setEmail("johndoe@example.com");
 
         mockDevice = new DeviceEntity();
-        mockDevice.setDeviceId(101);
+        mockDevice.setDeviceId(1L);
         mockDevice.setDeviceOwner(mockOwner);
     }
 
