@@ -1,7 +1,7 @@
 package com.sheffield.ewaste.payment;
 
-import com.sheffield.ewaste.data_retrieval.EmailContent;
-import com.sheffield.ewaste.data_retrieval.EmailService;
+import com.sheffield.ewaste.dataretrieval.EmailContent;
+import com.sheffield.ewaste.dataretrieval.EmailService;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
 import io.swagger.v3.oas.annotations.tags.Tag;

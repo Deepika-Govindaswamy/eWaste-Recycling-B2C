@@ -1,7 +1,7 @@
 package com.sheffield.ewaste;
 
 
-import com.sheffield.ewaste.search_device_value.SearchDeviceValueResult;
+import com.sheffield.ewaste.searchdevicevalue.SearchDeviceValueResult;
 import org.assertj.core.api.Assertions;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;

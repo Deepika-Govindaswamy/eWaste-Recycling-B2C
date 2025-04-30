@@ -1,6 +1,6 @@
 package com.sheffield.ewaste;
 
-import com.sheffield.ewaste.data_retrieval.EmailService;
+import com.sheffield.ewaste.dataretrieval.EmailService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
