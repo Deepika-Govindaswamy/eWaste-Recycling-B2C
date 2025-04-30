@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.login;
+package com.sheffield.ewaste.managementsystemlogin;
 
 import com.sheffield.ewaste.staffmanagement.AdminEntity;
 import com.sheffield.ewaste.staffmanagement.AdminRepository;

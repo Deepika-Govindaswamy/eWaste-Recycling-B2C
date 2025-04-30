@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.login;
+package com.sheffield.ewaste.managementsystemlogin;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;

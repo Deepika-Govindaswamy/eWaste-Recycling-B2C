@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.login;
+package com.sheffield.ewaste.managementsystemlogin;
 
 import lombok.Data;
 
