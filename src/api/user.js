@@ -33,3 +33,30 @@ export const UserDeleteService=(id)=>{
         }
       })
 }
+export const UserBatchDeleteService=(ids)=>{
+  console.log(ids)
+  const params = new URLSearchParams();
+  return request.post(`/api/management/device-owners/batch/delete`,ids,{
+      headers: {
+        'Content-Type': 'application/json'  // 发送 JSON 数据
+      }
+    })
+}
+export const UserBatchBanService=(ids)=>{
+  console.log(ids)
+  const params = new URLSearchParams();
+  return request.post(`/api/management/device-owners/batch/ban`,ids,{
+      headers: {
+        'Content-Type': 'application/json'  // 发送 JSON 数据
+      }
+    })
+}
+export const UserBatchUnBanService=(ids)=>{
+  console.log(ids)
+  const params = new URLSearchParams();
+  return request.post(`/api/management/device-owners/batch/unban`,ids,{
+      headers: {
+        'Content-Type': 'application/json'  // 发送 JSON 数据
+      }
+    })
+}

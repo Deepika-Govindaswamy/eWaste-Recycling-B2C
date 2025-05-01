@@ -6,11 +6,21 @@ import {
 import { ref } from 'vue'
 import { useTokenStore } from '@/stores/token.js'
 const categorys = ref([])
-
+import { ElMessage } from 'element-plus'
 import { UserListService } from '@/api/user.js'
 import { UserBanService } from '@/api/user.js'
 import { UserUnbanService } from '@/api/user.js'
 import { UserDeleteService } from '@/api/user.js'
+import { UserBatchDeleteService } from '@/api/user.js'
+import { UserBatchBanService } from '@/api/user.js'
+import { UserBatchUnBanService } from '@/api/user.js'
+const multipleSelection = ref([]);
+
+const handleSelectionChange = (val) => {
+  multipleSelection.value = val;
+  console.log(multipleSelection)
+};
+
 const getAllCategory = async () => {
     try {
         const tokenStore = useTokenStore();
@@ -51,6 +61,9 @@ const unblock = async (row) => {
     }
 }
 const dialogVisible = ref(false)
+const dialogVisible1 = ref(false)
+const dialogVisibleBan = ref(false)
+const dialogVisibleUnBan = ref(false)
 const deletrow = ref(null)
 
 const openDeleteDialog = (row) => {
@@ -68,6 +81,7 @@ const deleteUser = async () => {
         categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
         dialogVisible.value = false;
         deletrow.value = null;
+        getAllCategory();
     } catch (error) {
         console.error('Error fetching categories:', error); // 捕获错误并打印
     }
@@ -76,15 +90,93 @@ const formatState = (row) => {
   return row.state === false ? 'banned' : 'normal';
 };
 
+const OpenbatchDeleteDialog = (row) => {
+  dialogVisible1.value = true; // 显示弹窗
+};
+
+const OpenbatchBlock = (row) => {
+  dialogVisibleBan.value = true; // 显示弹窗
+};
+
+const OpenbatchUnBlock = (row) => {
+  dialogVisibleUnBan.value = true; // 显示弹窗
+};
+
+const batchDelete = async() => {
+    try {
+        const tokenStore = useTokenStore();
+        const payload = {
+      ids: multipleSelection.value.map(user => user.deviceOwnerId)
+    };
+        let result = await UserBatchDeleteService(multipleSelection.value.map(user => user.deviceOwnerId));
+        //console.log('ids:', ids); // 打印 API 返回的数据
+        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        dialogVisible.value = false;
+        deletrow.value = null;
+        getAllCategory();
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+    dialogVisible1.value = false;
+    ElMessage.success('delete success!');
+}
+
+const batchBan = async() => {
+    try {
+        const tokenStore = useTokenStore();
+        const payload = {
+      ids: multipleSelection.value.map(user => user.deviceOwnerId)
+    };
+        let result = await UserBatchBanService(multipleSelection.value.map(user => user.deviceOwnerId));
+        //console.log('ids:', ids); // 打印 API 返回的数据
+        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        dialogVisible.value = false;
+        deletrow.value = null;
+        getAllCategory();
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+    dialogVisibleBan.value = false;
+    ElMessage.success('delete success!');
+}
+
+const batchUnBan = async() => {
+    try {
+        const tokenStore = useTokenStore();
+        const payload = {
+      ids: multipleSelection.value.map(user => user.deviceOwnerId)
+    };
+        let result = await UserBatchUnBanService(multipleSelection.value.map(user => user.deviceOwnerId));
+        //console.log('ids:', ids); // 打印 API 返回的数据
+        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
+        dialogVisible.value = false;
+        deletrow.value = null;
+        getAllCategory();
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+    dialogVisibleUnBan.value = false;
+    ElMessage.success('delete success!');
+}
+
 </script>
 <template>
     <el-card class="page-container">
         <template #header>
             <div class="header">
                 <span>User Management</span>
+                
+                <div>
+                <el-input v-model="staffname" style="width: 240px" placeholder="search staff by name" />
+                <el-button type="primary" @Click="searchStaff">search</el-button>
+                <el-button type="danger" @click="OpenbatchDeleteDialog" :disabled="multipleSelection.length === 0">Batch Delete</el-button>
+                <el-button type="warning" @click="OpenbatchBlock" :disabled="multipleSelection.length === 0">Batch Block</el-button>
+                <el-button type="success" @click="OpenbatchUnBlock" :disabled="multipleSelection.length === 0">Batch Unblock</el-button>
+            </div>
             </div>
         </template>
-        <el-table :data="categorys" style="width: 100%">
+        <el-table :data="categorys" style="width: 100%" @selection-change="handleSelectionChange">
+            <el-table-column type="selection" width="55" />
             <el-table-column label="deviceOwnerId" prop="deviceOwnerId" width="100"> </el-table-column>
             <el-table-column label="UserName" prop="username"></el-table-column>
             <el-table-column label="Email" prop="email"></el-table-column>
@@ -107,8 +199,41 @@ const formatState = (row) => {
             </el-form>
             <template #footer>
                 <span class="dialog-footer">
-                    <el-button @click="dialogVisible = false">cancel</el-button>
+                    <el-button @Click="dialogVisible = false">cancel</el-button>
                     <el-button type="primary" @Click="deleteUser()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
+        <el-dialog v-model="dialogVisible1" title="Delete Batch User" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+            <div>are you sure to delete these device Owners?</div>
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @Click="dialogVisible1 = false">cancel</el-button>
+                    <el-button type="primary" @Click="batchDelete()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
+        <el-dialog v-model="dialogVisibleBan" title="Block Batch User" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+            <div>are you sure to block these device Owners?</div>
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @Click="dialogVisibleBan = false">cancel</el-button>
+                    <el-button type="primary" @Click="batchBan()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
+        <el-dialog v-model="dialogVisibleUnBan" title="Unlock Batch User" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+            <div>are you sure to unlock these device Owners?</div>
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @Click="dialogVisibleUnBan = false">cancel</el-button>
+                    <el-button type="primary" @Click="batchUnBan()"> confirm </el-button>
                 </span>
             </template>
         </el-dialog>
