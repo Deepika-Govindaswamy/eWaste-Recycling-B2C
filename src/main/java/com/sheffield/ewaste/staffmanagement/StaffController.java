@@ -14,7 +14,6 @@ import org.springframework.web.bind.annotation.RestController;
 import java.util.List;
 
 /**
- * Yiming Li 06/03/2025
  * staff controller response the client
  */
 @RestController

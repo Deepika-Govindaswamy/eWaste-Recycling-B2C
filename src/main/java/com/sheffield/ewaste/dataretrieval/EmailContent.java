@@ -1,9 +1,11 @@
 package com.sheffield.ewaste.dataretrieval;
 
+/**
+ * this the class more like data retrieval entity, however, it not write into database,
+ * so just keep the current name
+ */
 public class EmailContent {
-    private String emailFrom;
     private String emailTo;
-    private String subject;
     private String chargeAmount;
     private String dataType;
     private String dataSize;
@@ -31,10 +33,10 @@ public class EmailContent {
     public String emailContent() {
         return String.format("Dear Customer,%n%n" +
                         "Thank you for using our data retrieval service.%n%n" +
-                        "Your subscribed data duration is : %s%n" +
-                        "Data storage type: %s%n" +
-                        "Data storage capacity: %s%n" +
-                        "You can access it from : %s.%n%n" +
+                        "Your subscribed data duration is : %s,%n" +
+                        "Data storage type: %s,%n" +
+                        "Data storage capacity: %s.%n%n" +
+//                        "You can access it from : %s.%n%n" +
                         "Best regards,%neWaste Team",
                 dataDuration, dataType, dataSize, secureLink);
     }

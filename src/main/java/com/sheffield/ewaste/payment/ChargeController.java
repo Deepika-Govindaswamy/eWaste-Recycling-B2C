@@ -25,7 +25,8 @@ public class ChargeController {
     private EmailService emailService;
 
     /**
-     * handle payment
+     * handle payment, it actually should move to data retrieval folder. However, there is only payment scene,
+     * I will just put it here.
      *
      * @param token received the frontend token
      * @param amount send amount

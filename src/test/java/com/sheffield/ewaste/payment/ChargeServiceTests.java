@@ -1,17 +1,15 @@
 package com.sheffield.ewaste.payment;
 
-import com.sheffield.ewaste.payment.ChargeService;
 import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.test.context.TestPropertySource;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
-public class ChargeTests {
+public class ChargeServiceTests {
     @Autowired
     private ChargeService chargeService;
 
