@@ -245,6 +245,7 @@ public class DeviceManagementService {
 
         String[] lines = fileContent.split("\\n");
         List<MarketDeviceEntity> devices = new ArrayList<>();
+        java.util.Set<String> processedLines = new java.util.HashSet<>();
 
         for (String line : lines) {
             if (line.trim().isEmpty()) {
@@ -255,6 +256,10 @@ public class DeviceManagementService {
             String[] parts = line.trim().split("\\s+");
             if (parts.length != 6) {
                 return "The text format is incorrect. Format of each line should be: 'type brand name storage color price'.";
+            }
+            
+            if (!processedLines.add(line.trim())) {
+                continue;
             }
 
             String type = parts[0];

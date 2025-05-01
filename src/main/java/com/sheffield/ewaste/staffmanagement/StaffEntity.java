@@ -12,8 +12,6 @@ import lombok.Setter;
 public class StaffEntity {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.UUID)
-
     private String id;
 
     private String name;
@@ -29,6 +27,5 @@ public class StaffEntity {
     private Boolean pageManagement;
 
     private Boolean state;
-
 }
 

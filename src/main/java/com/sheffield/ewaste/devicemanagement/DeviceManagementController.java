@@ -48,7 +48,7 @@ public class DeviceManagementController {
         String color = device.getColor();
         Float price = device.getPrice();
 
-        if (staffId == null || name == null || type == null || brand == null || price == null) {
+        if (staffId == null || name == null || type == null || brand == null || price == null || color == null) {
             return ResponseEntity.badRequest().body("Missing required fields. Please enter at least type, brand, name, price.");
         }
 

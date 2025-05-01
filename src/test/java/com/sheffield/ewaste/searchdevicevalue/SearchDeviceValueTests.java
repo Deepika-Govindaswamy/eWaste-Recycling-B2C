@@ -1,4 +1,4 @@
-package com.sheffield.ewaste;
+package com.sheffield.ewaste.searchdevicevalue;
 
 
 import com.sheffield.ewaste.searchdevicevalue.SearchDeviceValueResult;

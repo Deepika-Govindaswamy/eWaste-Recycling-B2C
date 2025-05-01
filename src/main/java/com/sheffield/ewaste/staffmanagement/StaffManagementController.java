@@ -45,13 +45,18 @@ public class StaffManagementController {
         String staffId = staff.getId();
         String name = staff.getName();
         String password = staff.getPassword();
+        Boolean userManagement = staff.getUserManagement();
+        Boolean deviceManagement = staff.getDeviceManagement();
+        Boolean orderManagement = staff.getOrderManagement();
+        Boolean pageManagement = staff.getPageManagement();
         
         // Check required fields
-        if (adminId == null || staffId == null || name == null || password == null) {
+        if (adminId == null || staffId == null || name == null || password == null ||
+                userManagement == null || deviceManagement == null || orderManagement == null || pageManagement == null) {
             return ResponseEntity.badRequest().body("Missing required fields");
         }
 
-        StaffEntity newStaff = staffService.createStaff(adminId, staffId, name, password);
+        StaffEntity newStaff = staffService.createStaff(adminId, staffId, name, password, userManagement, deviceManagement, orderManagement, pageManagement);
 
         if (newStaff == null) {
             return ResponseEntity.status(HttpStatus.FORBIDDEN).body("The admin does not exist or has no permission.");

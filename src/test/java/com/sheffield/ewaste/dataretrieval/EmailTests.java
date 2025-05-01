@@ -1,4 +1,4 @@
-package com.sheffield.ewaste;
+package com.sheffield.ewaste.dataretrieval;
 
 import com.sheffield.ewaste.dataretrieval.EmailService;
 import org.junit.jupiter.api.Test;

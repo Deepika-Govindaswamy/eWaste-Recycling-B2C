@@ -1,4 +1,4 @@
-package com.sheffield.ewaste;
+package com.sheffield.ewaste.payment;
 
 import com.sheffield.ewaste.payment.ChargeService;
 import com.stripe.exception.StripeException;

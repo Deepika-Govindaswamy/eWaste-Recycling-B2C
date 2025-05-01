@@ -59,7 +59,8 @@ public class StaffManagementService {
      * @return the created StaffEntity if successful, null if admin not found or lacks permission
      */
     @Transactional
-    public StaffEntity createStaff(String adminId, String staffId, String name, String password) {
+    public StaffEntity createStaff(String adminId, String staffId, String name, String password,
+                                   Boolean userManagement, Boolean deviceManagement, Boolean orderManagement, Boolean pageManagement) {
 
         if (validateAdmin(adminId) == null) {
             return null;
@@ -69,12 +70,11 @@ public class StaffManagementService {
         staff.setId(staffId);
         staff.setName(name);
         staff.setPassword(password);
-
-        // Set default values for permissions (all true)
-        staff.setUserManagement(true);
-        staff.setDeviceManagement(true);
-        staff.setOrderManagement(true);
-        staff.setPageManagement(true);
+        
+        staff.setUserManagement(userManagement);
+        staff.setDeviceManagement(deviceManagement);
+        staff.setOrderManagement(orderManagement);
+        staff.setPageManagement(pageManagement);
 
         staff.setState(true);
 
@@ -269,15 +269,21 @@ public class StaffManagementService {
         // Split the content into lines
         String[] lines = fileContent.split("\\n");
         List<StaffEntity> staffs = new ArrayList<>();
+        // Use hashset to check if the line has been processed
+        java.util.Set<String> processedLines = new java.util.HashSet<>();
 
         for (String line : lines) {
             if (line.trim().isEmpty()) {
                 continue;
             }
-
+            
             String[] parts = line.trim().split("\\s+");
             if (parts.length != 3) {
                 return "The text format is incorrect. Format of each line should be: 'staffId name password'.";
+            }
+            
+            if (!processedLines.add(line.trim())) {
+                continue;
             }
 
             String staffId = parts[0];
