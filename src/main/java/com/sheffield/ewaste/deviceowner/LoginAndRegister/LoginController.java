@@ -1,7 +1,7 @@
-package com.sheffield.ewaste.DeviceOwner.LoginAndRegister;
+package com.sheffield.ewaste.deviceowner.LoginAndRegister;
 
-import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
-import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
+import com.sheffield.ewaste.deviceowner.DeviceOwnerEntity;
+import com.sheffield.ewaste.deviceowner.DeviceOwnerRepository;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.http.HttpHeaders;
