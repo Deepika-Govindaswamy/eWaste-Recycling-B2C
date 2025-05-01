@@ -11,6 +11,7 @@ import lombok.Setter;
 public class MarketDeviceEntity {
 
     @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer id;
 
     private String type;
