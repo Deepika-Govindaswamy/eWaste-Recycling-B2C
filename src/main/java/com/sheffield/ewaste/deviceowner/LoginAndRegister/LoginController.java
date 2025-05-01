@@ -1,94 +1,84 @@
-//package com.sheffield.ewaste.DeviceOwner.LoginAndRegister;
-//
-//import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
-//import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
-//import lombok.RequiredArgsConstructor;
-//import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-//import org.springframework.ui.Model;
-//import org.springframework.web.bind.annotation.GetMapping;
-//import org.springframework.web.bind.annotation.RestController;
-//
-//import java.security.Principal;
-//import java.util.Map;
-//
-//@RestController
-//@RequiredArgsConstructor
-//public class LoginController {
-//
-//    private final DeviceOwnerRepository deviceOwnerRepository;
-//
-//    @GetMapping("/") // <- replace this with the api endpoint for landing page /....
-//    public String getUserDetails (OAuth2AuthenticationToken token) {
-//
-//        Map<String, Object> attrs = token.getPrincipal().getAttributes();
-//
-//        String email      = (String) attrs.get("email");
-//        String firstName  = (String) attrs.getOrDefault("given_name", "");
-//        String lastName   = (String) attrs.getOrDefault("family_name", "");
-//        String username   = (String) attrs.getOrDefault("name", email); // fallback
-//
-//
-//        DeviceOwnerEntity owner = new DeviceOwnerEntity();
-//
-//        owner.setFirstName(firstName);
-//        owner.setLastName(lastName);
-//        owner.setUsername(email);
-//        owner.setEmail(email);
-//
-//        deviceOwnerRepository.save(owner);
-//
-//        return "User saved";
-//
-//    }
-//}
-//
-//
-////import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
-////import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
-////import lombok.RequiredArgsConstructor;
-////import org.springframework.http.HttpStatus;
-////import org.springframework.http.ResponseEntity;
-////import org.springframework.security.core.Authentication;
-////import org.springframework.security.core.annotation.AuthenticationPrincipal;
-////import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-////import org.springframework.security.oauth2.core.user.OAuth2User;
-////import org.springframework.web.bind.annotation.*;
-////
-////import java.security.Principal;
-////
-////@RestController
-////@RequiredArgsConstructor
-//////@RequestMapping("/api")
-////public class LoginController {
-////
-////    private final DeviceOwnerRepository deviceOwnerRepository;
-////
-////    @RequestMapping("/userDetails")
-////    public Principal userDetails(Principal principal) {
-////        return principal;
-////    }
-////
-////    @GetMapping("/user")
-////    public ResponseEntity<?> getLoggedInUser(Authentication authentication) {
-////
-////        if (authentication == null){
-////            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("You are not logged in");
-////        }
-////
-////        if ( !(authentication.getPrincipal() instanceof OAuth2User)) {
-////            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("Not an OAuth2User");
-////        }
-////
-////        OAuth2User oauth2User = (OAuth2User) authentication.getPrincipal();
-////        DeviceOwnerEntity deviceOwner = new DeviceOwnerEntity();
-////
-////        deviceOwner.setFirstName(oauth2User.getAttribute("given_name"));
-////        deviceOwner.setLastName(oauth2User.getAttribute("family_name"));
-////        deviceOwner.setUsername(oauth2User.getAttribute("name"));
-////        deviceOwner.setEmail(oauth2User.getAttribute("email"));
-////
-////        deviceOwnerRepository.save(deviceOwner);
-////
-////        return ResponseEntity.ok(oauth2User.getAttributes());
-////    }
-////}
+package com.sheffield.ewaste.DeviceOwner.LoginAndRegister;
+
+import com.sheffield.ewaste.DeviceOwner.DeviceOwnerEntity;
+import com.sheffield.ewaste.DeviceOwner.DeviceOwnerRepository;
+import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
+import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.net.URI;
+import java.security.Principal;
+import java.util.Map;
+
+@Slf4j
+@RestController
+@RequiredArgsConstructor
+public class LoginController {
+
+    private final DeviceOwnerRepository deviceOwnerRepository;
+
+
+    @GetMapping("/hello") // <- replace this with the url for landing page /....
+    public ResponseEntity<Void> getUserDetails (Principal principal) {
+
+        if (!(principal instanceof OAuth2AuthenticationToken oauthToken)) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).build();
+        }
+
+        log.info("principal info: {}", principal.toString());
+
+        Map<String, Object> attrs = oauthToken.getPrincipal().getAttributes();
+        String registrationId = oauthToken.getAuthorizedClientRegistrationId();
+
+        String email = null;
+        String firstName = "";
+        String lastName = "";
+        String username = "";
+
+        if ("google".equalsIgnoreCase(registrationId)) {
+            email = (String) attrs.get("email");
+            firstName = (String) attrs.getOrDefault("given_name", "");
+            lastName = (String) attrs.getOrDefault("family_name", "");
+            username = email;
+        }
+
+        else if ("github".equalsIgnoreCase(registrationId)) {
+            username = (String) attrs.get("login");
+            String fullName = (String) attrs.getOrDefault("name", username);
+            String[] names = fullName != null ? fullName.trim().split(" ", 2) : new String[]{"", ""};
+            firstName = names.length > 0 ? names[0] : "";
+            lastName = names.length > 1 ? names[1] : "";
+            email = "no-email-";
+        }
+
+
+        // Check if the user already exists
+        if (!deviceOwnerRepository.existsByEmail(email)) {
+            DeviceOwnerEntity newUser = DeviceOwnerEntity.builder()
+                    .email(email)
+                    .firstName(firstName)
+                    .lastName(lastName)
+                    .username(username)
+                    .build();
+
+            deviceOwnerRepository.save(newUser);
+            log.info("New user saved to DB: {}", newUser);
+        } else {
+            log.info("User already exists: {}", email);
+        }
+        HttpHeaders headers = new HttpHeaders();
+        headers.setLocation(URI.create("https://www.sheffield.ac.uk/"));
+
+        return new ResponseEntity<>(headers, HttpStatus.FOUND);
+
+    }
+
+
+}
+
+

@@ -115,17 +115,3 @@ public class DeviceOwnerController {
         }
     }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
