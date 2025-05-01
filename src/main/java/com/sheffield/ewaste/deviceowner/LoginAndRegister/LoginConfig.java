@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.DeviceOwner.LoginAndRegister;
+package com.sheffield.ewaste.deviceowner.LoginAndRegister;
 
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

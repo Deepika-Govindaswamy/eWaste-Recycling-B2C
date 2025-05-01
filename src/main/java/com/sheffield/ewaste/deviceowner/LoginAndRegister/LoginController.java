@@ -56,8 +56,6 @@ public class LoginController {
             email = "no-email-";
         }
 
-
-        // Check if the user already exists
         if (!deviceOwnerRepository.existsByEmail(email)) {
             DeviceOwnerEntity newUser = DeviceOwnerEntity.builder()
                     .email(email)
@@ -71,14 +69,13 @@ public class LoginController {
         } else {
             log.info("User already exists: {}", email);
         }
+
         HttpHeaders headers = new HttpHeaders();
         headers.setLocation(URI.create("https://www.sheffield.ac.uk/"));
 
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
 
     }
-
-
 }
 
 

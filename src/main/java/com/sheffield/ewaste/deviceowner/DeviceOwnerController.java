@@ -114,4 +114,25 @@ public class DeviceOwnerController {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
         }
     }
+
+    @PutMapping("/changePassword")
+    public ResponseEntity<String> changePassword(
+            @RequestParam String email,
+            @RequestParam String oldPassword,
+            @RequestParam String newPassword) {
+
+        Optional<DeviceOwnerEntity> optionalOwner =
+                deviceOwnerRepository.findByEmailAndPassword(email, oldPassword);
+
+        if (optionalOwner.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
+                    .body("Invalid username or password.");
+        }
+
+        DeviceOwnerEntity owner = optionalOwner.get();
+        owner.setPassword(newPassword);
+        deviceOwnerRepository.save(owner);
+
+        return ResponseEntity.ok("Password changed successfully.");
+    }
 }
