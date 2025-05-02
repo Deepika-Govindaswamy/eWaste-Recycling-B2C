@@ -14,7 +14,7 @@ public class SecurityConfig {
 //    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
 //        http
 //                .cors(cors -> cors.disable()) // 可启用也可禁用，按需
-//                .csrf(csrf -> csrf.disable()) // ✅ 新写法，替代 .csrf().disable()
+//                .csrf(csrf -> csrf.disable()) // 新写法，替代 .csrf().disable()
 //                .authorizeHttpRequests(auth -> auth
 //                        .anyRequest().permitAll()
 //                );
