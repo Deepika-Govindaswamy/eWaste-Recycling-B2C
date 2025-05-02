@@ -46,7 +46,6 @@ const categorys = ref([
 .page-container {
     min-height: 100%;
     box-sizing: border-box;
-
     .header {
         display: flex;
         align-items: center;

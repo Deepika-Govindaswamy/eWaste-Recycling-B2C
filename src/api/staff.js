@@ -7,7 +7,8 @@ export const userLoginService=(loginData)=>{
     const params = new URLSearchParams();
     return request.post('/api/login',loginData,{
         headers: {
-          'Content-Type': 'application/json'  // send Json
+          'Content-Type': 'application/json',  // send Json
+  'Accept': 'application/json'
         }
       })
 }
@@ -130,6 +131,8 @@ export const DeviceServiceM = (id,name,authority)=>{
 
 export const BatchCreateService = (id,file)=>{
   const tokenStore = useTokenStore()
+  console.log('上传文件', file);
+    console.log('adminId', userInfo.id);
   const formData = new FormData(); 
   formData.append('adminId', id); 
   formData.append('file', file); 

@@ -14,6 +14,7 @@ import { UserDeleteService } from '@/api/user.js'
 import { UserBatchDeleteService } from '@/api/user.js'
 import { UserBatchBanService } from '@/api/user.js'
 import { UserBatchUnBanService } from '@/api/user.js'
+import { UserSearchService } from '@/api/user.js'
 const multipleSelection = ref([]);
 
 const handleSelectionChange = (val) => {
@@ -34,6 +35,57 @@ const getAllCategory = async () => {
     }
 }
 getAllCategory();
+const id = ref('');
+const username = ref('')
+const firstName = ref('')
+const lastName = ref('')
+const state = ref('')
+const value = ref()
+const options = [
+  {
+    value: 'id',
+    label: 'id',
+  },
+  {
+    value: 'username',
+    label: 'username',
+  },
+  {
+    value: 'firstName',
+    label: 'firstname',
+  },
+  {
+    value: 'lastName',
+    label: 'lastname',
+  },
+]
+
+const searchUser = async() =>{
+  try {
+      
+      const tokenStore = useTokenStore();
+      if(value.value == 'id'){ id.value = search.value }
+      else if(value.value == 'username'){ username.value = search.value }
+      else if(value.value == 'firstName'){ firstName.value = search.value }
+      else if(value.value == 'lastName'){ lastName.value = search.value }
+      console.log("信息：：：",search.value)
+      console.log("信息：：：",id.value)
+      console.log("信息：：：",username.value)
+      console.log("信息：：：",firstName.value)
+      console.log("信息：：：",lastName.value)
+      let result = await UserSearchService(id.value,username.value,firstName.value,lastName.value,state.value);
+      id.value = ''
+      username.value = ''
+      firstName.value = ''
+      lastName.value = ''
+      console.log("search result11111",categorys.value)
+      categorys.value = result.content;
+      console.log("search result",categorys.value)
+  } catch (error) {
+      console.error('Error fetching categories:', error); 
+  }
+}
+
 const block = async (row) => {
     try {
         console.log(row.deviceOwnerId)
@@ -65,6 +117,7 @@ const dialogVisible1 = ref(false)
 const dialogVisibleBan = ref(false)
 const dialogVisibleUnBan = ref(false)
 const deletrow = ref(null)
+const search = ref(null)
 
 const openDeleteDialog = (row) => {
   deletrow.value = row; // 存储整行数据，而不是 id
@@ -109,8 +162,6 @@ const batchDelete = async() => {
       ids: multipleSelection.value.map(user => user.deviceOwnerId)
     };
         let result = await UserBatchDeleteService(multipleSelection.value.map(user => user.deviceOwnerId));
-        //console.log('ids:', ids); // 打印 API 返回的数据
-        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
         dialogVisible.value = false;
         deletrow.value = null;
         getAllCategory();
@@ -165,10 +216,12 @@ const batchUnBan = async() => {
         <template #header>
             <div class="header">
                 <span>User Management</span>
-                
                 <div>
-                <el-input v-model="staffname" style="width: 240px" placeholder="search staff by name" />
-                <el-button type="primary" @Click="searchStaff">search</el-button>
+                <el-select v-model="value" placeholder="Select by" style="width: 240px">
+      <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
+    </el-select>
+                <el-input v-model="search" style="width: 240px" placeholder="input details" />
+                <el-button type="primary" @Click="searchUser()">search</el-button>
                 <el-button type="danger" @click="OpenbatchDeleteDialog" :disabled="multipleSelection.length === 0">Batch Delete</el-button>
                 <el-button type="warning" @click="OpenbatchBlock" :disabled="multipleSelection.length === 0">Batch Block</el-button>
                 <el-button type="success" @click="OpenbatchUnBlock" :disabled="multipleSelection.length === 0">Batch Unblock</el-button>
@@ -179,6 +232,8 @@ const batchUnBan = async() => {
             <el-table-column type="selection" width="55" />
             <el-table-column label="deviceOwnerId" prop="deviceOwnerId" width="100"> </el-table-column>
             <el-table-column label="UserName" prop="username"></el-table-column>
+            <el-table-column label="FirstName" prop="firstName"></el-table-column>
+            <el-table-column label="LastName" prop="lastName"></el-table-column>
             <el-table-column label="Email" prop="email"></el-table-column>
             <el-table-column label="State" prop="state" :formatter="formatState"></el-table-column>
             <el-table-column label="option" width="100">

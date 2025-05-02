@@ -5,6 +5,7 @@ import {
 } from '@element-plus/icons-vue'
 import { ref ,computed } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import { UploadFilled } from '@element-plus/icons-vue'
 import { useTokenStore } from '@/stores/token.js'
 import { DeviceListService } from '@/api/device.js'
 import { DeviceDeleteService } from '@/api/device.js'
@@ -15,6 +16,8 @@ import { UpdatePrice } from '@/api/device'
 import { UpdateName } from '@/api/device'
 import { UpdateColor } from '@/api/device'
 import { UpdateBrand } from '@/api/device'
+import { BatchDeviceCreateService } from '@/api/device.js'
+import { DeviceSearchService } from '@/api/device.js'
 import { ElMessage } from 'element-plus'
 const categorys = ref([])
 const useStore = useTokenStore();
@@ -29,6 +32,7 @@ const price = ref()
 const name = ref()
 const color = ref()
 const brand = ref()
+const devicename = ref()
 const DeviceData = ref({
     id:'',
     type: '',
@@ -47,6 +51,8 @@ const paginatedData = computed(() => {
   const end = start + pageSize.value
   return categorys.value.slice(start, end)
 })
+const uploadedFile = ref(null)
+const uploadRef = ref(null)
 const getDeviceCategory = async() => {
     try {
         let result = await DeviceListService(userInfo.id);
@@ -134,6 +140,46 @@ const editDevice = async () => {
   }
 }
 
+const beforeUpload = (file) => {
+  const isTxt = file.type === 'text/plain';
+  if (!isTxt) {
+    ElMessage.error('Only .txt files are allowed');
+  }
+  return isTxt;
+};
+const handleFileChange = (file) => {
+  uploadedFile.value = file.raw 
+}
+const handleExceed = () => {
+  ElMessage.warning('Only one file is allowed!')
+}
+const handleUploadClick = async () => {
+  if (!uploadedFile.value) {
+    ElMessage.warning('Please select a file first.')
+    return
+  }
+  try {
+    let result = await BatchDeviceCreateService(userInfo.id,uploadedFile.value);
+    uploadedFile.value = null
+    uploadRef.value.clearFiles()
+    getDeviceCategory()
+  } catch (err) {
+    ElMessage.error('Upload failed: ' + (err.response?.data || err.message))
+  }
+}
+
+const searchDevice = async() =>{
+  try {
+      
+      const tokenStore = useTokenStore();
+      let result = await DeviceSearchService(userInfo.id,devicename);
+      categorys.value = result;
+      console.log("search result",categorys.value)
+  } catch (error) {
+      console.error('Error fetching categories:', error); 
+  }
+}
+
 
 
 </script>
@@ -141,7 +187,11 @@ const editDevice = async () => {
     <el-card class="page-container">
         <template #header>
             <div class="header">
-                <span>Item Management</span>
+                <span>Device Management</span>
+                <div>
+                <el-input v-model="devicename" style="width: 240px" placeholder="search device by name" />
+                <el-button type="primary" @Click="searchDevice()">search</el-button>
+            </div>
                 <div class="extra">
                     <el-button type="primary" @Click="openCreateDialog()">add a new kind of device</el-button>
                 </div>
@@ -151,6 +201,7 @@ const editDevice = async () => {
             <el-table-column label="device ID" prop="id"> </el-table-column>
             <el-table-column label="type" prop="type"></el-table-column>
             <el-table-column label="brand" prop="brand"></el-table-column>
+            <el-table-column label="name" prop="name"></el-table-column>
             <el-table-column label="storage" prop="storage"></el-table-column>
             <el-table-column label="color" prop="color"></el-table-column>
             <el-table-column label="price" prop="price"></el-table-column>
@@ -165,6 +216,28 @@ const editDevice = async () => {
             </template>
         </el-table>
         <el-pagination background layout="prev, pager, next" :total="categorys.length" :page-size="pageSize" v-model:current-page="currentPage" style="margin-top: 20px; text-align: right;"/>
+        <el-upload
+    drag
+    ref="uploadRef"
+    :limit="1"
+    :before-upload="beforeUpload"
+    :on-change="handleFileChange"
+    :on-exceed="handleExceed"
+    :auto-upload = false
+    accept=".txt"
+  >
+    <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+    <div class="el-upload__text">
+      Drop file here or <em>click to upload</em>
+    </div>
+    <template #tip>
+      <div class="el-upload__tip">
+        you can only upload .txt file!
+      </div>
+      <el-button type="primary" @click="handleUploadClick()">Create devices in batches</el-button>
+        
+    </template>
+  </el-upload>
         <el-dialog v-model="dialogVisibleDelete" title="Delete Device" width="30%">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
             <div>are you sure to delete this?</div>

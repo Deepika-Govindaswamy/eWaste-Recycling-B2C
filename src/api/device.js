@@ -95,3 +95,28 @@ export const UpdateBrand = (id,name,authority)=>{
         headers: { 'Authorization': tokenStore.token }
     })
 }
+
+export const BatchDeviceCreateService = (id,file)=>{
+  const tokenStore = useTokenStore()
+  console.log('上传文件', file);
+    console.log('adminId', id);
+  const formData = new FormData(); 
+  formData.append('staffId', id); 
+  formData.append('file', file); 
+
+  return request.post('/device-management/create/batch-create', formData, {
+    headers: {
+      'Authorization': tokenStore.token,
+    }
+  });
+}
+
+export const DeviceSearchService = (id,name)=>{
+  const tokenStore = useTokenStore()
+  console.log("Id:",id)
+  console.log("Name",name.value)
+  return request.get('/device-management/search/name', {
+    params: { staffId: id ,deviceName: name.value},  
+    headers: { 'Authorization': tokenStore.token }
+})
+}

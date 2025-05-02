@@ -34,8 +34,9 @@ const user_mamagement = ref()
 const page_mamagement = ref()
 const order_mamagement = ref()
 const device_mamagement = ref()
-const uploadRef = ref()
+const uploadRef = ref(null)
 const uploadedFile = ref(null)
+
 
 const StaffData = ref({
     id:'',
@@ -47,15 +48,7 @@ const StaffData = ref({
     pageManagement:false,
     state:true
 })
-const handleClose = () => {
-  ElMessageBox.confirm('Are you sure to close this dialog?')
-    .then(() => {
-      done()
-    })
-    .catch(() => {
-      // catch error
-    })
-}
+
 const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
 
@@ -224,11 +217,14 @@ const handleUploadClick = async () => {
   }
   try {
     let result = await BatchCreateService(userInfo.id,uploadedFile.value);
-    ElMessage.success('Upload successful: ' + res.data)
+    ElMessage.success(result)
     uploadedFile.value = null
     uploadRef.value.clearFiles()
+    getStaffCategory()
   } catch (err) {
-    ElMessage.error('Upload failed: ' + (err.response?.data || err.message))
+    const errorMessage = err?.response?.data || err.message || 'Upload failed.'
+    console.error('上传失败，后端返回：', errorMessage)
+    ElMessage.error(errorMessage)
   }
 }
 
@@ -240,7 +236,7 @@ const handleUploadClick = async () => {
                 <span>Staff Management</span>
                 <div>
                 <el-input v-model="staffname" style="width: 240px" placeholder="search staff by name" />
-                <el-button type="primary" @Click="searchStaff">search</el-button>
+                <el-button type="primary" @Click="searchStaff()">search</el-button>
             </div>
                 <div class="extra">
                     <el-button type="primary" @click="dialogVisible = true">Add a new staff</el-button>
@@ -297,6 +293,7 @@ const handleUploadClick = async () => {
     </el-card>
     <el-upload
     drag
+    ref="uploadRef"
     :limit="1"
     :before-upload="beforeUpload"
     :on-change="handleFileChange"
@@ -319,7 +316,7 @@ const handleUploadClick = async () => {
 
     <el-dialog v-model="dialogVisible" title="Add new staff" width="500" >
     <span>Create a new account</span>
- 
+      <el-input v-model="StaffData.id" placeholder="Please input StaffID"/>
       <el-input v-model="StaffData.name" placeholder="Please input StaffName"/>
       <el-input v-model="StaffData.password" type="password" placeholder="Please input password" show-password
       />

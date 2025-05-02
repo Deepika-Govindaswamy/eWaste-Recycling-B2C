@@ -60,3 +60,12 @@ export const UserBatchUnBanService=(ids)=>{
       }
     })
 }
+
+export const UserSearchService = (id,username,firstname,lastname,state)=>{
+  const tokenStore = useTokenStore()
+  console.log("Firstname",firstname)
+  return request.get(`/api/management/device-owners/search`, {
+    params: { id: id ,username:username, firstName:firstname,lastName:lastname, state:state},  
+    headers: { 'Authorization': tokenStore.token }
+})
+}

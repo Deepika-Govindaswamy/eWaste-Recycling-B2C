@@ -13,7 +13,19 @@ import {
     CaretBottom
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
+import { useRouter } from 'vue-router'
+import { ElMessage } from 'element-plus'
 import StatisticManagement from './StatisticManagement.vue';
+const router = useRouter()
+
+const handleCommand = (command) => {
+  if (command === 'setting') {
+    router.push('/settings') 
+  } else if (command === 'logout') {
+    ElMessage.success('Logout successful')
+    router.push('/login') 
+  }
+}
 const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
 console.log("当前用户信息： ",userInfo)
@@ -71,7 +83,7 @@ console.log("当前用户信息： ",userInfo)
             <!-- 头部区域 -->
             <el-header>
                 <div>welcome to eWaste-staff system</div>
-                <el-dropdown placement="bottom-end">
+                <el-dropdown placement="bottom-end" @command="handleCommand">
                     <span class="el-dropdown__box">
                         <el-avatar :src="avatar" />
                         <el-icon>
@@ -80,7 +92,7 @@ console.log("当前用户信息： ",userInfo)
                     </span>
                     <template #dropdown>
                         <el-dropdown-menu>
-                            <el-dropdown-item command="setting" :icon="User">setting</el-dropdown-item>
+                            <el-dropdown-item command="setting" :icon="User" >setting</el-dropdown-item>
                             <el-dropdown-item command="logout" :icon="SwitchButton">logout</el-dropdown-item>
                         </el-dropdown-menu>
                     </template>
