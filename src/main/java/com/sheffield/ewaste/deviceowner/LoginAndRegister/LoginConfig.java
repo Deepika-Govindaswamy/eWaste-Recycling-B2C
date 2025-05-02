@@ -44,14 +44,14 @@ import org.springframework.security.config.annotation.web.configurers.AbstractHt
 import org.springframework.security.web.SecurityFilterChain;
 import org.springframework.web.cors.CorsConfigurationSource;
 
-@Slf4j
+/*@Slf4j
 @Configuration
 @EnableWebSecurity
-@RequiredArgsConstructor
+@RequiredArgsConstructor*/
 public class LoginConfig {
 
     // 如果你选择用自动注入 Cors 配置类，也可以把这一行替换成 @Autowired
-    private final CorsConfigurationSource corsConfigurationSource = new CorsConfig().corsConfigurationSource();
+   /* private final CorsConfigurationSource corsConfigurationSource = new CorsConfig().corsConfigurationSource();
 
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
@@ -73,5 +73,5 @@ public class LoginConfig {
         log.info("SecurityFilterChain initialized successfully");
 
         return http.build();
-    }
+    }*/
 }
