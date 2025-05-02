@@ -15,8 +15,6 @@ public class ChargeService {
      */
     @Value("${stripe.api.test-private-key}")
     private String stripeTestPrivateKey;
-//    final String PRIVATE_KEY_TEST=
-//            "sk_test_51R1Srt01KLYJsxPt2PBW1eFJtHXJSw1xg6pxUQaSr6ArlXDtZakErBYir36A8m9mtkaatHU4paxECo58vwgeGXwU00gwK4HIAH";
     final String DEFAULT_CURRENCY_CODE = "GBP";
     final int CONVERT_CONSTANT = 100;
 
