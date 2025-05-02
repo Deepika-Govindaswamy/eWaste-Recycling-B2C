@@ -1,6 +1,7 @@
 package com.sheffield.ewaste.staffmanagement;
 
 
+import com.sheffield.ewaste.devicemanagement.MarketDeviceEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.Optional;
@@ -16,4 +17,5 @@ import java.util.Optional;
  */
 public interface StaffRepository extends JpaRepository<StaffEntity, String> {
     Optional<StaffEntity> findByName(String name);
+    Optional<StaffEntity> findExistStaff(String id, String name, String password);
 }

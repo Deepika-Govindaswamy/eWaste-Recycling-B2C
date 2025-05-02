@@ -290,6 +290,11 @@ public class StaffManagementService {
             String name = parts[1];
             String password = parts[2];
 
+            boolean exist = staffRepository
+                    .findExistStaff(staffId, name, password)
+                    .isPresent();
+            if (exist) continue;
+
             if (!staffId.matches("\\d+")) {
                 return "The staffId can only consist of numbers.";
             }
