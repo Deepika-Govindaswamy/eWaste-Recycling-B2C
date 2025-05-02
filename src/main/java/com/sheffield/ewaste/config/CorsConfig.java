@@ -12,28 +12,11 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
-    //@Bean
-    /*public CorsConfigurationSource corsConfigurationSource() {
-        CorsConfiguration config = new CorsConfiguration();
-
-        // 指定允许跨域的前端地址，多个可以写 Arrays.asList(...)
-        config.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://ewaste.cc"));
-
-        config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
-        config.setAllowedHeaders(Arrays.asList("*"));
-        config.setAllowCredentials(true); // 如果前端需要带 cookie，要开启这个
-        config.setMaxAge(3600L); // 1小时内不重复发预检请求
-
-        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        source.registerCorsConfiguration("/**", config); // 所有路径都应用此配置
-        return source;
-    }*/
-
     @Bean
     public CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration config = new CorsConfiguration();
 
-        // 允许前端开发环境和线上域名跨域
+        // Allow cross-domain front-end development environment and online domain names
         config.setAllowedOrigins(List.of(
                 "http://localhost:5173",
                 "http://localhost:3000",
@@ -42,11 +25,11 @@ public class CorsConfig {
 
         config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
-        config.setAllowCredentials(true);   // 如果需要传 Cookie 或者 Authorization header
-        config.setMaxAge(3600L);            // 预检请求缓存 1 小时
+        config.setAllowCredentials(true); // If you need to pass Cookie or Authorization header
+        config.setMaxAge(3600L); // Pre-check request cache 1 hour
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // 对所有路径都应用该跨域配置
+        // Apply this cross-domain configuration to all paths
         source.registerCorsConfiguration("/**", config);
         return source;
     }
