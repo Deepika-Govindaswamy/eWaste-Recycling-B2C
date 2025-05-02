@@ -56,6 +56,18 @@ public class StaffManagementController {
             return ResponseEntity.badRequest().body("Missing required fields");
         }
 
+        if (!staffId.matches("\\d+")) {
+            return ResponseEntity.badRequest().body("The staffId can only consist of numbers.");
+        }
+
+        if (!name.matches("[a-zA-Z]+")) {
+            return ResponseEntity.badRequest().body("The name of staff can only consist of letters.");
+        }
+
+        if (password.length() < 6 || password.length() > 20) {
+            return ResponseEntity.badRequest().body("A password can only consist of 6 to 20 characters.");
+        }
+
         StaffEntity newStaff = staffService.createStaff(adminId, staffId, name, password, userManagement, deviceManagement, orderManagement, pageManagement);
 
         if (newStaff == null) {

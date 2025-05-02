@@ -315,4 +315,18 @@ public class DeviceManagementService {
         return "Batch creation of devices is successful.";
     }
 
+    /**
+     * Find devices by name
+     * @param staffId
+     * @param deviceName
+     * @return list of Market Device
+     */
+    public List<MarketDeviceEntity> searchDeviceByName(String staffId, String deviceName) {
+        if (validateStaff(staffId) == null) {
+            return new ArrayList<>();
+        }
+
+        return deviceRepository.findByNameContainingIgnoreCase(deviceName);
+    }
+
 } 
