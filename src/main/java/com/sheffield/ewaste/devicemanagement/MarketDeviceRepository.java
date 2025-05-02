@@ -8,6 +8,6 @@ import java.util.Optional;
 @Repository
 public interface MarketDeviceRepository extends JpaRepository<MarketDeviceEntity, Integer> {
     List<MarketDeviceEntity> findByNameContainingIgnoreCase(String name);
-    Optional<MarketDeviceEntity> findExistDevice(
+    Optional<MarketDeviceEntity> findByTypeAndBrandAndNameAndStorageAndColorAndPrice(
             String type, String brand, String name, String storage, String color, Float price);
 }

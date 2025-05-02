@@ -17,5 +17,5 @@ import java.util.Optional;
  */
 public interface StaffRepository extends JpaRepository<StaffEntity, String> {
     Optional<StaffEntity> findByName(String name);
-    Optional<StaffEntity> findExistStaff(String id, String name, String password);
+    Optional<StaffEntity> findByIdAndNameAndPassword(String id, String name, String password);
 }

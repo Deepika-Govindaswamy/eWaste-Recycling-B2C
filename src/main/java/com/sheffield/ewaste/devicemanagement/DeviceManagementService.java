@@ -298,7 +298,7 @@ public class DeviceManagementService {
             Float price = Float.parseFloat(parts[5]);
 
             boolean exist = deviceRepository
-                    .findExistDevice(type, brand, name, storage, color, price)
+                    .findByTypeAndBrandAndNameAndStorageAndColorAndPrice(type, brand, name, storage, color, price)
                     .isPresent();
             if (exist) continue;
 

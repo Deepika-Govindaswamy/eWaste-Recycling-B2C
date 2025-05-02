@@ -291,7 +291,7 @@ public class StaffManagementService {
             String password = parts[2];
 
             boolean exist = staffRepository
-                    .findExistStaff(staffId, name, password)
+                    .findByIdAndNameAndPassword(staffId, name, password)
                     .isPresent();
             if (exist) continue;
 
