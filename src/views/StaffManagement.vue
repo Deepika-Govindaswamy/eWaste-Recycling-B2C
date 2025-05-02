@@ -8,25 +8,45 @@ import {
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import { UploadFilled } from '@element-plus/icons-vue'
 import { StaffListService } from '@/api/staff.js'
 import { StaffSearchService } from '@/api/staff.js'
 import { StaffBlockService } from '@/api/staff.js'
 import { StaffUnlockService } from '@/api/staff.js'
 import { StaffDeleteService } from '@/api/staff.js'
 import { StaffStateService } from '@/api/staff.js'
+import { StaffCreateService } from '@/api/staff.js'
+import { UserServiceM } from '@/api/staff.js'
+import { PageServiceM } from '@/api/staff.js'
+import { OrderServiceM } from '@/api/staff.js'
+import { DeviceServiceM } from '@/api/staff.js'
+import { BatchCreateService } from '@/api/staff.js'
 import { useTokenStore } from '@/stores/token.js'
 import { ElMessage } from 'element-plus'
 const dialogVisible = ref(false)
 const dialogVisibleEdit = ref(false)
 const dialogVisibleDelete = ref(false)
 const deleterow = ref('')
+const editrow = ref('')
 const categorys = ref([])
 const staffname = ref('')
-const user_mamagement = ref(false)
-const page_mamagement = ref(false)
-const order_mamagement = ref(false)
-const device_mamagement = ref(false)
-const selectedAuthorities = ref([]);
+const user_mamagement = ref()
+const page_mamagement = ref()
+const order_mamagement = ref()
+const device_mamagement = ref()
+const uploadRef = ref()
+const uploadedFile = ref(null)
+
+const StaffData = ref({
+    id:'',
+    name: '',
+    password: '',
+    userManagement: false,
+    deviceManagement:false,
+    orderManagement:false,
+    pageManagement:false,
+    state:true
+})
 const handleClose = () => {
   ElMessageBox.confirm('Are you sure to close this dialog?')
     .then(() => {
@@ -118,12 +138,32 @@ const searchStateF = async() =>{
 }
 
 const authority = async(row) =>{
-  selectedAuthorities.value = [ row.userManagement,
-                                row.pageManagement,
-                                row.deviceManagement,
-                                row.orderManagement]
-                                console.log("zhelu",selectedAuthorities)
+  editrow.value = row.id,
+  user_mamagement.value = row.userManagement,
+  page_mamagement.value = row.pageManagement,
+  device_mamagement.value = row.deviceManagement,
+  order_mamagement.value = row.orderManagement,
+  console.log("行号：",row.id)
+  console.log("sjk",row.userManagement)
+  console.log("zhelu",user_mamagement.value)
   dialogVisibleEdit.value = true
+}
+
+const Changeauthority = async() =>{
+  try {
+      const tokenStore = useTokenStore();
+      let result = await UserServiceM(userInfo.id,editrow.value,user_mamagement.value);
+      let result1 = await PageServiceM(userInfo.id,editrow.value,page_mamagement.value);
+      let result2 = await OrderServiceM(userInfo.id,editrow.value,order_mamagement.value);
+      let result3 = await DeviceServiceM(userInfo.id,editrow.value,device_mamagement.value);
+      getStaffCategory(userInfo.id);
+      ElMessage.success('Change success!');
+      dialogVisibleDelete.value = false;
+      console.log("search result",categorys.value)
+    } catch (error) {
+        console.error('Error fetching categories:', error); // 捕获错误并打印
+    }
+  dialogVisibleEdit.value = false
 }
 
 const openDeleteDialog = (row) => {
@@ -143,6 +183,55 @@ const deleteStaff = async () => {
     }
 }
 
+const CreatStaff = async () => {
+  try {
+    let result = await StaffCreateService(userInfo.id,StaffData.value);
+    console.log(" return:", result);
+    console.log(result.data)
+
+    const user = result.data;
+    const tokenStore = useTokenStore();
+    tokenStore.setToken(result);
+
+    console.log("new token:", tokenStore.token);
+    dialogVisible.value = false;
+    ElMessage.success('create success!');
+
+    getStaffCategory(userInfo.id);
+  } catch (error) {
+    console.error("Error:", error);
+    ElMessage.error(error.message || 'try again');
+  }
+}
+
+const beforeUpload = (file) => {
+  const isTxt = file.type === 'text/plain';
+  if (!isTxt) {
+    ElMessage.error('Only .txt files are allowed');
+  }
+  return isTxt;
+};
+const handleFileChange = (file) => {
+  uploadedFile.value = file.raw 
+}
+const handleExceed = () => {
+  ElMessage.warning('Only one file is allowed!')
+}
+const handleUploadClick = async () => {
+  if (!uploadedFile.value) {
+    ElMessage.warning('Please select a file first.')
+    return
+  }
+  try {
+    let result = await BatchCreateService(userInfo.id,uploadedFile.value);
+    ElMessage.success('Upload successful: ' + res.data)
+    uploadedFile.value = null
+    uploadRef.value.clearFiles()
+  } catch (err) {
+    ElMessage.error('Upload failed: ' + (err.response?.data || err.message))
+  }
+}
+
 </script>
 <template>
     <el-card class="page-container">
@@ -154,7 +243,7 @@ const deleteStaff = async () => {
                 <el-button type="primary" @Click="searchStaff">search</el-button>
             </div>
                 <div class="extra">
-                    <el-button type="primary" @click="dialogVisible = true">Add new staff</el-button>
+                    <el-button type="primary" @click="dialogVisible = true">Add a new staff</el-button>
                 </div>
             </div>
         </template>
@@ -206,28 +295,51 @@ const deleteStaff = async () => {
             </template>
         </el-dialog>
     </el-card>
-    <el-dialog v-model="dialogVisible" title="Add new staff" width="500" :before-close="handleClose">
+    <el-upload
+    drag
+    :limit="1"
+    :before-upload="beforeUpload"
+    :on-change="handleFileChange"
+    :on-exceed="handleExceed"
+    :auto-upload = false
+    accept=".txt"
+  >
+    <el-icon class="el-icon--upload"><upload-filled /></el-icon>
+    <div class="el-upload__text">
+      Drop file here or <em>click to upload</em>
+    </div>
+    <template #tip>
+      <div class="el-upload__tip">
+        you can only upload .txt file!
+      </div>
+      <el-button type="primary" @click="handleUploadClick()">Create staffs in batches</el-button>
+        
+    </template>
+  </el-upload>
+
+    <el-dialog v-model="dialogVisible" title="Add new staff" width="500" >
     <span>Create a new account</span>
  
-      <el-input v-model="inputName" />
-      <el-checkbox-group v-model="type">
-        <el-checkbox value="Online activities" name="type">
-          Online activities
+      <el-input v-model="StaffData.name" placeholder="Please input StaffName"/>
+      <el-input v-model="StaffData.password" type="password" placeholder="Please input password" show-password
+      />
+      select authority:
+        <el-checkbox v-model="StaffData.userManagement">
+          User Management
         </el-checkbox>
-        <el-checkbox value="Promotion activities" name="type">
-          Promotion activities
+        <el-checkbox v-model="StaffData.orderManagement">
+          Order Management
         </el-checkbox>
-        <el-checkbox value="Offline activities" name="type">
-          Offline activities
+        <el-checkbox v-model="StaffData.deviceManagement">
+          Device Management
         </el-checkbox>
-        <el-checkbox value="Simple brand exposure" name="type">
-          Simple brand exposure
+        <el-checkbox v-model="StaffData.pageManagement">
+          Page Management
         </el-checkbox>
-      </el-checkbox-group>
     <template #footer>
       <div class="dialog-footer">
         <el-button @click="dialogVisible = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogVisible = false">
+        <el-button type="primary" @click="CreatStaff()">
           Confirm
         </el-button>
       </div>
@@ -235,16 +347,14 @@ const deleteStaff = async () => {
   </el-dialog>
   <el-dialog v-model="dialogVisibleEdit" title="Edit Authority" width="500" >
     <span>choose authority</span>
-      <el-checkbox-group v-model="selectedAuthorities">
-        <el-checkbox v-model="user_mamagement" :value="true">User-management</el-checkbox>
+        <el-checkbox v-model="user_mamagement" >User-management</el-checkbox>
         <el-checkbox v-model="page_mamagement" >Page-management</el-checkbox>
         <el-checkbox v-model="order_mamagement" >Order-management</el-checkbox>
         <el-checkbox v-model="device_mamagement">Device-management</el-checkbox>
-      </el-checkbox-group>
     <template #footer>
       <div class="dialog-footer">
         <el-button @click="dialogVisibleEdit = false">Cancel</el-button>
-        <el-button type="primary" @click="dialogVisibleEdit = false">
+        <el-button type="primary" @click="Changeauthority()">
           Confirm
         </el-button>
       </div>

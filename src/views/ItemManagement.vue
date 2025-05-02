@@ -3,18 +3,50 @@ import {
     Edit,
     Delete
 } from '@element-plus/icons-vue'
-import { ref } from 'vue'
+import { ref ,computed } from 'vue'
 import { ElMessageBox } from 'element-plus'
 import { useTokenStore } from '@/stores/token.js'
 import { DeviceListService } from '@/api/device.js'
 import { DeviceDeleteService } from '@/api/device.js'
+import { DeviceCreateService } from '@/api/device.js'
+import { UpdateType } from '@/api/device'
+import { UpdateStorage } from '@/api/device'
+import { UpdatePrice } from '@/api/device'
+import { UpdateName } from '@/api/device'
+import { UpdateColor } from '@/api/device'
+import { UpdateBrand } from '@/api/device'
 import { ElMessage } from 'element-plus'
 const categorys = ref([])
 const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
 const dialogVisibleDelete = ref(false)
+const dialogVisibleCreate = ref(false)
+const dialogVisibleEdit = ref(false)
+const deviceId = ref()
+const type = ref()
+const storage = ref()
+const price = ref()
+const name = ref()
+const color = ref()
+const brand = ref()
+const DeviceData = ref({
+    id:'',
+    type: '',
+    brand: '',
+    name:'',
+    storage:'',
+    color:'',
+    price:''
+})
 const deleterow = ref('')
 
+const currentPage = ref(1)
+const pageSize = ref(10)
+const paginatedData = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return categorys.value.slice(start, end)
+})
 const getDeviceCategory = async() => {
     try {
         let result = await DeviceListService(userInfo.id);
@@ -31,6 +63,22 @@ const openDeleteDialog = (row) => {
   dialogVisibleDelete.value = true; 
 };
 
+const openCreateDialog = () => {
+  dialogVisibleCreate.value = true; 
+};
+
+const openEditDialog = (row) => {
+  deviceId.value = row.id; 
+  type.value = row.type;
+  storage.value = row.storage
+  price.value = row.price
+  name.value = row.name
+  color.value = row.color
+  brand.value = row.brand
+  console.log(brand.value,"aaaaaaaaaaaaaaaa")
+  dialogVisibleEdit.value = true; 
+};
+
 const deleteDevice = async () => {
     try {
       const tokenStore = useTokenStore();
@@ -43,7 +91,48 @@ const deleteDevice = async () => {
         console.error('Error fetching categories:', error); // 捕获错误并打印
     }
 }
+const createDevice = async () => {
+  try {
+    let result = await DeviceCreateService(userInfo.id,DeviceData.value);
 
+    const user = result.data;
+    const tokenStore = useTokenStore();
+    tokenStore.setToken(result);
+
+    console.log("new token:", tokenStore.token);
+    dialogVisibleCreate.value = false;
+    ElMessage.success('create success!');
+
+    getDeviceCategory(userInfo.id);
+  } catch (error) {
+    console.error("Error:", error);
+    ElMessage.error(error.message || 'try again');
+  }
+}
+
+const editDevice = async () => {
+  try {
+    let result = await UpdateType(userInfo.id,deviceId.value,type.value);
+    let result1 = await UpdateStorage(userInfo.id,deviceId.value,storage.value);
+    let result2 = await UpdatePrice(userInfo.id,deviceId.value,price.value);
+    let result3 = await UpdateName(userInfo.id,deviceId.value,name.value);
+    let result4 = await UpdateColor(userInfo.id,deviceId.value,color.value);
+    let result5 = await UpdateBrand(userInfo.id,deviceId.value,brand.value);
+
+    const user = result.data;
+    const tokenStore = useTokenStore();
+    tokenStore.setToken(result);
+
+    console.log("new token:", tokenStore.token);
+    dialogVisibleEdit.value = false;
+    ElMessage.success('edit success!');
+
+    getDeviceCategory(userInfo.id);
+  } catch (error) {
+    console.error("Error:", error);
+    ElMessage.error(error.message || 'try again');
+  }
+}
 
 
 
@@ -54,20 +143,20 @@ const deleteDevice = async () => {
             <div class="header">
                 <span>Item Management</span>
                 <div class="extra">
-                    <el-button type="primary">add a new kind of device</el-button>
+                    <el-button type="primary" @Click="openCreateDialog()">add a new kind of device</el-button>
                 </div>
             </div>
         </template>
-        <el-table :data="categorys" style="width: 100%">
-            <el-table-column label="device ID" width="100" type="index"> </el-table-column>
-            <el-table-column label="type" prop="id"></el-table-column>
+        <el-table :data="paginatedData" style="width: 100%">
+            <el-table-column label="device ID" prop="id"> </el-table-column>
+            <el-table-column label="type" prop="type"></el-table-column>
             <el-table-column label="brand" prop="brand"></el-table-column>
             <el-table-column label="storage" prop="storage"></el-table-column>
             <el-table-column label="color" prop="color"></el-table-column>
             <el-table-column label="price" prop="price"></el-table-column>
             <el-table-column label="option" width="100">
                 <template #default="{ row }">
-                    <el-button :icon="Edit" circle plain type="primary" ></el-button>
+                    <el-button :icon="Edit" circle plain type="primary" @Click="openEditDialog(row)"></el-button>
                     <el-button :icon="Delete" circle plain type="danger" @Click="openDeleteDialog(row)"></el-button>
                 </template>
             </el-table-column>
@@ -75,6 +164,7 @@ const deleteDevice = async () => {
                 <el-empty description="no data" />
             </template>
         </el-table>
+        <el-pagination background layout="prev, pager, next" :total="categorys.length" :page-size="pageSize" v-model:current-page="currentPage" style="margin-top: 20px; text-align: right;"/>
         <el-dialog v-model="dialogVisibleDelete" title="Delete Device" width="30%">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
             <div>are you sure to delete this?</div>
@@ -83,6 +173,50 @@ const deleteDevice = async () => {
                 <span class="dialog-footer">
                     <el-button @click="dialogVisibleDelete = false">cancel</el-button>
                     <el-button type="primary" @Click="deleteDevice()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
+        <el-dialog v-model="dialogVisibleCreate" title="Create Device" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+                <el-form-item label="type:" />
+                <el-input v-model="DeviceData.type" />
+                <el-form-item label="brand:" />
+                <el-input v-model="DeviceData.brand" />
+                <el-form-item label="name:" />
+                <el-input v-model="DeviceData.name" />
+                <el-form-item label="storange:" />
+                <el-input v-model="DeviceData.storage" />
+                <el-form-item label="color:" />
+                <el-input v-model="DeviceData.color" />
+                <el-form-item label="price:" />
+                <el-input v-model="DeviceData.price" />
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @click="dialogVisibleCreate = false">cancel</el-button>
+                    <el-button type="primary" @Click="createDevice()"> confirm </el-button>
+                </span>
+            </template>
+        </el-dialog>
+        <el-dialog v-model="dialogVisibleEdit" title="Edit Device" width="30%">
+            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
+                <el-form-item label="type:" />
+                <el-input v-model="type" />
+                <el-form-item label="brand:" />
+                <el-input v-model="brand" />
+                <el-form-item label="name:" />
+                <el-input v-model="name" />
+                <el-form-item label="storange:" />
+                <el-input v-model="storage" />
+                <el-form-item label="color:" />
+                <el-input v-model="color" />
+                <el-form-item label="price:" />
+                <el-input v-model="price" />
+            </el-form>
+            <template #footer>
+                <span class="dialog-footer">
+                    <el-button @click="dialogVisibleEdit = false">cancel</el-button>
+                    <el-button type="primary" @Click="editDevice()"> confirm </el-button>
                 </span>
             </template>
         </el-dialog>

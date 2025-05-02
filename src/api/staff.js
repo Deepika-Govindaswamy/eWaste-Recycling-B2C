@@ -1,5 +1,6 @@
 import request from '@/utils/request.js'
 import { useTokenStore } from '../stores/token'
+import UserManagement from '@/views/UserManagement.vue';
 
 //for login
 export const userLoginService=(loginData)=>{
@@ -69,4 +70,73 @@ export const StaffStateService = (id,state)=>{
     params: { adminId: id ,staffState: state},  
     headers: { 'Authorization': tokenStore.token }
 })
+}
+
+
+export const StaffCreateService = (id,staffData)=>{
+  const params = new URLSearchParams();
+  console.log("Staffdata是：",staffData)
+  console.log("Id:",id)
+    return request.post('/staff-management/create/single-create',staffData,{
+      params:{adminId:id},
+      headers: {
+          'Content-Type': 'application/json'  // send Json
+        }
+      })
+}
+
+export const UserServiceM = (id,name,authority)=>{
+  const tokenStore = useTokenStore()
+  console.log("Id:",id)
+  console.log("Name",name)
+  return request.patch('/staff-management/permissions/user-management',{},  // PATCH==null
+    {
+        params: { adminId: id, staffId: name, userManagement:authority},  
+        headers: { 'Authorization': tokenStore.token }
+    })
+}
+
+export const PageServiceM = (id,name,authority)=>{
+  const tokenStore = useTokenStore()
+  console.log("Id:",id)
+  console.log("Name",name)
+  return request.patch('/staff-management/permissions/page-management',{},  // PATCH==null
+    {
+        params: { adminId: id, staffId: name, pageManagement:authority},  
+        headers: { 'Authorization': tokenStore.token }
+    })
+}
+export const OrderServiceM = (id,name,authority)=>{
+  const tokenStore = useTokenStore()
+  console.log("Id:",id)
+  console.log("Name",name)
+  return request.patch('/staff-management/permissions/order-management',{},  // PATCH==null
+    {
+        params: { adminId: id, staffId: name, orderManagement:authority},  
+        headers: { 'Authorization': tokenStore.token }
+    })
+}
+
+export const DeviceServiceM = (id,name,authority)=>{
+  const tokenStore = useTokenStore()
+  console.log("Id:",id)
+  console.log("Name",name)
+  return request.patch('/staff-management/permissions/device-management',{},  // PATCH==null
+    {
+        params: { adminId: id, staffId: name, deviceManagement:authority},  
+        headers: { 'Authorization': tokenStore.token }
+    })
+}
+
+export const BatchCreateService = (id,file)=>{
+  const tokenStore = useTokenStore()
+  const formData = new FormData(); 
+  formData.append('adminId', id); 
+  formData.append('file', file); 
+
+  return request.post('/staff-management/create/batch-create', formData, {
+    headers: {
+      'Authorization': tokenStore.token,
+    }
+  });
 }

@@ -4,54 +4,48 @@ import {
     Delete
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
-const categorys = ref([
-    {
-        "id": "000001",
-        "device_type": "mobile phone",
-        "ownerId": "01",
-        "fee": " ",
-        "states": "unknown"
-    },
-    {
-        "id": "000004",
-        "device_type": "laptop",
-        "ownerId": "01",
-        "fee": "10",
-        "states": "finished"
-    },
-    {
-        "id": "000005",
-        "device_type": "tablet",
-        "ownerId": "03",
-        "fee": "9",
-        "states": "unfinished"
-    }
-])
-
+import { useTokenStore } from '@/stores/token.js'
+import { QROrderListService } from '@/api/order'
+const categorys = ref([])
+const useStore = useTokenStore();
+const userInfo = JSON.parse(useStore.token);
 const tableRowClassName = ({ row }) => {
   if (row.states === "unknown") {
     return "warning-row"; // 给 unknown 状态的行添加 class
   }
   return "";
 };
+const getQRDeviceCategory = async() => {
+    try {
+        let result = await QROrderListService(userInfo.id);
+        categorys.value = result;
+        console.log(categorys.value,"aaaaaaaaaaaaaa")
+    } catch (error) {
+        console.error('Error fetching categories:', error); 
+    }
+}
+getQRDeviceCategory(userInfo.id);
 </script>
 <template>
     <el-card class="page-container">
         <template #header>
             <div class="header">
-                <span>QR Order</span>
+                <span>Data Order</span>
             </div>
         </template>
+        <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
+    <el-tab-pane label="All" name="first"></el-tab-pane>
+    <el-tab-pane label="Unkown" name="second"></el-tab-pane>
+  </el-tabs>
         <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName">
             <el-table-column label="order Id" width="100" type="index" prop="id"> </el-table-column>
-            <el-table-column label="device type" prop="device_type"></el-table-column>
-            <el-table-column label="ownerId" prop="ownerId"></el-table-column>
-            <el-table-column label="fee" prop="fee"></el-table-column>
-            <el-table-column label="states" prop="states"></el-table-column>
+            <el-table-column label="ownerId" prop="userId"></el-table-column>
+            <el-table-column label="service type" prop="serviceType"></el-table-column>
+            <el-table-column label="device type" prop="deviceType"></el-table-column>
+            <el-table-column label="states" prop="orderState"></el-table-column>
             <el-table-column label="option" width="100">
                 <template #default="{ row }">
                     <el-button :icon="Edit" circle plain type="primary" ></el-button>
-                    <el-button :icon="Delete" circle plain type="danger"></el-button>
                 </template>
             </el-table-column>
             <template #empty>
