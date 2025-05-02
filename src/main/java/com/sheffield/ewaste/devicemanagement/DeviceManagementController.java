@@ -52,6 +52,27 @@ public class DeviceManagementController {
             return ResponseEntity.badRequest().body("Missing required fields. Please enter at least type, brand, name, price.");
         }
 
+        if (!type.matches("[a-zA-Z]+")) {
+            return ResponseEntity.badRequest().body("The type of device can only consist of letters.");
+        }
+
+        if (!brand.matches("[a-zA-Z]+")) {
+            return ResponseEntity.badRequest().body("The brand of device can only consist of letters.");
+        }
+
+        if (!name.matches("[a-zA-Z0-9_\\-\\.\\/]+")) {
+            return ResponseEntity.badRequest().body("The name of device can only consist of letters, numbers, hyphen(-), underscore(_), dot(.) and slash(/).");
+        }
+
+        if (storage != null && !storage.equals("null") && !storage.matches("\\d+")) {
+            return ResponseEntity.badRequest().body("The storage of device can only be 'null' or consist of numbers.");
+        }
+
+        List<String> Colors = List.of("red", "orange", "yellow", "green", "blue", "purple", "black", "gray", "white", "gold", "brown", "pink");
+        if (!Colors.contains(color.toLowerCase())) {
+            return ResponseEntity.badRequest().body("The color of device can only be: red, orange, yellow, green, blue, purple, black, gray, white, gold, brown, pink.");
+        }
+
         MarketDeviceEntity newDevice = deviceService.createDevice(staffId, type, brand, name, storage, color, price);
 
         if (newDevice == null) {
@@ -211,6 +232,24 @@ public class DeviceManagementController {
         } catch (IOException e) {
             return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body("Read file failed: " + e.getMessage());
         }
+    }
+
+    /**
+     * Search devices by name
+     */
+    @GetMapping("/search/name")
+    public ResponseEntity<List<MarketDeviceEntity>> findDeviceByName(@RequestParam String staffId, @RequestParam String deviceName) {
+        if (staffId == null || deviceName == null) {
+            return ResponseEntity.badRequest().build();
+        }
+
+        List<MarketDeviceEntity> deviceList = deviceService.searchDeviceByName(staffId, deviceName);
+
+        if (deviceList.isEmpty()) {
+            return ResponseEntity.noContent().build();
+        }
+        
+        return ResponseEntity.ok(deviceList);
     }
 
 } 
