@@ -2,7 +2,6 @@ package com.sheffield.ewaste.ordermanagement;
 
 import com.sheffield.ewaste.staffmanagement.StaffEntity;
 import com.sheffield.ewaste.staffmanagement.StaffRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -11,12 +10,11 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-
 @Service
 public class OrderManagementService {
 
     private final OrderRepository orderRepository;
-    private final StaffRepository staffRepository;  // permission verification via staff
+    private final StaffRepository staffRepository;
 
     @Autowired
     public OrderManagementService(OrderRepository orderRepository,
@@ -31,9 +29,6 @@ public class OrderManagementService {
                 .orElse(false);
     }
 
-    /**
-     * search for orders
-     */
     public List<Order> findOrders(String staffId,
                                   Long orderId,
                                   DeviceType deviceType,
@@ -42,9 +37,7 @@ public class OrderManagementService {
                                   LocalDateTime startTime,
                                   LocalDateTime endTime) {
 
-        if (!isStaffAllowed(staffId)) {
-            return new ArrayList<>();
-        }
+        if (!isStaffAllowed(staffId)) return new ArrayList<>();
 
         List<Order> all = orderRepository.findAll();
         List<Order> result = new ArrayList<>();
@@ -55,16 +48,13 @@ public class OrderManagementService {
             if (serviceType != null && serviceType != o.getServiceType()) continue;
             if (orderState != null && orderState != o.getOrderState()) continue;
             if (startTime != null && (o.getCreatedAt() == null || o.getCreatedAt().isBefore(startTime))) continue;
-            if (endTime   != null && (o.getCreatedAt() == null || o.getCreatedAt().isAfter(endTime)))   continue;
+            if (endTime != null && (o.getCreatedAt() == null || o.getCreatedAt().isAfter(endTime))) continue;
             result.add(o);
         }
 
         return result;
     }
 
-    /**
-     * Query a single order
-     */
     public Order getOrderById(String staffId, Long id) {
         if (!isStaffAllowed(staffId)) {
             throw new SecurityException("No permission");
@@ -73,49 +63,58 @@ public class OrderManagementService {
                 .orElseThrow(() -> new OrderNotFoundException(id));
     }
 
-    /**
-     * General status update
-     */
     @Transactional
     public Order updateOrderState(String staffId, Long id, OrderState newState) {
-        if (!isStaffAllowed(staffId)) {
-            throw new SecurityException("No permission");
-        }
+        if (!isStaffAllowed(staffId)) throw new SecurityException("No permission");
         Order o = getOrderById(staffId, id);
         o.setOrderState(newState);
         return orderRepository.save(o);
     }
 
     /**
-     * Unknown order review
+     * Unified review logic for UNKNOWN orders
      */
     @Transactional
-    public Order reviewUnknownOrder(String staffId, Long id, boolean approved) {
+    public Order reviewUnknownOrder(String staffId,
+                                    Long id,
+                                    OrderState decisionState,
+                                    DeviceType newType,
+                                    String replyText) {
         if (!isStaffAllowed(staffId)) {
             throw new SecurityException("No permission");
         }
-        Order o = getOrderById(staffId, id);
-        if (o.getDeviceType() != DeviceType.UNKNOWN) {
+
+        Order order = getOrderById(staffId, id);
+
+        if (order.getDeviceType() != DeviceType.UNKNOWN) {
             throw new IllegalArgumentException("Only UNKNOWN orders can be reviewed");
         }
-        o.setOrderState(approved ? OrderState.UNREVIEWED : OrderState.CANCEL);
-        return orderRepository.save(o);
-    }
 
-    /**
-     * Handle Unknown: add device type and complete
-     */
-    @Transactional
-    public Order processUnknownOrder(String staffId, Long id, DeviceType newType) {
-        if (!isStaffAllowed(staffId)) {
-            throw new SecurityException("No permission");
+        switch (decisionState) {
+            case CANCEL:
+                order.setOrderState(OrderState.CANCEL);
+                break;
+
+            case COMPLETED:
+                if (newType != DeviceType.CURRENT && newType != DeviceType.RARE) {
+                    throw new IllegalArgumentException("COMPLETED requires CURRENT or RARE deviceType");
+                }
+                order.setDeviceType(newType);
+                order.setOrderState(OrderState.COMPLETED);
+                break;
+
+            case REPLIED:
+                if (replyText == null || replyText.isBlank()) {
+                    throw new IllegalArgumentException("REPLIED requires a replyText");
+                }
+                order.setAdminReply(replyText);
+                order.setOrderState(OrderState.REPLIED);
+                break;
+
+            default:
+                throw new IllegalArgumentException("Unsupported decision");
         }
-        Order o = getOrderById(staffId, id);
-        if (o.getDeviceType() != DeviceType.UNKNOWN) {
-            throw new IllegalArgumentException("Only UNKNOWN orders can be processed here");
-        }
-        o.setDeviceType(newType);
-        o.setOrderState(OrderState.COMPLETED);
-        return orderRepository.save(o);
+
+        return orderRepository.save(order);
     }
 }

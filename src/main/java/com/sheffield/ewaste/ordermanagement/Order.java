@@ -34,4 +34,6 @@ public class Order {
     private LocalDateTime endTime;
     private Boolean visibility;
     private LocalDateTime createdAt;
+
+    private String adminReply;
 }

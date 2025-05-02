@@ -86,40 +86,27 @@ public class DeviceOwnerManagementService {
     }
 
     // search with pagination and optional filters
-    public Page<DeviceOwnerEntity> searchDeviceOwners(
+    public List<DeviceOwnerEntity> searchDeviceOwners(
             Integer id,
             String username,
             String firstName,
             String lastName,
-            Boolean state,
-            int page,
-            int size) {
+            Boolean state) {
 
-        Pageable pageable = PageRequest.of(page, size);
+        // 获取全部数据
+        List<DeviceOwnerEntity> all = repository.findAll();
 
-        if (id != null) {
-            List<DeviceOwnerEntity> list = repository.findById(id)
-                    .map(Collections::singletonList)
-                    .orElse(Collections.emptyList());
-            return new PageImpl<>(list, pageable, list.size());
-        }
-
-        if (username != null) {
-            return state != null
-                    ? repository.findByUsernameContainingAndState(username, state, pageable)
-                    : repository.findByUsernameContaining(username, pageable);
-        }
-
-        if (firstName != null && lastName != null) {
-            return state != null
-                    ? repository.findByFirstNameContainingAndLastNameContainingAndState(firstName, lastName, state, pageable)
-                    : repository.findByFirstNameContainingAndLastNameContaining(firstName, lastName, pageable);
-        }
-
-        if (state != null) {
-            return repository.findByState(state, pageable);
-        }
-
-        return repository.findAll(pageable);
+        // 按条件过滤（不区分大小写）
+        return all.stream()
+                .filter(e -> id == null || Objects.equals(e.getDeviceOwnerId(), id))
+                .filter(e -> username == null || (e.getUsername() != null &&
+                        e.getUsername().toLowerCase().contains(username.toLowerCase())))
+                .filter(e -> firstName == null || (e.getFirstName() != null &&
+                        e.getFirstName().toLowerCase().contains(firstName.toLowerCase())))
+                .filter(e -> lastName == null || (e.getLastName() != null &&
+                        e.getLastName().toLowerCase().contains(lastName.toLowerCase())))
+                .filter(e -> state == null || Objects.equals(e.getState(), state))
+                .collect(Collectors.toList());
     }
+
 }
