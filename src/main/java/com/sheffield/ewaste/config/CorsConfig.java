@@ -16,7 +16,7 @@ public class CorsConfig {
         CorsConfiguration config = new CorsConfiguration();
 
         // 指定允许跨域的前端地址，多个可以写 Arrays.asList(...)
-        config.setAllowedOrigins(Arrays.asList("http://localhost:8080", "http://ewaste.cc"));
+        config.setAllowedOrigins(Arrays.asList("http://localhost:3000", "http://ewaste.cc"));
 
         config.setAllowedMethods(Arrays.asList("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(Arrays.asList("*"));
