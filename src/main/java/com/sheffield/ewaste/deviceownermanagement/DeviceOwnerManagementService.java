@@ -91,24 +91,27 @@ public class DeviceOwnerManagementService {
             String username,
             String firstName,
             String lastName,
-            Boolean state,
-            String searchType) {
+            Boolean state) {
 
-        switch (searchType) {
-            case "byId":
-                return repository.findByDeviceOwnerId(id)
-                        .map(List::of).orElse(List.of());
-            case "byUsername":
-                return repository.findByUsernameContainingIgnoreCase(username);
-            case "byFirstName":
-                return repository.findByFirstNameContainingIgnoreCase(firstName);
-            case "byLastName":
-                return repository.findByLastNameContainingIgnoreCase(lastName);
-            case "byState":
-                return repository.findByState(state);
-            default:
-                return repository.findAll();
+        if (id != null) {
+            return repository.findByDeviceOwnerId(id)
+                    .map(List::of)
+                    .orElse(List.of());
         }
+        if (username != null && !username.isBlank()) {
+            return repository.findByUsernameContainingIgnoreCase(username.trim());
+        }
+        if (firstName != null && !firstName.isBlank()) {
+            return repository.findByFirstNameContainingIgnoreCase(firstName.trim());
+        }
+        if (lastName != null && !lastName.isBlank()) {
+            return repository.findByLastNameContainingIgnoreCase(lastName.trim());
+        }
+        if (state != null) {
+            return repository.findByState(state);
+        }
+        // 全部参数都是 null 或空，则返回全部
+        return repository.findAll();
     }
 
 }

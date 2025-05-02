@@ -63,9 +63,9 @@ public class DeviceOwnerManagementController {
     }
 
     /**
-     * GET search with filters (no pagination).
-     * 前端通过 searchType 指定是哪种搜索：byId, byUsername, byFirstName, byLastName, byState。
-     * username/firstName/lastName 都会走 JPA 的 ignore-case 模糊查询。
+     * GET /api/management/device-owners/search
+     * 前端只需在 query string 上带上一个非空的参数（id, username, firstName, lastName, state）
+     * 如 ?username=tom 就只按 username 搜索；如不传任何参数则返回全部。
      */
     @GetMapping("/search")
     public ResponseEntity<List<DeviceOwnerEntity>> search(
@@ -73,13 +73,10 @@ public class DeviceOwnerManagementController {
             @RequestParam(required = false) String username,
             @RequestParam(required = false) String firstName,
             @RequestParam(required = false) String lastName,
-            @RequestParam(required = false) Boolean state,
-            @RequestParam(required = false, defaultValue = "") String searchType
-    ) {
-        // 将空字符串也当作“不指定”处理
-        String type = (searchType == null || searchType.isBlank()) ? "" : searchType.trim();
+            @RequestParam(required = false) Boolean state) {
+
         List<DeviceOwnerEntity> result = service.searchDeviceOwners(
-                id, username, firstName, lastName, state, type);
+                id, username, firstName, lastName, state);
         return ResponseEntity.ok(result);
     }
 }
