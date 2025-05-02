@@ -19,7 +19,7 @@ public class SecurityConfig {
                 .cors(Customizer.withDefaults())
                 // Close CSRF (REST + Token scenes are usually closed)
                 .csrf(csrf -> csrf.disable())
-                // 放行登录和密码修改接口，其他接口都需认证
+                // All requests are released without authentication
                 .authorizeHttpRequests(auth -> auth
                         .anyRequest().permitAll()
                 );

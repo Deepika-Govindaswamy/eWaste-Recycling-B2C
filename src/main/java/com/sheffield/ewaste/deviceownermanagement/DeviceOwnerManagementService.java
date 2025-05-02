@@ -91,22 +91,24 @@ public class DeviceOwnerManagementService {
             String username,
             String firstName,
             String lastName,
-            Boolean state) {
+            Boolean state,
+            String searchType) {
 
-        // 获取全部数据
-        List<DeviceOwnerEntity> all = repository.findAll();
-
-        // 按条件过滤（不区分大小写）
-        return all.stream()
-                .filter(e -> id == null || Objects.equals(e.getDeviceOwnerId(), id))
-                .filter(e -> username == null || (e.getUsername() != null &&
-                        e.getUsername().toLowerCase().contains(username.toLowerCase())))
-                .filter(e -> firstName == null || (e.getFirstName() != null &&
-                        e.getFirstName().toLowerCase().contains(firstName.toLowerCase())))
-                .filter(e -> lastName == null || (e.getLastName() != null &&
-                        e.getLastName().toLowerCase().contains(lastName.toLowerCase())))
-                .filter(e -> state == null || Objects.equals(e.getState(), state))
-                .collect(Collectors.toList());
+        switch (searchType) {
+            case "byId":
+                return repository.findByDeviceOwnerId(id)
+                        .map(List::of).orElse(List.of());
+            case "byUsername":
+                return repository.findByUsernameContainingIgnoreCase(username);
+            case "byFirstName":
+                return repository.findByFirstNameContainingIgnoreCase(firstName);
+            case "byLastName":
+                return repository.findByLastNameContainingIgnoreCase(lastName);
+            case "byState":
+                return repository.findByState(state);
+            default:
+                return repository.findAll();
+        }
     }
 
 }
