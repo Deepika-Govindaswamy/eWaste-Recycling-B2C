@@ -8,6 +8,7 @@ import {
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
+import { computed } from 'vue'
 import { UploadFilled } from '@element-plus/icons-vue'
 import { StaffListService } from '@/api/staff.js'
 import { StaffSearchService } from '@/api/staff.js'
@@ -36,7 +37,13 @@ const order_mamagement = ref()
 const device_mamagement = ref()
 const uploadRef = ref(null)
 const uploadedFile = ref(null)
-
+const currentPage = ref(1)
+const pageSize = ref(10)
+const paginatedData = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return categorys.value.slice(start, end)
+})
 
 const StaffData = ref({
     id:'',
@@ -51,7 +58,18 @@ const StaffData = ref({
 
 const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
-
+const resetStaffData = () => {
+  StaffData.value = {
+    id:'',
+    name: '',
+    password: '',
+    userManagement: false,
+    deviceManagement:false,
+    orderManagement:false,
+    pageManagement:false,
+    state:true
+  }
+}
 const getStaffCategory = async() => {
     try {
       
@@ -182,14 +200,9 @@ const CreatStaff = async () => {
     console.log(" return:", result);
     console.log(result.data)
 
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisible.value = false;
     ElMessage.success('create success!');
-
+    resetStaffData()
     getStaffCategory(userInfo.id);
   } catch (error) {
     console.error("Error:", error);
@@ -216,16 +229,22 @@ const handleUploadClick = async () => {
     return
   }
   try {
-    let result = await BatchCreateService(userInfo.id,uploadedFile.value);
+    let result = await BatchCreateService(userInfo.id, uploadedFile.value);
+    console.log("result------"+result)
     ElMessage.success(result)
     uploadedFile.value = null
     uploadRef.value.clearFiles()
     getStaffCategory()
   } catch (err) {
     const errorMessage = err?.response?.data || err.message || 'Upload failed.'
-    console.error('上传失败，后端返回：', errorMessage)
+    console.error('failed：', errorMessage)
     ElMessage.error(errorMessage)
   }
+}
+
+const closeCreate = () =>{
+  dialogVisible.value = false
+  resetStaffData()
 }
 
 </script>
@@ -243,7 +262,7 @@ const handleUploadClick = async () => {
                 </div>
             </div>
         </template>
-        <el-table :data="categorys" style="width: 100%">
+        <el-table :data="paginatedData" style="width: 100%">
             <el-table-column label="Id" prop="id" width="100"> </el-table-column>
             <el-table-column label="StaffName" prop="name"></el-table-column>
             <el-table-column prop="state" label="State" :formatter="formatState">
@@ -279,6 +298,14 @@ const handleUploadClick = async () => {
                 <el-empty description="no data" />
             </template>
         </el-table>
+        <el-pagination
+  background
+  layout="prev, pager, next"
+  :total="categorys.length"
+  :page-size="pageSize"
+  v-model:current-page="currentPage"
+  style="margin-top: 20px; text-align: right;"
+/>
         <el-dialog v-model="dialogVisibleDelete" title="Delete Staff" width="30%">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
             <div>are you sure to delete this?</div>
@@ -314,7 +341,7 @@ const handleUploadClick = async () => {
     </template>
   </el-upload>
 
-    <el-dialog v-model="dialogVisible" title="Add new staff" width="500" >
+    <el-dialog v-model="dialogVisible" title="Add new staff" width="500"  @close="resetStaffData">
     <span>Create a new account</span>
       <el-input v-model="StaffData.id" placeholder="Please input StaffID"/>
       <el-input v-model="StaffData.name" placeholder="Please input StaffName"/>
@@ -335,7 +362,7 @@ const handleUploadClick = async () => {
         </el-checkbox>
     <template #footer>
       <div class="dialog-footer">
-        <el-button @click="dialogVisible = false">Cancel</el-button>
+        <el-button @Click="closeCreate()">Cancel</el-button>
         <el-button type="primary" @click="CreatStaff()">
           Confirm
         </el-button>

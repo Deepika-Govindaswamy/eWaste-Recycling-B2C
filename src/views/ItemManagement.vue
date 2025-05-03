@@ -63,7 +63,17 @@ const getDeviceCategory = async() => {
     }
 }
 getDeviceCategory(userInfo.id);
-
+const resetDeviceData = () => {
+  DeviceData.value = {
+    id: '',
+    type: '',
+    brand: '',
+    name: '',
+    storage: '',
+    color: '',
+    price: ''
+  }
+}
 const openDeleteDialog = (row) => {
   deleterow.value = row.id; 
   dialogVisibleDelete.value = true; 
@@ -81,7 +91,6 @@ const openEditDialog = (row) => {
   name.value = row.name
   color.value = row.color
   brand.value = row.brand
-  console.log(brand.value,"aaaaaaaaaaaaaaaa")
   dialogVisibleEdit.value = true; 
 };
 
@@ -100,15 +109,9 @@ const deleteDevice = async () => {
 const createDevice = async () => {
   try {
     let result = await DeviceCreateService(userInfo.id,DeviceData.value);
-
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisibleCreate.value = false;
     ElMessage.success('create success!');
-
+    resetDeviceData()
     getDeviceCategory(userInfo.id);
   } catch (error) {
     console.error("Error:", error);
@@ -125,14 +128,8 @@ const editDevice = async () => {
     let result4 = await UpdateColor(userInfo.id,deviceId.value,color.value);
     let result5 = await UpdateBrand(userInfo.id,deviceId.value,brand.value);
 
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisibleEdit.value = false;
     ElMessage.success('edit success!');
-
     getDeviceCategory(userInfo.id);
   } catch (error) {
     console.error("Error:", error);
@@ -179,7 +176,10 @@ const searchDevice = async() =>{
       console.error('Error fetching categories:', error); 
   }
 }
-
+ const closeDialog = () =>{
+  dialogVisibleCreate.value = false;
+  resetDeviceData();
+ }
 
 
 </script>
@@ -249,7 +249,7 @@ const searchDevice = async() =>{
                 </span>
             </template>
         </el-dialog>
-        <el-dialog v-model="dialogVisibleCreate" title="Create Device" width="30%">
+        <el-dialog v-model="dialogVisibleCreate" title="Create Device" width="30%"  @close="resetDeviceData">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
                 <el-form-item label="type:" />
                 <el-input v-model="DeviceData.type" />
@@ -266,7 +266,7 @@ const searchDevice = async() =>{
             </el-form>
             <template #footer>
                 <span class="dialog-footer">
-                    <el-button @click="dialogVisibleCreate = false">cancel</el-button>
+                    <el-button @Click="closeDialog()">cancel</el-button>
                     <el-button type="primary" @Click="createDevice()"> confirm </el-button>
                 </span>
             </template>
@@ -288,7 +288,7 @@ const searchDevice = async() =>{
             </el-form>
             <template #footer>
                 <span class="dialog-footer">
-                    <el-button @click="dialogVisibleEdit = false">cancel</el-button>
+                    <el-button @Click="dialogVisibleEdit = false">cancel</el-button>
                     <el-button type="primary" @Click="editDevice()"> confirm </el-button>
                 </span>
             </template>

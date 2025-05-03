@@ -15,8 +15,16 @@ import { UserBatchDeleteService } from '@/api/user.js'
 import { UserBatchBanService } from '@/api/user.js'
 import { UserBatchUnBanService } from '@/api/user.js'
 import { UserSearchService } from '@/api/user.js'
+import { computed } from 'vue'
 const multipleSelection = ref([]);
 
+const currentPage = ref(1)
+const pageSize = ref(10)
+const paginatedData = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return categorys.value.slice(start, end)
+})
 const handleSelectionChange = (val) => {
   multipleSelection.value = val;
   console.log(multipleSelection)
@@ -44,19 +52,19 @@ const value = ref()
 const options = [
   {
     value: 'id',
-    label: 'id',
+    label: 'ID',
   },
   {
     value: 'username',
-    label: 'username',
+    label: 'Username',
   },
   {
     value: 'firstName',
-    label: 'firstname',
+    label: 'Firstname',
   },
   {
     value: 'lastName',
-    label: 'lastname',
+    label: 'Lastname',
   },
 ]
 
@@ -68,18 +76,13 @@ const searchUser = async() =>{
       else if(value.value == 'username'){ username.value = search.value }
       else if(value.value == 'firstName'){ firstName.value = search.value }
       else if(value.value == 'lastName'){ lastName.value = search.value }
-      console.log("信息：：：",search.value)
-      console.log("信息：：：",id.value)
-      console.log("信息：：：",username.value)
-      console.log("信息：：：",firstName.value)
-      console.log("信息：：：",lastName.value)
       let result = await UserSearchService(id.value,username.value,firstName.value,lastName.value,state.value);
       id.value = ''
       username.value = ''
       firstName.value = ''
       lastName.value = ''
-      console.log("search result11111",categorys.value)
-      categorys.value = result.content;
+      console.log("search result11111",result)
+      categorys.value = result;
       console.log("search result",categorys.value)
   } catch (error) {
       console.error('Error fetching categories:', error); 
@@ -188,7 +191,7 @@ const batchBan = async() => {
         console.error('Error fetching categories:', error); // 捕获错误并打印
     }
     dialogVisibleBan.value = false;
-    ElMessage.success('delete success!');
+    ElMessage.success('success!');
 }
 
 const batchUnBan = async() => {
@@ -207,7 +210,7 @@ const batchUnBan = async() => {
         console.error('Error fetching categories:', error); // 捕获错误并打印
     }
     dialogVisibleUnBan.value = false;
-    ElMessage.success('delete success!');
+    ElMessage.success('success!');
 }
 
 </script>
@@ -216,21 +219,23 @@ const batchUnBan = async() => {
         <template #header>
             <div class="header">
                 <span>User Management</span>
-                <div>
-                <el-select v-model="value" placeholder="Select by" style="width: 240px">
+                <div class="search-bar">
+                <el-select v-model="value" placeholder="Select by" style="width: 140px">
       <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" />
     </el-select>
                 <el-input v-model="search" style="width: 240px" placeholder="input details" />
                 <el-button type="primary" @Click="searchUser()">search</el-button>
-                <el-button type="danger" @click="OpenbatchDeleteDialog" :disabled="multipleSelection.length === 0">Batch Delete</el-button>
-                <el-button type="warning" @click="OpenbatchBlock" :disabled="multipleSelection.length === 0">Batch Block</el-button>
-                <el-button type="success" @click="OpenbatchUnBlock" :disabled="multipleSelection.length === 0">Batch Unblock</el-button>
+                </div>
+                <div class="action-buttons">
+                <el-button type="danger" @click="OpenbatchDeleteDialog" :disabled="multipleSelection.length === 0">Delete</el-button>
+                <el-button type="warning" @click="OpenbatchBlock" :disabled="multipleSelection.length === 0">Block</el-button>
+                <el-button type="success" @click="OpenbatchUnBlock" :disabled="multipleSelection.length === 0">Unblock</el-button>
             </div>
             </div>
         </template>
-        <el-table :data="categorys" style="width: 100%" @selection-change="handleSelectionChange">
+        <el-table :data="paginatedData" style="width: 100%" @selection-change="handleSelectionChange">
             <el-table-column type="selection" width="55" />
-            <el-table-column label="deviceOwnerId" prop="deviceOwnerId" width="100"> </el-table-column>
+            <el-table-column label="ID" prop="deviceOwnerId" width="100"> </el-table-column>
             <el-table-column label="UserName" prop="username"></el-table-column>
             <el-table-column label="FirstName" prop="firstName"></el-table-column>
             <el-table-column label="LastName" prop="lastName"></el-table-column>
@@ -247,6 +252,14 @@ const batchUnBan = async() => {
                 <el-empty description="no data" />
             </template>
         </el-table>
+        <el-pagination
+  background
+  layout="prev, pager, next"
+  :total="categorys.length"
+  :page-size="pageSize"
+  v-model:current-page="currentPage"
+  style="margin-top: 20px; text-align: right;"
+/>
 <!--Delete dialog-->
         <el-dialog v-model="dialogVisible" title="Delete User" width="30%">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">

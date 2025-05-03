@@ -129,17 +129,16 @@ export const DeviceServiceM = (id,name,authority)=>{
     })
 }
 
-export const BatchCreateService = (id,file)=>{
-  const tokenStore = useTokenStore()
-  console.log('上传文件', file);
-    console.log('adminId', userInfo.id);
-  const formData = new FormData(); 
-  formData.append('adminId', id); 
-  formData.append('file', file); 
+export const BatchCreateService = (id, file) => {
+  const tokenStore = useTokenStore();
+  const formData = new FormData();
+  formData.append('adminId', id);
+  formData.append('file', file);
 
   return request.post('/staff-management/create/batch-create', formData, {
     headers: {
       'Authorization': tokenStore.token,
+      
     }
   });
-}
+};

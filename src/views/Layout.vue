@@ -28,7 +28,7 @@ const handleCommand = (command) => {
 }
 const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
-console.log("当前用户信息： ",userInfo)
+console.log("User Information： ",userInfo)
 </script>
 
 <template>
@@ -101,6 +101,7 @@ console.log("当前用户信息： ",userInfo)
             <!-- 中间区域 -->
             <el-main>
                 <div style="width: 1290px; height: 570px;border: 1px solid red;">
+                    
         <router-view></router-view>
     </div>
             </el-main>
