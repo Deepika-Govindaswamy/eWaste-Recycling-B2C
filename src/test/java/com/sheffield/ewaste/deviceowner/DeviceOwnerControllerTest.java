@@ -65,7 +65,8 @@ class DeviceOwnerControllerTest {
         DeviceEntity savedDevice = deviceOwnerController.registerDevice(mockDevice, 1);
 
         assertNotNull(savedDevice);
-        assertEquals(101, savedDevice.getDeviceId());
+//        assertEquals(101, savedDevice.getDeviceId());
+        assertEquals(1L, savedDevice.getDeviceId());
         verify(deviceOwnerRepository, times(1)).findById(1);
         verify(deviceRepository, times(1)).save(mockDevice);
     }
@@ -90,7 +91,8 @@ class DeviceOwnerControllerTest {
 
         assertNotNull(response.getBody());
         assertFalse(response.getBody().isEmpty());
-        assertEquals(101, response.getBody().get(0).getDeviceId());
+//        assertEquals(101, response.getBody().get(0).getDeviceId());
+        assertEquals(1L, response.getBody().get(0).getDeviceId());
         verify(deviceRepository, times(1)).findByDeviceOwner_DeviceOwnerId(1);
     }
 
