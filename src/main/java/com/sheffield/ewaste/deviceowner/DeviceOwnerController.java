@@ -1,7 +1,9 @@
 package com.sheffield.ewaste.deviceowner;
 
+import com.sheffield.ewaste.deviceowner.LoginAndRegister.LoginRequestDTO;
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
+import com.sheffield.ewaste.managementsystemlogin.LoginRequest;
 import com.sheffield.ewaste.ordermanagement.DeviceOwnerOrderResponseDto;
 import com.sheffield.ewaste.ordermanagement.Order;
 import com.sheffield.ewaste.ordermanagement.OrderRepository;
@@ -31,24 +33,37 @@ public class DeviceOwnerController {
      * URL: POST /deviceOwner/userLogin
      */
 
-    @GetMapping("/userLoggingIn")
-    public ResponseEntity userLogin (@RequestParam String username, @RequestParam String password) {
-
-        boolean found = deviceOwnerRepository.existsByUsernameAndPassword(username, password);
-
-        String response = null;
+    @PostMapping("/login")
+    public ResponseEntity<String> login(@RequestBody LoginRequestDTO request) {
+        boolean found = deviceOwnerRepository.existsByUsernameAndPassword(
+                request.getUsername(), request.getPassword());
 
         if (found) {
-            response = "User logged in";
-            System.out.println("Logged in user: " + username);
-            return ResponseEntity.ok(response);
+            System.out.println("Logged in user: " + request.getUsername());
+            return ResponseEntity.ok("User logged in");
         }
 
-        response = "User login failed";
-        System.out.println("Cannot login user: " + username);
-        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-
+        System.out.println("Cannot login user: " + request.getUsername());
+        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User login failed");
     }
+//    @GetMapping("/userLoggingIn")
+//    public ResponseEntity userLogin (@RequestParam String username, @RequestParam String password) {
+//
+//        boolean found = deviceOwnerRepository.existsByUsernameAndPassword(username, password);
+//
+//        String response = null;
+//
+//        if (found) {
+//            response = "User logged in";
+//            System.out.println("Logged in user: " + username);
+//            return ResponseEntity.ok(response);
+//        }
+//
+//        response = "User login failed";
+//        System.out.println("Cannot login user: " + username);
+//        return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
+//
+//    }
 
     // Create new device-owner
     @PostMapping ("/registerOwner")
