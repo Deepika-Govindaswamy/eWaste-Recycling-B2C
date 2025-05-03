@@ -1,7 +1,6 @@
 <script setup>
 import {
-    Edit,
-    Delete
+    Refresh
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import { useTokenStore } from '@/stores/token.js'
@@ -43,6 +42,11 @@ const getAllCategory = async () => {
     }
 }
 getAllCategory();
+
+const refreshList = async (row) => {
+    getAllCategory();
+}
+
 const id = ref('');
 const username = ref('')
 const firstName = ref('')
@@ -89,17 +93,19 @@ const searchUser = async() =>{
   }
 }
 
+
+
 const block = async (row) => {
     try {
         console.log(row.deviceOwnerId)
         const tokenStore = useTokenStore();
         let result = await UserBanService(row.deviceOwnerId);
         getAllCategory();
-        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('API Response:', result); 
         console.log('Token:', tokenStore.token);
         console.log(categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 const unblock = async (row) => {
@@ -108,11 +114,11 @@ const unblock = async (row) => {
         const tokenStore = useTokenStore();
         let result = await UserUnbanService(row.deviceOwnerId);
         getAllCategory();
-        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('API Response:', result); 
         console.log('Token:', tokenStore.token);
         console.log(categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 const dialogVisible = ref(false)
@@ -123,15 +129,15 @@ const deletrow = ref(null)
 const search = ref(null)
 
 const openDeleteDialog = (row) => {
-  deletrow.value = row; // 存储整行数据，而不是 id
-  dialogVisible.value = true; // 显示弹窗
+  deletrow.value = row; 
+  dialogVisible.value = true; 
 };
 
 const deleteUser = async () => {
     try {
         const tokenStore = useTokenStore();
         let result = await UserDeleteService(deletrow.value.deviceOwnerId);
-        console.log('API Response:', result); // 打印 API 返回的数据
+        console.log('API Response:', result); 
         console.log('Token:', tokenStore.token);
         console.log(categorys.value)
         categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
@@ -139,7 +145,7 @@ const deleteUser = async () => {
         deletrow.value = null;
         getAllCategory();
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 const formatState = (row) => {
@@ -147,15 +153,15 @@ const formatState = (row) => {
 };
 
 const OpenbatchDeleteDialog = (row) => {
-  dialogVisible1.value = true; // 显示弹窗
+  dialogVisible1.value = true; 
 };
 
 const OpenbatchBlock = (row) => {
-  dialogVisibleBan.value = true; // 显示弹窗
+  dialogVisibleBan.value = true; 
 };
 
 const OpenbatchUnBlock = (row) => {
-  dialogVisibleUnBan.value = true; // 显示弹窗
+  dialogVisibleUnBan.value = true; 
 };
 
 const batchDelete = async() => {
@@ -169,7 +175,7 @@ const batchDelete = async() => {
         deletrow.value = null;
         getAllCategory();
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
     dialogVisible1.value = false;
     ElMessage.success('delete success!');
@@ -182,13 +188,11 @@ const batchBan = async() => {
       ids: multipleSelection.value.map(user => user.deviceOwnerId)
     };
         let result = await UserBatchBanService(multipleSelection.value.map(user => user.deviceOwnerId));
-        //console.log('ids:', ids); // 打印 API 返回的数据
-        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
         dialogVisible.value = false;
         deletrow.value = null;
         getAllCategory();
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
     dialogVisibleBan.value = false;
     ElMessage.success('success!');
@@ -201,13 +205,11 @@ const batchUnBan = async() => {
       ids: multipleSelection.value.map(user => user.deviceOwnerId)
     };
         let result = await UserBatchUnBanService(multipleSelection.value.map(user => user.deviceOwnerId));
-        //console.log('ids:', ids); // 打印 API 返回的数据
-        //categorys.value = categorys.value.filter(item => item.deviceOwnerId !== deletrow.value.deviceOwnerId);
         dialogVisible.value = false;
         deletrow.value = null;
         getAllCategory();
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
     dialogVisibleUnBan.value = false;
     ElMessage.success('success!');
@@ -225,6 +227,7 @@ const batchUnBan = async() => {
     </el-select>
                 <el-input v-model="search" style="width: 240px" placeholder="input details" />
                 <el-button type="primary" @Click="searchUser()">search</el-button>
+                <el-icon class="refresh-icon" @Click="refreshList()"><Refresh /></el-icon>
                 </div>
                 <div class="action-buttons">
                 <el-button type="danger" @click="OpenbatchDeleteDialog" :disabled="multipleSelection.length === 0">Delete</el-button>
@@ -318,5 +321,21 @@ const batchUnBan = async() => {
         align-items: center;
         justify-content: space-between;
     }
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+
+  .refresh-icon {
+    font-size: 24px; 
+    margin-left: 16px; 
+    cursor: pointer;
+    color: #409EFF;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: rotate(90deg); 
+    }
+  }
 }
 </style>

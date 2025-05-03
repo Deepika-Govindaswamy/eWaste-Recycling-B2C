@@ -4,7 +4,8 @@ import {
     Delete,
     Lock,
     Unlock,
-    CaretBottom
+    CaretBottom,
+    Refresh
 } from '@element-plus/icons-vue'
 import { ref } from 'vue'
 import { ElMessageBox } from 'element-plus'
@@ -83,6 +84,10 @@ const getStaffCategory = async() => {
     }
 }
 getStaffCategory(userInfo.id);
+
+const refreshList = async (row) => {
+    getStaffCategory(userInfo.id)
+}
 
 const searchStaff = async() =>{
   try {
@@ -218,7 +223,7 @@ const beforeUpload = (file) => {
   return isTxt;
 };
 const handleFileChange = (file) => {
-  uploadedFile.value = file.raw
+  uploadedFile.value = file.raw 
 }
 const handleExceed = () => {
   ElMessage.warning('Only one file is allowed!')
@@ -230,10 +235,7 @@ const handleUploadClick = async () => {
   }
   try {
     let result = await BatchCreateService(userInfo.id, uploadedFile.value);
-<<<<<<< HEAD
     console.log("result------"+result)
-=======
->>>>>>> 3dc1603b1a5e1ef8a28af35bba7de161aa4a3055
     ElMessage.success(result)
     uploadedFile.value = null
     uploadRef.value.clearFiles()
@@ -256,9 +258,10 @@ const closeCreate = () =>{
         <template #header>
             <div class="header">
                 <span>Staff Management</span>
-                <div>
+                <div class="search-bar">
                 <el-input v-model="staffname" style="width: 240px" placeholder="search staff by name" />
                 <el-button type="primary" @Click="searchStaff()">search</el-button>
+                <el-icon class="refresh-icon" @Click="refreshList()"><Refresh /></el-icon>
             </div>
                 <div class="extra">
                     <el-button type="primary" @click="dialogVisible = true">Add a new staff</el-button>
@@ -403,5 +406,21 @@ const closeCreate = () =>{
 .el-dropdown {
   border: none !important;
   box-shadow: none !important;
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+
+  .refresh-icon {
+    font-size: 24px; 
+    margin-left: 16px; 
+    cursor: pointer;
+    color: #409EFF;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: rotate(90deg); 
+    }
+  }
 }
 </style>

@@ -1,7 +1,8 @@
 <script setup>
 import {
     Edit,
-    Delete
+    Delete,
+    Refresh
 } from '@element-plus/icons-vue'
 import { ref ,computed } from 'vue'
 import { ElMessageBox } from 'element-plus'
@@ -63,6 +64,11 @@ const getDeviceCategory = async() => {
     }
 }
 getDeviceCategory(userInfo.id);
+
+const refreshList = async (row) => {
+    getDeviceCategory(userInfo.id)
+}
+
 const resetDeviceData = () => {
   DeviceData.value = {
     id: '',
@@ -109,10 +115,6 @@ const deleteDevice = async () => {
 const createDevice = async () => {
   try {
     let result = await DeviceCreateService(userInfo.id,DeviceData.value);
-<<<<<<< HEAD
-=======
-
->>>>>>> 3dc1603b1a5e1ef8a28af35bba7de161aa4a3055
     dialogVisibleCreate.value = false;
     ElMessage.success('create success!');
     resetDeviceData()
@@ -192,9 +194,10 @@ const searchDevice = async() =>{
         <template #header>
             <div class="header">
                 <span>Device Management</span>
-                <div>
+                <div class="search-bar">
                 <el-input v-model="devicename" style="width: 240px" placeholder="search device by name" />
                 <el-button type="primary" @Click="searchDevice()">search</el-button>
+                <el-icon class="refresh-icon" @Click="refreshList()"><Refresh /></el-icon>
             </div>
                 <div class="extra">
                     <el-button type="primary" @Click="openCreateDialog()">add a new kind of device</el-button>
@@ -310,5 +313,21 @@ const searchDevice = async() =>{
         align-items: center;
         justify-content: space-between;
     }
+}
+.search-bar {
+  display: flex;
+  align-items: center;
+
+  .refresh-icon {
+    font-size: 24px; 
+    margin-left: 16px; 
+    cursor: pointer;
+    color: #409EFF;
+    transition: transform 0.2s;
+
+    &:hover {
+      transform: rotate(90deg); 
+    }
+  }
 }
 </style>
