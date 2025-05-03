@@ -218,7 +218,7 @@ const beforeUpload = (file) => {
   return isTxt;
 };
 const handleFileChange = (file) => {
-  uploadedFile.value = file.raw 
+  uploadedFile.value = file.raw
 }
 const handleExceed = () => {
   ElMessage.warning('Only one file is allowed!')
@@ -230,7 +230,10 @@ const handleUploadClick = async () => {
   }
   try {
     let result = await BatchCreateService(userInfo.id, uploadedFile.value);
+<<<<<<< HEAD
     console.log("result------"+result)
+=======
+>>>>>>> 3dc1603b1a5e1ef8a28af35bba7de161aa4a3055
     ElMessage.success(result)
     uploadedFile.value = null
     uploadRef.value.clearFiles()

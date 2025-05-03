@@ -109,6 +109,10 @@ const deleteDevice = async () => {
 const createDevice = async () => {
   try {
     let result = await DeviceCreateService(userInfo.id,DeviceData.value);
+<<<<<<< HEAD
+=======
+
+>>>>>>> 3dc1603b1a5e1ef8a28af35bba7de161aa4a3055
     dialogVisibleCreate.value = false;
     ElMessage.success('create success!');
     resetDeviceData()
