@@ -11,8 +11,10 @@ import java.util.Optional;
 @Repository
 public interface DeviceOwnerRepository extends JpaRepository<DeviceOwnerEntity, Integer> {
 
-    Optional<DeviceOwnerEntity> findByEmailAndPassword(String username, String password);
-    boolean existsByUsernameAndPassword(String username, String password);
+    boolean existsByEmailAndPassword(String email, String password);
+    Optional<DeviceOwnerEntity> findByEmailAndPassword(String email, String password);
+//    Optional<DeviceOwnerEntity> findByEmailAndPassword(String username, String password);
+//    boolean existsByUsernameAndPassword(String username, String password);
     boolean existsByEmail(String email);
     List<DeviceOwnerEntity> findByUsernameContainingIgnoreCase(String username);
 

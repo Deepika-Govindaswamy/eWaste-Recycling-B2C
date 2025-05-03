@@ -35,17 +35,18 @@ public class DeviceOwnerController {
 
     @PostMapping("/login")
     public ResponseEntity<String> login(@RequestBody LoginRequestDTO request) {
-        boolean found = deviceOwnerRepository.existsByUsernameAndPassword(
-                request.getUsername(), request.getPassword());
+        boolean found = deviceOwnerRepository.existsByEmailAndPassword(
+                request.getEmail(), request.getPassword());
 
         if (found) {
-            System.out.println("Logged in user: " + request.getUsername());
+            System.out.println("Logged in user: " + request.getEmail());
             return ResponseEntity.ok("User logged in");
         }
 
-        System.out.println("Cannot login user: " + request.getUsername());
+        System.out.println("Cannot login user: " + request.getEmail());
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body("User login failed");
     }
+
 //    @GetMapping("/userLoggingIn")
 //    public ResponseEntity userLogin (@RequestParam String username, @RequestParam String password) {
 //
