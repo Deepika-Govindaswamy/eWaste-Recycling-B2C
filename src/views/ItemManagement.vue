@@ -101,11 +101,6 @@ const createDevice = async () => {
   try {
     let result = await DeviceCreateService(userInfo.id,DeviceData.value);
 
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisibleCreate.value = false;
     ElMessage.success('create success!');
 
@@ -125,11 +120,6 @@ const editDevice = async () => {
     let result4 = await UpdateColor(userInfo.id,deviceId.value,color.value);
     let result5 = await UpdateBrand(userInfo.id,deviceId.value,brand.value);
 
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisibleEdit.value = false;
     ElMessage.success('edit success!');
 

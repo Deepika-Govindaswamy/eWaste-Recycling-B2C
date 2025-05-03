@@ -132,7 +132,7 @@ export const DeviceServiceM = (id,name,authority)=>{
 export const BatchCreateService = (id,file)=>{
   const tokenStore = useTokenStore()
   console.log('上传文件', file);
-    console.log('adminId', userInfo.id);
+  console.log('adminId', id);
   const formData = new FormData(); 
   formData.append('adminId', id); 
   formData.append('file', file); 

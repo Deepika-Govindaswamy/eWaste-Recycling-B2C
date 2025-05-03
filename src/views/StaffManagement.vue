@@ -182,11 +182,6 @@ const CreatStaff = async () => {
     console.log(" return:", result);
     console.log(result.data)
 
-    const user = result.data;
-    const tokenStore = useTokenStore();
-    tokenStore.setToken(result);
-
-    console.log("new token:", tokenStore.token);
     dialogVisible.value = false;
     ElMessage.success('create success!');
 
@@ -205,7 +200,7 @@ const beforeUpload = (file) => {
   return isTxt;
 };
 const handleFileChange = (file) => {
-  uploadedFile.value = file.raw 
+  uploadedFile.value = file.raw
 }
 const handleExceed = () => {
   ElMessage.warning('Only one file is allowed!')
@@ -216,7 +211,7 @@ const handleUploadClick = async () => {
     return
   }
   try {
-    let result = await BatchCreateService(userInfo.id,uploadedFile.value);
+    let result = await BatchCreateService(userInfo.id, uploadedFile.value);
     ElMessage.success(result)
     uploadedFile.value = null
     uploadRef.value.clearFiles()
