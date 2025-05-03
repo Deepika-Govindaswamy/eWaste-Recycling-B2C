@@ -158,16 +158,7 @@ public class StaffManagementService {
             return new ArrayList<>();
         }
 
-        List<StaffEntity> allStaff = staffRepository.findAll();
-        List<StaffEntity> result = new ArrayList<>();
-
-        // Filter by name
-        for (StaffEntity staff : allStaff) {
-            boolean nameMatch = (name != null && staff.getName().contains(name));
-            if (nameMatch) result.add(staff);
-        }
-
-        return result;
+        return staffRepository.findByNameContainingIgnoreCase(name);
     }
 
     public List<StaffEntity> findStaffByState(String adminId, Boolean state) {
@@ -312,10 +303,10 @@ public class StaffManagementService {
             staff.setName(name);
             staff.setPassword(password);
 
-            staff.setUserManagement(true);
-            staff.setDeviceManagement(true);
-            staff.setOrderManagement(true);
-            staff.setPageManagement(true);
+            staff.setUserManagement(false);
+            staff.setDeviceManagement(false);
+            staff.setOrderManagement(false);
+            staff.setPageManagement(false);
             staff.setState(true);
 
             staffs.add(staff);
