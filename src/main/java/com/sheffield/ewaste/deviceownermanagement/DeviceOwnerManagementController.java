@@ -63,10 +63,9 @@ public class DeviceOwnerManagementController {
     }
 
     /**
-     * GET /api/management/device-owners/search
-     * 前端只需在 query string 上带上一个非空的参数（id, username, firstName, lastName, state）
-     * 如 ?username=tom 就只按 username 搜索；如不传任何参数则返回全部。
+     * Search for device owners by condition.
      */
+
     @GetMapping("/search")
     public ResponseEntity<List<DeviceOwnerEntity>> search(
             @RequestParam(required = false) Integer id,

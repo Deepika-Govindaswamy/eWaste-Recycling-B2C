@@ -13,8 +13,9 @@ import org.springframework.security.web.SecurityFilterChain;
 public class SecurityConfig {
 
     /**
-     * Spring Security 配置：启用 CORS、关闭 CSRF、放行所有请求。
+     * Spring Security configuration: enable CORS, disable CSRF, and allow all requests.
      */
+
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http

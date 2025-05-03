@@ -16,26 +16,27 @@ import java.util.List;
 public class CorsConfig {
 
     /**
-     * 注册一个全局的 CorsFilter，优先级最高，放行所有域、所有方法、所有头，
-     * 支持携带 Cookie 和 Authorization 头，预检缓存 1 年。
+     * Register a global CorsFilter with the highest priority, allowing all domains, all methods, and all headers.
+     * Supports carrying Cookies and Authorization headers, and pre-checks and caches for 1 year.
      */
+
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
     public FilterRegistrationBean<CorsFilter> corsFilterRegistration() {
         CorsConfiguration config = new CorsConfiguration();
-        // 允许任意域名
+        // Allow any domain name
         config.setAllowedOriginPatterns(List.of("*"));
-        // 允许任意 HTTP 方法
+        // Allow any HTTP method
         config.setAllowedMethods(List.of("*"));
-        // 允许任意请求头
+        // Allow any request header
         config.setAllowedHeaders(List.of("*"));
-        // 允许携带 Cookie/Authorization header
+        // Allow Cookie/Authorization header
         config.setAllowCredentials(true);
-        // 预检请求有效期 1 年
+        // Pre-check request validity period 1 year
         config.setMaxAge(31_536_000L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // 对所有路径应用此配置
+        // Apply this configuration to all paths
         source.registerCorsConfiguration("/**", config);
 
         CorsFilter corsFilter = new CorsFilter(source);
