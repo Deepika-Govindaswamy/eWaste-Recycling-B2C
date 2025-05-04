@@ -2,11 +2,10 @@ package com.sheffield.ewaste.ordermanagement;
 
 import com.sheffield.ewaste.electronicdevice.DataEntity;
 import com.sheffield.ewaste.electronicdevice.DataRepository;
-import com.sheffield.ewaste.ordernumbergenerator.OrderNumberGeneratorService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -15,14 +14,12 @@ import java.util.stream.Collectors;
 public class DataServiceOrderManagementService {
 
     private final DataRepository dataRepository;
-    private final OrderNumberGeneratorService orderNumberGenerator;
 
     /** List all DataService orders */
     public List<DataOrderDTO> listAll() {
         return dataRepository.findAll().stream()
                 .map(this::toDTO)
-                .collect(Collectors.toList());
-    }
+                .collect(Collectors.toList()); }
 
     /** View a single DataService order */
     public DataOrderDTO getById(Long id) {
@@ -34,11 +31,21 @@ public class DataServiceOrderManagementService {
     /** Entity → DTO mapping */
     private DataOrderDTO toDTO(DataEntity d) {
         DataOrderDTO dto = new DataOrderDTO();
-        dto.setId(d.getId());
-        dto.setOrderNumber(d.getOrderNumber()); dto.setServiceType("DataService");
+        // Corresponding to the serviceId in your entity
+        dto.setId(d.getServiceId());
+        dto.setOrderNumber(d.getOrderNumber());
+        dto.setServiceType("DataService");
         dto.setOrderType("DataRetrieval");
-        dto.setStatus(d.getStatus());
-        dto.setPrice(d.getTotalPrice());
+        // state: true means COMPLETED, false means IN_PROGRESS
+        dto.setStatus(Boolean.TRUE.equals(d.getState())
+                ?OrderStatus.COMPLETED
+                : OrderStatus.IN_PROGRESS);
+        // Float price to BigDecimal
+        dto.setPrice(
+                d.getPrice() != null
+                        ? BigDecimal.valueOf(d.getPrice())
+                        : BigDecimal.ZERO
+        );
         dto.setCreatedTime(d.getCreatedAt());
         return dto;
     }
