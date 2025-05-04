@@ -24,4 +24,7 @@ public class DeviceOwnerOrderResponseDto {
     private String deviceColor;
 
     private String deviceGrade;
+
+    private String devicePrice;
+
 }
