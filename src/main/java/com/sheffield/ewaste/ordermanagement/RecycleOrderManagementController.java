@@ -47,10 +47,8 @@ public class RecycleOrderManagementController {
         return ResponseEntity.ok(service.listQrOrders());
     }
 
-    /**
-     * GET /api/recycle-orders/unknown
-     * — List all Unknown recycling orders
-     */
+
+    /** GET /api/recycle-orders/unknown — List all Unknown orders */
     @GetMapping("/unknown")
     public ResponseEntity<List<RecycleOrderDTO>> listUnknown() {
         return ResponseEntity.ok(service.listUnknownOrders());

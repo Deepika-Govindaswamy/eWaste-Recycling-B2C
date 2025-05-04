@@ -31,20 +31,29 @@ public class RecycleOrderManagementService {
         return qrList;
     }
 
+    /**
+     * 列出所有 QRCode 订单 (orderType 为 Current 或 Recycled)
+     */
     @Transactional(readOnly = true)
     public List<RecycleOrderDTO> listQrOrders() {
         return deviceRepository.findAll().stream()
+                // 只保留 deviceClassification 为 "CURRENT" 或 "RECYLED"
+                .filter(d -> {
+                    String cls = d.getDeviceClassification();
+                    return "CURRENT".equalsIgnoreCase(cls)
+                            || "RECYLED".equalsIgnoreCase(cls);
+                })
                 .map(this::toDeviceDTO)
                 .collect(Collectors.toList());
     }
 
-    /** 新增：列出所有 Unknown 订单 */
     @Transactional(readOnly = true)
     public List<RecycleOrderDTO> listUnknownOrders() {
         return unknownOrderRepository.findAll().stream()
                 .map(this::toUnknownDTO)
                 .collect(Collectors.toList());
     }
+
     /** Query a single QRCode order */
     public RecycleOrderDTO getQRCodeOrder(Integer id) {
         DeviceEntity d = deviceRepository.findById(id)
@@ -85,20 +94,23 @@ public class RecycleOrderManagementService {
         dto.setId(d.getDeviceId().longValue());
         dto.setOrderNumber(d.getOrderNumber());
         dto.setServiceType("RecycleService");
-        dto.setOrderType(d.getDeviceClassification());
+        // Here orderType uses device Classification and has been filtered to CURRENT/RECYCLED
+        dto.setOrderType(d.getDeviceClassification().toUpperCase());
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getPrice());
         dto.setCreatedTime(d.getCreatedAt());
         return dto;
     }
 
-    /** Unknown order mapping */
     private RecycleOrderDTO toUnknownDTO(UnknownOrderEntity u) {
         RecycleOrderDTO dto = new RecycleOrderDTO();
         dto.setId(u.getId());
-        dto.setOrderNumber(u.getOrderNumber()); dto.setServiceType("RecycleService");
-        dto.setOrderType("UNKNOWN");
-        dto.setStatus(u.getStatus() == null ? OrderStatus.IN_PROGRESS : u.getStatus());
+        dto.setOrderNumber(u.getOrderNumber());
+        dto.setServiceType("RecycleService");
+        dto.setOrderType(u.getDeviceClassification());
+        dto.setStatus(u.getStatus() == null
+                ? OrderStatus.IN_PROGRESS
+                : u.getStatus());
         dto.setPrice(null);
         dto.setCreatedTime(u.getCreatedAt());
         return dto;
