@@ -14,25 +14,25 @@ public class RecycleOrderManagementController {
 
     private final RecycleOrderManagementService service;
 
-    /** GET /api/recycle-orders — 列出所有 RecycleService 订单 */
+    /** GET /api/recycle-orders — List all RecycleService orders */
     @GetMapping
     public ResponseEntity<List<RecycleOrderDTO>> listAll() {
         return ResponseEntity.ok(service.listAll());
     }
 
-    /** GET /api/recycle-orders/qr/{id} — 查看单个 QRCode 订单 */
+    /** GET /api/recycle-orders/qr/{id} — View a single QRCode Order */
     @GetMapping("/qr/{id}")
     public ResponseEntity<RecycleOrderDTO> getQRCode(@PathVariable Integer id) {
         return ResponseEntity.ok(service.getQRCodeOrder(id));
     }
 
-    /** GET /api/recycle-orders/unknown/{id} — 查看单个 Unknown 订单 */
+    /** GET /api/recycle-orders/unknown/{id} — View a single Unknown order */
     @GetMapping("/unknown/{id}")
     public ResponseEntity<RecycleOrderDTO> getUnknown(@PathVariable Long id) {
         return ResponseEntity.ok(service.getUnknownOrder(id));
     }
 
-    /** POST /api/recycle-orders/unknown/{id}/cancel — 取消 Unknown 订单 */
+    /** POST /api/recycle-orders/unknown/{id}/cancel — Cancel Unknown order */
     @PostMapping("/unknown/{id}/cancel")
     public ResponseEntity<RecycleOrderDTO> cancelUnknown(@PathVariable Long id) {
         return ResponseEntity.ok(service.cancelUnknown(id));
@@ -43,7 +43,7 @@ public class RecycleOrderManagementController {
         private String replyText;
     }
 
-    /** POST /api/recycle-orders/unknown/{id}/reply — 审核回复 Unknown 订单 */
+    /** POST /api/recycle-orders/unknown/{id}/reply — Review reply to Unknown order */
     @PostMapping("/unknown/{id}/reply")
     public ResponseEntity<RecycleOrderDTO> replyUnknown(
             @PathVariable Long id,

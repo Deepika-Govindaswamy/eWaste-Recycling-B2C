@@ -13,9 +13,9 @@ public class RecycledSubmitController {
     private final RecycledSubmitService recycledSubmitService;
 
     /**
-     * QRCode 回收 点击 “Submit” 调用
+     * QRCode recycling click “Submit” to call
      * POST /api/recycle-orders/qr/{id}/confirm
-     * 仅生成 orderNumber + status=IN_PROGRESS
+     * Only generate orderNumber + status=IN_PROGRESS
      */
     @PostMapping("/{id}/confirm")
     public ResponseEntity<RecycleOrderDTO> confirmQRCode(

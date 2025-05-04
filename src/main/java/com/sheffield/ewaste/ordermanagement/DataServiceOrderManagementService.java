@@ -17,26 +17,25 @@ public class DataServiceOrderManagementService {
     private final DataRepository dataRepository;
     private final OrderNumberGeneratorService orderNumberGenerator;
 
-    /** 列出所有 DataService 订单 */
+    /** List all DataService orders */
     public List<DataOrderDTO> listAll() {
         return dataRepository.findAll().stream()
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
 
-    /** 查看单个 DataService 订单 */
+    /** View a single DataService order */
     public DataOrderDTO getById(Long id) {
         DataEntity d = dataRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Data order not found: " + id));
         return toDTO(d);
     }
 
-    /** Entity → DTO 映射 */
+    /** Entity → DTO mapping */
     private DataOrderDTO toDTO(DataEntity d) {
         DataOrderDTO dto = new DataOrderDTO();
         dto.setId(d.getId());
-        dto.setOrderNumber(d.getOrderNumber());
-        dto.setServiceType("DataService");
+        dto.setOrderNumber(d.getOrderNumber()); dto.setServiceType("DataService");
         dto.setOrderType("DataRetrieval");
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getTotalPrice());

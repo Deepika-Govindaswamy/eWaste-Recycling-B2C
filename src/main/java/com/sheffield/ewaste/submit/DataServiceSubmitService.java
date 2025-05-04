@@ -10,7 +10,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * DataService 下“Submit”操作：DataRetrieval
+ * "Submit" operation under DataService: DataRetrieval
  */
 @Service
 @RequiredArgsConstructor
@@ -20,7 +20,7 @@ public class DataServiceSubmitService {
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
-     * 提交 DataRetrieval，生成 orderNumber + status=IN_PROGRESS
+     * Submit DataRetrieval and generate orderNumber + status=IN_PROGRESS
      */
     @Transactional
     public DataOrderDTO submit(Long id) {
@@ -32,7 +32,7 @@ public class DataServiceSubmitService {
             d.setStatus(OrderStatus.IN_PROGRESS);
             dataRepository.save(d);
         }
-        // 共用 DTO 映射方法
+//Shared DTO mapping method
         return toDTO(d);
     }
 

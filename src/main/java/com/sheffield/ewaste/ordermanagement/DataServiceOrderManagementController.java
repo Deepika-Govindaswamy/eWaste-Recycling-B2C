@@ -13,17 +13,16 @@ public class DataServiceOrderManagementController {
 
     private final DataServiceOrderManagementService service;
 
-    /** GET /api/data-orders — 列出所有 DataService 订单 */
+    /** GET /api/data-orders — List all DataService orders */
     @GetMapping
     public ResponseEntity<List<DataOrderDTO>> listAll() {
         return ResponseEntity.ok(service.listAll());
     }
 
-    /** GET /api/data-orders/{id} — 查看单个 DataService 订单 */
+    /** GET /api/data-orders/{id} — View a single DataService order */
     @GetMapping("/{id}")
     public ResponseEntity<DataOrderDTO> getOne(@PathVariable Long id) {
         return ResponseEntity.ok(service.getById(id));
     }
 
-    // ——— 删除了 confirm 方法 ———
 }

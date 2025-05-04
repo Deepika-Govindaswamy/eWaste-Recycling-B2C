@@ -24,11 +24,11 @@ public class UnknownOrderEntity {
     @Column(name = "image_url")
     private List<String> imageUrls;
 
-    /** 新增：生成的订单号 */
+    /** New: Generated order number */
     @Column(name = "order_number", unique = true)
     private String orderNumber;
 
-    /** 订单状态 */
+    /** Order status */
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 

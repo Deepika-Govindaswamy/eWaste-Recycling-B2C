@@ -13,13 +13,12 @@ public class UnknownSubmitController {
     private final UnknownSubmitService unknownSubmitService;
 
     /**
-     * Unknown 回收 点击 “Submit” 调用
+     * Unknown recycling click “Submit” to call
      * POST /api/recycle-orders/unknown/{id}/confirm
-     * 仅生成 orderNumber + status=IN_PROGRESS
+     * Only generate orderNumber + status=IN_PROGRESS
      */
     @PostMapping("/{id}/confirm")
-    public ResponseEntity<RecycleOrderDTO> confirmUnknown(
-            @PathVariable Long id
+    public ResponseEntity<RecycleOrderDTO> confirmUnknown( @PathVariable Long id
     ) {
         RecycleOrderDTO dto = unknownSubmitService.submit(id);
         return ResponseEntity.ok(dto);

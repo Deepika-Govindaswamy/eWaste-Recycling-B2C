@@ -10,17 +10,15 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 /**
- * RecycleService 下“Submit”操作：QRCode 回收
+ * "Submit" operation under RecycleService: QRCode recycling
  */
 @Service
 @RequiredArgsConstructor
-public class RecycledSubmitService {
-
-    private final DeviceRepository deviceRepository;
+public class RecycledSubmitService { private final DeviceRepository deviceRepository;
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
-     * 提交 QRCode 回收，生成 orderNumber + status=IN_PROGRESS
+     * Submit QRCode for recycling and generate orderNumber + status=IN_PROGRESS
      */
     @Transactional
     public RecycleOrderDTO submitQRCode(Integer deviceId) {

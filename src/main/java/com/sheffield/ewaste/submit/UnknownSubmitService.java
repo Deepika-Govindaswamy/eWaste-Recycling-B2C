@@ -17,7 +17,7 @@ public class UnknownSubmitService {
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
-     * 提交 Unknown 回收订单，生成 orderNumber + status=IN_PROGRESS
+     * Submit Unknown recycling order and generate orderNumber + status=IN_PROGRESS
      */
     @Transactional
     public RecycleOrderDTO submit(Long id) {
