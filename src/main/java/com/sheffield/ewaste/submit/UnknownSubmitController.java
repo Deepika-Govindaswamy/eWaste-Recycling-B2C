@@ -1,6 +1,6 @@
 package com.sheffield.ewaste.submit;
 
-import com.sheffield.ewaste.ordermanagement.RecycleOrderDTO;
+import com.sheffield.ewaste.ordermanagement.UnknownOrderDTO;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -13,14 +13,13 @@ public class UnknownSubmitController {
     private final UnknownSubmitService unknownSubmitService;
 
     /**
-     * Unknown recycling click “Submit” to call
+     * 用户点击 “Submit” 后调用：
      * POST /api/recycle-orders/unknown/{id}/confirm
-     * Only generate orderNumber + status=IN_PROGRESS
+     * 仅生成 orderNumber 并将 status 置为 IN_PROGRESS
      */
     @PostMapping("/{id}/confirm")
-    public ResponseEntity<RecycleOrderDTO> confirmUnknown( @PathVariable Long id
-    ) {
-        RecycleOrderDTO dto = unknownSubmitService.submit(id);
+    public ResponseEntity<UnknownOrderDTO> confirmUnknown(@PathVariable Long id) {
+        UnknownOrderDTO dto = unknownSubmitService.submit(id);
         return ResponseEntity.ok(dto);
     }
 }
