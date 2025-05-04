@@ -3,10 +3,6 @@ package com.sheffield.ewaste.deviceowner;
 import com.sheffield.ewaste.deviceowner.LoginAndRegister.LoginRequestDTO;
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
-import com.sheffield.ewaste.managementsystemlogin.LoginRequest;
-import com.sheffield.ewaste.ordermanagement.DeviceOwnerOrderResponseDto;
-//import com.sheffield.ewaste.ordermanagement.Order;
-//import com.sheffield.ewaste.ordermanagement.OrderRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
@@ -26,7 +22,7 @@ public class DeviceOwnerController {
 
     private final DeviceOwnerRepository deviceOwnerRepository;
     private final DeviceRepository deviceRepository;
-//    private final OrderRepository orderRepository;
+  //  private final OrderRepository orderRepository;
 
 
     /**
@@ -63,27 +59,6 @@ public class DeviceOwnerController {
 
         return ResponseEntity.status(HttpStatus.UNAUTHORIZED)
                 .body(Map.of("message", "Invalid email or password"));
-    }
-
-    @GetMapping("/currentUser")
-    public ResponseEntity<?> getCurrentUser(@RequestParam Integer userId) {
-        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(userId);
-
-        if (userOpt.isEmpty()) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("message", "User not found"));
-        }
-
-        DeviceOwnerEntity user = userOpt.get();
-
-        Map<String, Object> userInfo = new HashMap<>();
-        userInfo.put("userId", user.getDeviceOwnerId());
-        userInfo.put("email", user.getEmail());
-        userInfo.put("username", user.getUsername());
-        userInfo.put("firstName", user.getFirstName());
-        userInfo.put("lastName", user.getLastName());
-
-        return ResponseEntity.ok(userInfo);
     }
 
     //Set Username
@@ -196,43 +171,43 @@ public class DeviceOwnerController {
 
     // Retrieve data from the database according to the order Id and then collect all
     // details of it send it as a DTO to front
-//    @GetMapping("/getOrderSummary/{deviceId}")
-//    public ResponseEntity<DeviceOwnerOrderResponseDto> viewOrderDetailsUser(@PathVariable Long deviceId) {
-//        try {
-//
-//            Optional<Order> existingOrder = orderRepository.findById(deviceId);
-//
-//            if (existingOrder.isEmpty()) {
-//                return ResponseEntity.notFound().build();
-//            }
-//
-//            Order order = existingOrder.get();
-//
-//            if (order.getDeviceId() == null) {
-//                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
-//                        .body(null); // or custom error message
-//            }
-//
-//            DeviceEntity deviceOpt = deviceRepository.findByDeviceId(deviceId);
-//
-//            DeviceOwnerOrderResponseDto responseDto = DeviceOwnerOrderResponseDto.builder()
-//                    .orderId(order.getId())
-//                    .deviceClassification(order.getDeviceType() != null ? order.getDeviceType().toString() : "UNKNOWN")
-//                    .createdAt(order.getCreatedAt())
-//                    .deviceBrand(deviceOpt.getDeviceBrand())
-//                    .deviceStorage(deviceOpt.getDeviceStorageCapacity())
-//                    .deviceColor(deviceOpt.getDeviceColor())
-//                    .deviceGrade(deviceOpt.getDeviceGrade())
-//                    .createdAt(order.getCreatedAt())
-//                    .build();
-//
-//            return ResponseEntity.ok(responseDto);
-//
-//        } catch (Exception ex) {
-//            ex.printStackTrace(); // Log to console or use logger
-//            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
-//        }
-//    }
+    /*@GetMapping("/getOrderSummary/{deviceId}")
+    public ResponseEntity<DeviceOwnerOrderResponseDto> viewOrderDetailsUser(@PathVariable Long deviceId) {
+        try {
+
+            Optional<Order> existingOrder = orderRepository.findById(deviceId);
+
+            if (existingOrder.isEmpty()) {
+                return ResponseEntity.notFound().build();
+            }
+
+            Order order = existingOrder.get();
+
+            if (order.getDeviceId() == null) {
+                return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                        .body(null); // or custom error message
+            }
+
+            DeviceEntity deviceOpt = deviceRepository.findByDeviceId(deviceId);
+
+            DeviceOwnerOrderResponseDto responseDto = DeviceOwnerOrderResponseDto.builder()
+                    .orderId(order.getId())
+                    .deviceClassification(order.getDeviceType() != null ? order.getDeviceType().toString() : "UNKNOWN")
+                    .createdAt(order.getCreatedAt())
+                    .deviceBrand(deviceOpt.getDeviceBrand())
+                    .deviceStorage(deviceOpt.getDeviceStorageCapacity())
+                    .deviceColor(deviceOpt.getDeviceColor())
+                    .deviceGrade(deviceOpt.getDeviceGrade())
+                    .createdAt(order.getCreatedAt())
+                    .build();
+
+            return ResponseEntity.ok(responseDto);
+
+        } catch (Exception ex) {
+            ex.printStackTrace(); // Log to console or use logger
+            return ResponseEntity.status(HttpStatus.INTERNAL_SERVER_ERROR).body(null);
+        }
+    }*/
 
     // Update Profile
     @PutMapping("/updateProfile")
