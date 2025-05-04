@@ -121,7 +121,7 @@ const createDevice = async () => {
     getDeviceCategory(userInfo.id);
   } catch (error) {
     console.error("Error:", error);
-    ElMessage.error(error.message || 'try again');
+    //ElMessage.error(error.message || 'try again');
   }
 }
 
@@ -139,7 +139,7 @@ const editDevice = async () => {
     getDeviceCategory(userInfo.id);
   } catch (error) {
     console.error("Error:", error);
-    ElMessage.error(error.message || 'try again');
+    //ElMessage.error(error.message || 'try again');
   }
 }
 
@@ -167,7 +167,7 @@ const handleUploadClick = async () => {
     uploadRef.value.clearFiles()
     getDeviceCategory()
   } catch (err) {
-    ElMessage.error('Upload failed: ' + (err.response?.data || err.message))
+    //ElMessage.error('Upload failed: ' + (err.response?.data || err.message))
   }
 }
 

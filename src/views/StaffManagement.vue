@@ -206,9 +206,12 @@ const CreatStaff = async () => {
     ElMessage.success('create success!');
     resetStaffData()
     getStaffCategory(userInfo.id);
+    if (error.response && error.response.data) {
+      // 后端返回的错误信息会在这里
+      ElMessage.error(error.response.data);
+    }
   } catch (error) {
     console.error("Error:", error);
-    ElMessage.error(error.message || 'try again');
   }
 }
 
@@ -240,7 +243,7 @@ const handleUploadClick = async () => {
   } catch (err) {
     const errorMessage = err?.response?.data || err.message || 'Upload failed.'
     console.error('failed：', errorMessage)
-    ElMessage.error(errorMessage)
+    //ElMessage.error(errorMessage)
   }
 }
 

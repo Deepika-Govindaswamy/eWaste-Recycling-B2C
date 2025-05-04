@@ -40,7 +40,7 @@ const login = async () => {
     router.push('/home');
   } catch (error) {
     console.error("Error:", error);
-    ElMessage.error(error.message || 'try again');
+    ElMessage.error("Login invalid");
   }
 };
 

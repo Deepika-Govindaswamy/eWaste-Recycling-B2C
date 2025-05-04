@@ -4,6 +4,7 @@ import { useRouter } from 'vue-router'
 import { View, Hide } from '@element-plus/icons-vue'
 import { useTokenStore } from '@/stores/token.js'
 import { ChangePassword } from '@/api/staff'
+import { ElMessageBox,ElMessage } from 'element-plus'
 const router = useRouter()
 const passwordVisible = ref(false)
 const useStore = useTokenStore()
@@ -48,10 +49,15 @@ const closeDialog = () =>{
 }
 
 const changePassword1 = async() => {
-  console.log("resetData: ",passwordForm.value)
+  try{console.log("resetData: ",passwordForm.value)
   let result = await ChangePassword(passwordForm.value);
   dialogVisibleChange.value = false,
-  resetData()
+  ElMessage.success(result)
+  resetData()}
+  catch (error) {
+    dialogVisibleChange.value = false,
+    ElMessage.error("change unsuccessful")
+  }
 }
 
 </script>
