@@ -27,7 +27,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 列出所有 QRCode 订单 (classification 为 "CURRENT" 或 "RECYLED")
+     * 列出所有 QRCode 订单 (classification 为 "CURRENT" 或 "RECYCLED")
      */
     @Transactional(readOnly = true)
     public List<RecycleOrderDTO> listQrOrders() {
@@ -35,7 +35,7 @@ public class RecycleOrderManagementService {
                 .filter(d -> {
                     String cls = d.getDeviceClassification();
                     return "CURRENT".equalsIgnoreCase(cls)
-                            || "RECYLED".equalsIgnoreCase(cls);
+                            || "RECYCLED".equalsIgnoreCase(cls);
                 })
                 .map(this::toDeviceDTO)
                 .collect(Collectors.toList());
@@ -50,7 +50,7 @@ public class RecycleOrderManagementService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("QR order not found: " + id));
         String cls = d.getDeviceClassification();
-        if (!"CURRENT".equalsIgnoreCase(cls) && !"RECYLED".equalsIgnoreCase(cls)) {
+        if (!"CURRENT".equalsIgnoreCase(cls) && !"RECYCLED".equalsIgnoreCase(cls)) {
             throw new IllegalArgumentException(
                     "Device " + id + " is not a QRCode order (classification=" + cls + ")");
         }
