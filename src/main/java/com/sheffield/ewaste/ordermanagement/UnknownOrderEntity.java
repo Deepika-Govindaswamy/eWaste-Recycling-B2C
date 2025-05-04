@@ -31,6 +31,7 @@ public class UnknownOrderEntity {
     private String orderNumber;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private OrderStatus status;
 
     @Column(columnDefinition = "TEXT")

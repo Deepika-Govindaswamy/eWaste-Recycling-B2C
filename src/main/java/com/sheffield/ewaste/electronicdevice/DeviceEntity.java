@@ -53,8 +53,8 @@ public class DeviceEntity {
     /**
      * 订单状态：IN_PROGRESS / COMPLETED / CANCELLED / REPLIED
      */
-    @Column(name = "order_status")
     @Enumerated(EnumType.STRING)
+    @Column(name = "order_status")
     private OrderStatus status;
 
     /**
