@@ -83,6 +83,7 @@ public class QRCodeController {
         result.put("grade", device.getDeviceGrade());
         result.put("type", device.getDeviceType());
         result.put("classification", device.getDeviceClassification());
+        result.put("price", device.getPrice());
 
         return ResponseEntity.ok(result);
     }
