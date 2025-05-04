@@ -3,16 +3,11 @@ package com.sheffield.ewaste.deviceowner;
 import com.sheffield.ewaste.deviceowner.LoginAndRegister.LoginRequestDTO;
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
-import com.sheffield.ewaste.managementsystemlogin.LoginRequest;
-import com.sheffield.ewaste.ordermanagement.DeviceOwnerOrderResponseDto;
-//import com.sheffield.ewaste.ordermanagement.Order;
-//import com.sheffield.ewaste.ordermanagement.OrderRepository;
 import jakarta.persistence.EntityNotFoundException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-
 import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.List;
