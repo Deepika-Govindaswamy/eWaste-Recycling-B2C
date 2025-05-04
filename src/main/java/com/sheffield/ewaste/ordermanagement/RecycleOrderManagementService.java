@@ -13,20 +13,16 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class RecycleOrderManagementService {
 
-    private final DeviceRepository       deviceRepository;
+    private final DeviceRepository deviceRepository;
     private final UnknownOrderRepository unknownOrderRepository;
 
-    /**
-     * 列出所有 RecycleService 下的订单（既包括 QRCode，也包括 Unknown）
-     */
     public List<RecycleOrderDTO> listAll() {
-        // 1) QRCode 订单
+
         List<RecycleOrderDTO> qrList = deviceRepository.findAll().stream()
-                .filter(d -> d.getOrderNumber() != null)
                 .map(this::toDeviceDTO)
                 .collect(Collectors.toList());
 
-        // 2) Unknown 订单
+
         List<RecycleOrderDTO> unkList = unknownOrderRepository.findAll().stream()
                 .map(this::toUnknownDTO)
                 .collect(Collectors.toList());
@@ -35,29 +31,30 @@ public class RecycleOrderManagementService {
         return qrList;
     }
 
-    /**
-     * 查询单个 QRCode 订单
-     * @param id DeviceEntity.deviceId (Integer)
-     */
+    /** Query a single QRCode order */
     public RecycleOrderDTO getQRCodeOrder(Integer id) {
         DeviceEntity d = deviceRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("QR order not found: " + id));
         return toDeviceDTO(d);
     }
 
-    /**
-     * 查询单个 Unknown 订单
-     * @param id UnknownOrderEntity.id (Long)
-     */
+    /** Query a single Unknown order */
     public RecycleOrderDTO getUnknownOrder(Long id) {
         UnknownOrderEntity u = unknownOrderRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown order not found: " + id));
         return toUnknownDTO(u);
     }
 
-    /**
-     * 审核人员回复 Unknown 订单，将状态改为 REPLIED
-     */
+    /** Cancel Unknown order (called when Cancel is clicked) */
+    @Transactional
+    public RecycleOrderDTO cancelUnknown(Long id) {
+        UnknownOrderEntity u = unknownOrderRepository.findById(id)
+                .orElseThrow(() -> new IllegalArgumentException("Unknown order not found: " + id));
+        u.setStatus(OrderStatus.CANCELLED); unknownOrderRepository.save(u);
+        return toUnknownDTO(u);
+    }
+
+    /** The reviewer replies to the Unknown order and changes the status to REPLIED */
     @Transactional
     public RecycleOrderDTO replyUnknown(Long id, String replyText) {
         UnknownOrderEntity u = unknownOrderRepository.findById(id)
@@ -68,25 +65,25 @@ public class RecycleOrderManagementService {
         return toUnknownDTO(u);
     }
 
-    /** 把 QRCode 订单映射到 DTO */
+    /** QRCode order mapping */
     private RecycleOrderDTO toDeviceDTO(DeviceEntity d) {
         RecycleOrderDTO dto = new RecycleOrderDTO();
         dto.setId(d.getDeviceId().longValue());
+        dto.setOrderNumber(d.getOrderNumber());
         dto.setServiceType("RecycleService");
-        dto.setOrderType(d.getQrOrderType().name());
+        dto.setOrderType(d.getDeviceClassification());
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getPrice());
         dto.setCreatedTime(d.getCreatedAt());
         return dto;
     }
 
-    /** 把 Unknown 订单映射到 DTO */
+    /** Unknown order mapping */
     private RecycleOrderDTO toUnknownDTO(UnknownOrderEntity u) {
         RecycleOrderDTO dto = new RecycleOrderDTO();
         dto.setId(u.getId());
-        dto.setServiceType("RecycleService");
+        dto.setOrderNumber(u.getOrderNumber()); dto.setServiceType("RecycleService");
         dto.setOrderType("UNKNOWN");
-        // 初始状态若为 null，当作 IN_PROGRESS
         dto.setStatus(u.getStatus() == null ? OrderStatus.IN_PROGRESS : u.getStatus());
         dto.setPrice(null);
         dto.setCreatedTime(u.getCreatedAt());

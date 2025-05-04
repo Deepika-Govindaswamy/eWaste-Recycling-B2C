@@ -24,7 +24,11 @@ public class UnknownOrderEntity {
     @Column(name = "image_url")
     private List<String> imageUrls;
 
-    /** 现在用公共枚举，只会是 IN_PROGRESS 或 REPLIED */
+    /** New: Generated order number */
+    @Column(name = "order_number", unique = true)
+    private String orderNumber;
+
+    /** Order status */
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 

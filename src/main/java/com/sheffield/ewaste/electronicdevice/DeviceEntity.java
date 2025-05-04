@@ -17,34 +17,61 @@ public class DeviceEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "device_id")
     private Integer deviceId;
 
+    @Column(name = "device_name", nullable = false)
     private String deviceName;
+
+    @Column(name = "device_type")
     private String deviceType;
+
+    /**
+     * 设备的原始分类，如 “Phone”、“Radar” 等
+     */
+    @Column(name = "device_classification")
     private String deviceClassification;
+
+    @Column(name = "device_brand")
     private String deviceBrand;
+
+    @Column(name = "device_storage_capacity")
     private String deviceStorageCapacity;
+
+    @Column(name = "device_color")
     private String deviceColor;
+
+    @Column(name = "device_grade")
     private String deviceGrade;
+
+    @Column(name = "device_feature")
     private String deviceFeature;
 
-    /** 自动生成并存放在这里，不要放到 deviceId */
-    @Column(unique = true)
+    /** Submit 确认回收时生成 */
+    @Column(name="order_number", unique=true)
     private String orderNumber;
-
-    @Enumerated(EnumType.STRING)
-    private QROrderType qrOrderType;
-
+    /**
+     * 订单状态：IN_PROGRESS / COMPLETED / CANCELLED / REPLIED
+     */
+    @Column(name = "order_status")
     @Enumerated(EnumType.STRING)
     private OrderStatus status;
 
+    /**
+     * 回收的价格
+     */
+    @Column(name = "price")
     private BigDecimal price;
 
+    /**
+     * 记录创建时间
+     */
     @CreationTimestamp
-    @Column(updatable = false, name = "device_creation_time")
+    @Column(name="created_at", updatable=false)
     private LocalDateTime createdAt;
 
-    @ManyToOne @JoinColumn(name = "device_owner_id", nullable = false)
+    @ManyToOne
+    @JoinColumn(name = "device_owner_id", nullable = false)
     @JsonIgnore
     private DeviceOwnerEntity deviceOwner;
 }
