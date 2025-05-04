@@ -11,10 +11,14 @@ const useStore = useTokenStore();
 const userInfo = JSON.parse(useStore.token);
 const tableRowClassName = ({ row }) => {
   if (row.states === "unknown") {
-    return "warning-row"; // 给 unknown 状态的行添加 class
+    return "warning-row"; 
   }
   return "";
 };
+const activeName = ref('first')  
+const handleClick = (tab) => {
+  console.log('Tab clicked:', tab.paneName)
+}
 const getQRDeviceCategory = async() => {
     try {
         let result = await QROrderListService(userInfo.id);
@@ -30,12 +34,12 @@ getQRDeviceCategory(userInfo.id);
     <el-card class="page-container">
         <template #header>
             <div class="header">
-                <span>Data Order</span>
+                <span>Recycle Order</span>
             </div>
         </template>
         <el-tabs v-model="activeName" class="demo-tabs" @tab-click="handleClick">
-    <el-tab-pane label="All" name="first"></el-tab-pane>
-    <el-tab-pane label="Unkown" name="second"></el-tab-pane>
+    <el-tab-pane label="QR order" name="first"></el-tab-pane>
+    <el-tab-pane label="Unkown order" name="second"></el-tab-pane>
   </el-tabs>
         <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName">
             <el-table-column label="order Id" width="100" type="index" prop="id"> </el-table-column>

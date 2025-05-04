@@ -9,7 +9,7 @@ import QROrder from '@/views/order/QROrder.vue';
 import DataOrder from '@/views/order/DataOrder.vue';
 import ItemManagement from '@/views/ItemManagement.vue';
 import StatisticManagement from '@/views/StatisticManagement.vue';
-
+import Setting from '@/views/Setting.vue';
 
 const routes = [
     { path: '/login', component: LoginVue },
@@ -24,6 +24,7 @@ const routes = [
             {path:'/ItemManagement',component:ItemManagement},
             {path:'/PageManagement',component:PageManagement},
             {path:'/StatisticManagement',component:StatisticManagement},
+            {path: 'setting', component: Setting },
         ]
      }
 ]

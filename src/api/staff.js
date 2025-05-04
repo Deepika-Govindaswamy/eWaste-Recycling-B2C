@@ -144,3 +144,13 @@ export const BatchCreateService = (id,file)=>{
     }
   });
 };
+
+export const ChangePassword=(passwordData)=>{
+  const params = new URLSearchParams();
+  return request.post('/api/change-password',passwordData,{
+      headers: {
+        'Content-Type': 'application/json',  // send Json
+'Accept': 'application/json'
+      }
+    })
+}

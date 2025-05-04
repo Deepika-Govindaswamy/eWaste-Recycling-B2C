@@ -159,9 +159,6 @@ const authority = async(row) =>{
   page_mamagement.value = row.pageManagement,
   device_mamagement.value = row.deviceManagement,
   order_mamagement.value = row.orderManagement,
-  console.log("行号：",row.id)
-  console.log("sjk",row.userManagement)
-  console.log("zhelu",user_mamagement.value)
   dialogVisibleEdit.value = true
 }
 

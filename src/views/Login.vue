@@ -66,11 +66,6 @@ const login = async () => {
                     <el-select v-model="loginData.role" placeholder="Select" size="large">
                         <el-option v-for="item in options" :key="item.value" :label="item.label" :value="item.value" /></el-select>
                 </el-form-item>
-                <el-form-item class="flex">
-                    <div class="flex">
-                        <el-checkbox>forget password?</el-checkbox>
-                    </div>
-                </el-form-item>
                 <!-- Login Button -->
                 <el-form-item>
                     <el-button class="button" type="primary" auto-insert-space @Click="login">Login</el-button>

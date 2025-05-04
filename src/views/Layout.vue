@@ -20,7 +20,7 @@ const router = useRouter()
 
 const handleCommand = (command) => {
   if (command === 'setting') {
-    router.push('/settings') 
+    router.push('/home/setting') 
   } else if (command === 'logout') {
     ElMessage.success('Logout successful')
     router.push('/login') 
@@ -57,7 +57,7 @@ console.log("User Information： ",userInfo)
                     </template>
                     <el-menu-item index="/order/QROrder">
                         <el-icon><ShoppingCartFull /></el-icon>
-                        <span>QR Order</span>
+                        <span>Recycle Order</span>
                     </el-menu-item>
                     <el-menu-item index="/order/DataOrder">
                         <el-icon><CreditCard /></el-icon>
@@ -100,7 +100,7 @@ console.log("User Information： ",userInfo)
             </el-header>
             <!-- 中间区域 -->
             <el-main>
-                <div style="width: 1290px; height: 570px;border: 1px solid red;">
+                <div style="width: 1290px; height: 570px;">
                     
         <router-view></router-view>
     </div>
