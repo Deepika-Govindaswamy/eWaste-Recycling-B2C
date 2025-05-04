@@ -1,65 +1,136 @@
 package com.sheffield.ewaste.deviceowner.QRCodeGeneration;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
 import com.google.zxing.WriterException;
+import com.sheffield.ewaste.deviceowner.DeviceOwnerEntity;
+import com.sheffield.ewaste.deviceowner.DeviceOwnerRepository;
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import org.springframework.web.bind.annotation.*;
+
 import java.io.IOException;
 import java.util.HashMap;
-import java.util.*;
+import java.util.Map;
+import java.util.Optional;
 
 @RestController
 @RequiredArgsConstructor
+@RequestMapping("/api/qr")
 public class QRCodeController {
 
     private final QRCodeGenerator qrCodeGenerator;
+    private final DeviceOwnerRepository deviceOwnerRepository;
     private final DeviceRepository deviceRepository;
 
-    @GetMapping("/generate-qr")
-    public ResponseEntity<byte[]> generateQRCode(@RequestParam Integer deviceOwnerId, @RequestParam Boolean recycle) throws WriterException, IOException {
+    /**
+     * 生成二维码，跳转到前端页面（带参数）
+     */
+    @GetMapping("/generate")
+    public ResponseEntity<byte[]> generateQRCode(
+            @RequestParam Integer deviceOwnerId,
+            @RequestParam Integer deviceId) throws WriterException, IOException {
 
-        Optional<DeviceEntity> deviceOwnerDetails = deviceRepository.findById(deviceOwnerId);
+        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(deviceOwnerId);
+        Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
 
-        if (deviceOwnerDetails.isEmpty()) {
-            return ResponseEntity.notFound().build();
+        if (userOpt.isEmpty() || deviceOpt.isEmpty()) {
+            return ResponseEntity.status(404).body(null);
         }
 
-        Map<String, String> qrcodeDataMap = new HashMap<>();
+        String frontendUrl = "https://your-frontend-domain.com/device-info"; // 替换为真实前端链接
+        String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
-        // This data should be fetched from order table once it has been implemented.
-        String refferalCharges = "10";
+        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrContent);
 
-        //  Append device data into map to be displayed on scanning qr code.
-        qrcodeDataMap.put("Device Name: ",deviceOwnerDetails.get().getDeviceName());
-        qrcodeDataMap.put("Device Type: ",deviceOwnerDetails.get().getDeviceType());
-        qrcodeDataMap.put("Device Model: ",deviceOwnerDetails.get().getDeviceBrand());
-        qrcodeDataMap.put("Coupon Link: ", "https://www.dominos.co.uk/blog/vouchers/");
-
-        if (recycle) {
-            qrcodeDataMap.put("Refferal Charges: ", refferalCharges);
-        }
-
-        ObjectMapper objectMapper = new ObjectMapper();
-        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
-
-        String qrcodeDataString = objectMapper.writeValueAsString(qrcodeDataMap);
-
-        // Generate qr code containing device data
-        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrcodeDataString);
-
-        // send qr code image as http response
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
                 .contentType(MediaType.IMAGE_PNG)
                 .body(qrCodeImage);
     }
 
+    /**
+     * 前端根据二维码中的参数拉取设备与用户信息
+     */
+    @GetMapping("/info")
+    public ResponseEntity<Map<String, Object>> getQrInfo(
+            @RequestParam Integer deviceOwnerId,
+            @RequestParam Integer deviceId) {
+
+        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(deviceOwnerId);
+        Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
+
+        if (userOpt.isEmpty() || deviceOpt.isEmpty()) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("message", "User or device not found.");
+            return ResponseEntity.status(404).body(error);
+        }
+
+        DeviceOwnerEntity user = userOpt.get();
+        DeviceEntity device = deviceOpt.get();
+
+        Map<String, Object> result = new HashMap<>();
+        result.put("username", user.getUsername());
+        result.put("email", user.getEmail());
+        result.put("firstName", user.getFirstName());
+        result.put("lastName", user.getLastName());
+        result.put("deviceName", device.getDeviceName());
+        result.put("brand", device.getDeviceBrand());
+        result.put("color", device.getDeviceColor());
+        result.put("storage", device.getDeviceStorageCapacity());
+        result.put("grade", device.getDeviceGrade());
+        result.put("type", device.getDeviceType());
+        result.put("classification", device.getDeviceClassification());
+
+        return ResponseEntity.ok(result);
+    }
 }
+//@RestController
+//@RequiredArgsConstructor
+//public class QRCodeController {
+//
+//    private final QRCodeGenerator qrCodeGenerator;
+//    private final DeviceRepository deviceRepository;
+//
+//    @GetMapping("/generate-qr")
+//    public ResponseEntity<byte[]> generateQRCode(@RequestParam Integer deviceOwnerId, @RequestParam Boolean recycle) throws WriterException, IOException {
+//
+//        Optional<DeviceEntity> deviceOwnerDetails = deviceRepository.findById(deviceOwnerId);
+//
+//        if (deviceOwnerDetails.isEmpty()) {
+//            return ResponseEntity.notFound().build();
+//        }
+//
+//        Map<String, String> qrcodeDataMap = new HashMap<>();
+//
+//        // This data should be fetched from order table once it has been implemented.
+//        String refferalCharges = "10";
+//
+//        //  Append device data into map to be displayed on scanning qr code.
+//        qrcodeDataMap.put("Device Name: ",deviceOwnerDetails.get().getDeviceName());
+//        qrcodeDataMap.put("Device Type: ",deviceOwnerDetails.get().getDeviceType());
+//        qrcodeDataMap.put("Device Model: ",deviceOwnerDetails.get().getDeviceBrand());
+//        qrcodeDataMap.put("Coupon Link: ", "https://www.dominos.co.uk/blog/vouchers/");
+//
+//        if (recycle) {
+//            qrcodeDataMap.put("Refferal Charges: ", refferalCharges);
+//        }
+//
+//        ObjectMapper objectMapper = new ObjectMapper();
+//        objectMapper.enable(SerializationFeature.INDENT_OUTPUT);
+//
+//        String qrcodeDataString = objectMapper.writeValueAsString(qrcodeDataMap);
+//
+//        // Generate qr code containing device data
+//        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrcodeDataString);
+//
+//        // send qr code image as http response
+//        return ResponseEntity.ok()
+//                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
+//                .contentType(MediaType.IMAGE_PNG)
+//                .body(qrCodeImage);
+//    }
+//
+//}
