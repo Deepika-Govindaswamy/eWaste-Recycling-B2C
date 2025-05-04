@@ -32,12 +32,18 @@ public class RecycleOrderManagementController {
         return ResponseEntity.ok(service.getUnknownOrder(id));
     }
 
+    /** POST /api/recycle-orders/unknown/{id}/cancel — 取消 Unknown 订单 */
+    @PostMapping("/unknown/{id}/cancel")
+    public ResponseEntity<RecycleOrderDTO> cancelUnknown(@PathVariable Long id) {
+        return ResponseEntity.ok(service.cancelUnknown(id));
+    }
+
     @Data
-    static class ReplyDTO {
+    public static class ReplyDTO {
         private String replyText;
     }
 
-    /** POST /api/recycle-orders/unknown/{id}/reply — 回复 Unknown 订单 */
+    /** POST /api/recycle-orders/unknown/{id}/reply — 审核回复 Unknown 订单 */
     @PostMapping("/unknown/{id}/reply")
     public ResponseEntity<RecycleOrderDTO> replyUnknown(
             @PathVariable Long id,

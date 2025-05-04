@@ -47,12 +47,9 @@ public class DeviceEntity {
     @Column(name = "device_feature")
     private String deviceFeature;
 
-    /**
-     * 生成的订单号
-     */
-    @Column(name = "order_number", unique = true)
+    /** Submit 确认回收时生成 */
+    @Column(name="order_number", unique=true)
     private String orderNumber;
-
     /**
      * 订单状态：IN_PROGRESS / COMPLETED / CANCELLED / REPLIED
      */
@@ -70,7 +67,7 @@ public class DeviceEntity {
      * 记录创建时间
      */
     @CreationTimestamp
-    @Column(name = "created_at", updatable = false)
+    @Column(name="created_at", updatable=false)
     private LocalDateTime createdAt;
 
     @ManyToOne
