@@ -2,6 +2,9 @@ package com.sheffield.ewaste.ordermanagement;
 
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
+import com.sheffield.ewaste.ordermanagement.RecycleOrderDTO;
+import com.sheffield.ewaste.ordermanagement.UnknownOrderEntity;
+import com.sheffield.ewaste.ordermanagement.UnknownOrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -45,14 +48,14 @@ public class RecycleOrderManagementService {
      * 查询单个 QRCode 订单，并校验分类
      */
     @Transactional(readOnly = true)
-    public RecycleOrderDTO getQRCodeOrder(Integer id) {
-        DeviceEntity d = deviceRepository.findById(id)
+    public RecycleOrderDTO getQRCodeOrder(String orderNumber) {
+        DeviceEntity d = deviceRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("QR order not found: " + id));
+                        new IllegalArgumentException("QR order not found: " + orderNumber));
         String cls = d.getDeviceClassification();
         if (!"CURRENT".equalsIgnoreCase(cls) && !"RECYCLED".equalsIgnoreCase(cls)) {
             throw new IllegalArgumentException(
-                    "Device " + id + " is not a QRCode order (classification=" + cls + ")");
+                    "Order " + orderNumber + " is not a QRCode order (classification=" + cls + ")");
         }
         return toDeviceDTO(d);
     }
@@ -71,10 +74,10 @@ public class RecycleOrderManagementService {
      * 查询单个 Unknown 订单
      */
     @Transactional(readOnly = true)
-    public RecycleOrderDTO getUnknownOrder(Long id) {
-        UnknownOrderEntity u = unknownOrderRepository.findById(id)
+    public RecycleOrderDTO getUnknownOrder(String orderNumber) {
+        UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Unknown order not found: " + id));
+                        new IllegalArgumentException("Unknown order not found: " + orderNumber));
         return toUnknownDTO(u);
     }
 
@@ -82,10 +85,10 @@ public class RecycleOrderManagementService {
      * 取消 Unknown 订单
      */
     @Transactional
-    public RecycleOrderDTO cancelUnknown(Long id) {
-        UnknownOrderEntity u = unknownOrderRepository.findById(id)
+    public RecycleOrderDTO cancelUnknown(String orderNumber) {
+        UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Unknown order not found: " + id));
+                        new IllegalArgumentException("Unknown order not found: " + orderNumber));
         u.setStatus(OrderStatus.CANCELLED);
         unknownOrderRepository.save(u);
         return toUnknownDTO(u);
@@ -95,10 +98,10 @@ public class RecycleOrderManagementService {
      * 审核人员回复 Unknown 订单
      */
     @Transactional
-    public RecycleOrderDTO replyUnknown(Long id, String replyText) {
-        UnknownOrderEntity u = unknownOrderRepository.findById(id)
+    public RecycleOrderDTO replyUnknown(String orderNumber, String replyText) {
+        UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
-                        new IllegalArgumentException("Unknown order not found: " + id));
+                        new IllegalArgumentException("Unknown order not found: " + orderNumber));
         u.setReplyText(replyText);
         u.setStatus(OrderStatus.REPLIED);
         unknownOrderRepository.save(u);
