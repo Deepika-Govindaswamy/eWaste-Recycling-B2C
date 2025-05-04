@@ -21,7 +21,6 @@ public class DataEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long serviceId;
-    /** 前端“Category” */
     private String deviceName;
     private String dataType;
     private String dataSize;
