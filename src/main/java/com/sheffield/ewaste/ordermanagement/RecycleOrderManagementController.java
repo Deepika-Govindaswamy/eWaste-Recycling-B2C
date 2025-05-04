@@ -38,6 +38,24 @@ public class RecycleOrderManagementController {
         return ResponseEntity.ok(service.cancelUnknown(id));
     }
 
+    /**
+     * GET /api/recycle-orders/qr
+     * — List all QRCode recycling orders
+     */
+    @GetMapping("/qr")
+    public ResponseEntity<List<RecycleOrderDTO>> listQr() {
+        return ResponseEntity.ok(service.listQrOrders());
+    }
+
+    /**
+     * GET /api/recycle-orders/unknown
+     * — List all Unknown recycling orders
+     */
+    @GetMapping("/unknown")
+    public ResponseEntity<List<RecycleOrderDTO>> listUnknown() {
+        return ResponseEntity.ok(service.listUnknownOrders());
+    }
+
     @Data
     public static class ReplyDTO {
         private String replyText;

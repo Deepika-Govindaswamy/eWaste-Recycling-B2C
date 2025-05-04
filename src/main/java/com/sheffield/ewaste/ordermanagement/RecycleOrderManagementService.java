@@ -31,6 +31,20 @@ public class RecycleOrderManagementService {
         return qrList;
     }
 
+    @Transactional(readOnly = true)
+    public List<RecycleOrderDTO> listQrOrders() {
+        return deviceRepository.findAll().stream()
+                .map(this::toDeviceDTO)
+                .collect(Collectors.toList());
+    }
+
+    /** 新增：列出所有 Unknown 订单 */
+    @Transactional(readOnly = true)
+    public List<RecycleOrderDTO> listUnknownOrders() {
+        return unknownOrderRepository.findAll().stream()
+                .map(this::toUnknownDTO)
+                .collect(Collectors.toList());
+    }
     /** Query a single QRCode order */
     public RecycleOrderDTO getQRCodeOrder(Integer id) {
         DeviceEntity d = deviceRepository.findById(id)
