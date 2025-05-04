@@ -110,7 +110,7 @@ public class DeviceOwnerManagementService {
         if (state != null) {
             return repository.findByState(state);
         }
-        // 全部参数都是 null 或空，则返回全部
+        // If all parameters are null or empty, return all
         return repository.findAll();
     }
 

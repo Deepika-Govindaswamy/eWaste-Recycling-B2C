@@ -63,9 +63,10 @@ public class DeviceOwnerManagementController {
     }
 
     /**
-     * Search for device owners by condition.
+     * GET /api/management/device-owners/search
+     * The front end only needs to bring a non-empty parameter (id, username, firstName, lastName, state) to the query string
+     * For example, ?username=tom will only search by username; if no parameters are passed, all will be returned.
      */
-
     @GetMapping("/search")
     public ResponseEntity<List<DeviceOwnerEntity>> search(
             @RequestParam(required = false) Integer id,

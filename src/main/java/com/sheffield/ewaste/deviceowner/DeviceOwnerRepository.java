@@ -13,8 +13,8 @@ public interface DeviceOwnerRepository extends JpaRepository<DeviceOwnerEntity, 
 
     boolean existsByEmailAndPassword(String email, String password);
     Optional<DeviceOwnerEntity> findByEmailAndPassword(String email, String password);
-//    Optional<DeviceOwnerEntity> findByEmailAndPassword(String username, String password);
-//    boolean existsByUsernameAndPassword(String username, String password);
+    //Optional<DeviceOwnerEntity> findByEmailAndPassword(String username, String password);
+    //boolean existsByUsernameAndPassword(String username, String password);
     boolean existsByEmail(String email);
     List<DeviceOwnerEntity> findByUsernameContainingIgnoreCase(String username);
 
@@ -24,6 +24,6 @@ public interface DeviceOwnerRepository extends JpaRepository<DeviceOwnerEntity, 
 
     List<DeviceOwnerEntity> findByState(Boolean state);
 
-    // 如果还想支持按照 id 精确查：
+    // If you also want to support precise search by id:
     Optional<DeviceOwnerEntity> findByDeviceOwnerId(Integer id);
 }
