@@ -14,7 +14,9 @@ import org.springframework.transaction.annotation.Transactional;
  */
 @Service
 @RequiredArgsConstructor
-public class RecycledSubmitService { private final DeviceRepository deviceRepository;
+public class RecycledSubmitService {
+
+    private final DeviceRepository deviceRepository;
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
@@ -38,10 +40,12 @@ public class RecycledSubmitService { private final DeviceRepository deviceReposi
         dto.setId(d.getDeviceId().longValue());
         dto.setOrderNumber(d.getOrderNumber());
         dto.setServiceType("RecycleService");
-        dto.setOrderType(d.getDeviceClassification());
+        // 对应 DTO 中的 deviceClassification 字段
+        dto.setDeviceClassification(d.getDeviceClassification());
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getPrice());
-        dto.setCreatedTime(d.getCreatedAt());
+        // 对应 DTO 中的 createdAt 字段
+        dto.setCreatedAt(d.getCreatedAt());
         return dto;
     }
 }

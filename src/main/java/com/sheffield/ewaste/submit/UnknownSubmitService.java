@@ -1,6 +1,6 @@
 package com.sheffield.ewaste.submit;
 
-import com.sheffield.ewaste.ordermanagement.RecycleOrderDTO;
+import com.sheffield.ewaste.ordermanagement.UnknownOrderDTO;
 import com.sheffield.ewaste.ordermanagement.UnknownOrderEntity;
 import com.sheffield.ewaste.ordermanagement.UnknownOrderRepository;
 import com.sheffield.ewaste.ordermanagement.OrderStatus;
@@ -17,13 +17,15 @@ public class UnknownSubmitService {
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
-     * Submit Unknown recycling order and generate orderNumber + status=IN_PROGRESS
+     * 提交 Unknown recycling order，生成 orderNumber 并设为 IN_PROGRESS，
+     * 返回 DTO 供前端展示。
      */
     @Transactional
-    public RecycleOrderDTO submit(Long id) {
+    public UnknownOrderDTO submit(Long id) {
         UnknownOrderEntity u = unknownOrderRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown order not found: " + id));
 
+        // 只有在未生成过单号时才赋值并保存
         if (u.getOrderNumber() == null || u.getOrderNumber().isEmpty()) {
             u.setOrderNumber(orderNumberGenerator.generate("UN"));
             u.setStatus(OrderStatus.IN_PROGRESS);
@@ -33,15 +35,17 @@ public class UnknownSubmitService {
         return toDTO(u);
     }
 
-    private RecycleOrderDTO toDTO(UnknownOrderEntity u) {
-        RecycleOrderDTO dto = new RecycleOrderDTO();
+    private UnknownOrderDTO toDTO(UnknownOrderEntity u) {
+        UnknownOrderDTO dto = new UnknownOrderDTO();
         dto.setId(u.getId());
+        dto.setDeviceClassification(u.getDeviceClassification());
+        dto.setDescription(u.getDescription());
+        dto.setImageUrls(u.getImageUrls());
         dto.setOrderNumber(u.getOrderNumber());
-        dto.setServiceType("RecycleService");
-        dto.setOrderType("UNKNOWN");
         dto.setStatus(u.getStatus());
-        dto.setPrice(null);
-        dto.setCreatedTime(u.getCreatedAt());
+        // replyText 只有在 REPLIED 时才有值，entity 中可能为 null
+        dto.setReplyText(u.getReplyText());
+        dto.setCreatedAt(u.getCreatedAt());
         return dto;
     }
 }

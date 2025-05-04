@@ -13,15 +13,13 @@ public class RecycledSubmitController {
     private final RecycledSubmitService recycledSubmitService;
 
     /**
-     * QRCode recycling click “Submit” to call
+     * 用户点击 “Submit” 后调用：
      * POST /api/recycle-orders/qr/{id}/confirm
-     * Only generate orderNumber + status=IN_PROGRESS
+     * 仅生成 orderNumber 并将 status 置为 IN_PROGRESS
      */
     @PostMapping("/{id}/confirm")
-    public ResponseEntity<RecycleOrderDTO> confirmQRCode(
-            @PathVariable Integer id
-    ) {
-        RecycleOrderDTO dto = recycledSubmitService.submitQRCode(id);
+    public ResponseEntity<RecycleOrderDTO> confirmQRCode(@PathVariable("id") Integer deviceId) {
+        RecycleOrderDTO dto = recycledSubmitService.submitQRCode(deviceId);
         return ResponseEntity.ok(dto);
     }
 }
