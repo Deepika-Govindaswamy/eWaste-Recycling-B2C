@@ -76,12 +76,18 @@ public class DeviceOwnerController {
 
         DeviceOwnerEntity user = userOpt.get();
 
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
+        String formattedCreatedAt = user.getCreatedUserAt() != null
+                ? user.getCreatedUserAt().format(formatter)
+                : null;
+
         Map<String, Object> userInfo = new HashMap<>();
         userInfo.put("userId", user.getDeviceOwnerId());
         userInfo.put("email", user.getEmail());
         userInfo.put("username", user.getUsername());
         userInfo.put("firstName", user.getFirstName());
         userInfo.put("lastName", user.getLastName());
+        userInfo.put("createdAt", formattedCreatedAt);
 
         return ResponseEntity.ok(userInfo);
     }
