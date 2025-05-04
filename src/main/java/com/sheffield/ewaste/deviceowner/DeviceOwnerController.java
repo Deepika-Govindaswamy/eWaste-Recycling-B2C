@@ -65,6 +65,27 @@ public class DeviceOwnerController {
                 .body(Map.of("message", "Invalid email or password"));
     }
 
+    @GetMapping("/currentUser")
+    public ResponseEntity<?> getCurrentUser(@RequestParam Integer userId) {
+        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(userId);
+
+        if (userOpt.isEmpty()) {
+            return ResponseEntity.status(HttpStatus.NOT_FOUND)
+                    .body(Map.of("message", "User not found"));
+        }
+
+        DeviceOwnerEntity user = userOpt.get();
+
+        Map<String, Object> userInfo = new HashMap<>();
+        userInfo.put("userId", user.getDeviceOwnerId());
+        userInfo.put("email", user.getEmail());
+        userInfo.put("username", user.getUsername());
+        userInfo.put("firstName", user.getFirstName());
+        userInfo.put("lastName", user.getLastName());
+
+        return ResponseEntity.ok(userInfo);
+    }
+
     //Set Username
     @PutMapping("/setUsername")
     public ResponseEntity<?> setUsername(@RequestParam Integer userId, @RequestParam String username) {
