@@ -68,14 +68,14 @@ console.log("User Information： ",userInfo)
                     <el-icon><Files /></el-icon>
                     <span>Device Management</span>
                 </el-menu-item>
-                <el-menu-item index="/PageManagement" v-if="userInfo.pageManagement">
+              <!--  <el-menu-item index="/PageManagement" v-if="userInfo.pageManagement">
                     <el-icon><DocumentAdd /></el-icon>
                     <span>Page Management</span>
                 </el-menu-item>
                 <el-menu-item index="/StatisticManagement" v-if="userInfo.statisticManagement">
                     <el-icon><TrendCharts /></el-icon>
                     <span>Statistic Management</span>
-                </el-menu-item>
+                </el-menu-item>-->
             </el-menu>
         </el-aside>
         <!-- 右侧主区域 -->
