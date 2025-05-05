@@ -114,7 +114,7 @@ public class DeviceRecycleService {
 
         // Calculate final price based on grade
         float priceMultiplier;
-        switch (grade.toUpperCase()) {
+        switch (grade.trim().toUpperCase()) {
             case "A":
                 priceMultiplier = 1.0f; // 100%
                 break;
@@ -150,9 +150,8 @@ public class DeviceRecycleService {
     public DeviceEntity saveDevice(int userId, String classification, String type, String brand,
                                    String name, String color, String storage, String grade,float price) {
         // Find user
-        Optional<DeviceOwnerEntity> ownerOptional = deviceOwnerRepository.findByDeviceOwnerId(userId);
-
-        DeviceOwnerEntity owner = ownerOptional.get();
+        DeviceOwnerEntity owner = deviceOwnerRepository.findByDeviceOwnerId(userId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
 
         // Create new device entity
         DeviceEntity device = new DeviceEntity();

@@ -6,6 +6,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.math.BigDecimal;
 import java.util.List;
 
 @RestController
@@ -94,8 +95,8 @@ public class DeviceRecycleController {
         
         try {
             DeviceEntity savedDevice = deviceRecycleService.saveDevice(
-                    userid, classification, type, brand, name, color, storage, grade,price);
-            
+                    userid, classification, type, brand, name, color, storage, grade, price);
+
             return ResponseEntity.ok(savedDevice);
         } catch (Exception e) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(e.getMessage());

@@ -9,6 +9,9 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.File;
 import java.io.IOException;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
@@ -16,6 +19,8 @@ import java.util.*;
 @Service
 @RequiredArgsConstructor
 public class UnknownDeviceService {
+
+    private static final String UPLOAD_DIR = "uploads/unknown/";
 
     private final UnknownDeviceRepository deviceRepository;
     private final UnknownDeviceImageRepository imageRepository;
@@ -26,7 +31,6 @@ public class UnknownDeviceService {
             UnknownDeviceRequestDTO dto,
             List<MultipartFile> images) {
 
-        // 绑定用户
         DeviceOwnerEntity owner = deviceOwnerRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
 
@@ -42,11 +46,11 @@ public class UnknownDeviceService {
 
         List<UnknownDeviceImageEntity> imageEntities = new ArrayList<>();
         for (MultipartFile file : images) {
-            String url = saveToLocal(file);
+            String imageUrl = saveToLocal(file);
             imageEntities.add(
                     UnknownDeviceImageEntity.builder()
                             .order(saved)
-                            .imageUrl(url)
+                            .imageUrl(imageUrl)
                             .build()
             );
         }
@@ -57,25 +61,23 @@ public class UnknownDeviceService {
 
     private String saveToLocal(MultipartFile file) {
         try {
-            String uploadDir = "uploads/";
-            File dir = new File(uploadDir);
+            File dir = new File(UPLOAD_DIR);
             if (!dir.exists()) dir.mkdirs();
 
             String filename = UUID.randomUUID() + "_" + file.getOriginalFilename();
-            String filePath = uploadDir + filename;
-            file.transferTo(new File(filePath));
+            Path filePath = Paths.get(UPLOAD_DIR, filename);
+            Files.write(filePath, file.getBytes());
 
-            return "/uploads/" + filename;
+            return "/uploads/unknown/" + filename;
         } catch (IOException e) {
             throw new RuntimeException("Image upload failed", e);
         }
     }
+
     private String generateOrderNumber() {
         String prefix = "UNK";
         String datePart = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        long todayCount = deviceRepository.countTodayOrders();
-
-        String numberPart = String.format("%04d", todayCount + 1); // 从0001开始
-        return prefix + "-" + datePart + "-" + numberPart;
+        String uuidPart = UUID.randomUUID().toString().substring(0, 6).toUpperCase(); // 简短一点
+        return prefix + datePart + uuidPart;
     }
 }
