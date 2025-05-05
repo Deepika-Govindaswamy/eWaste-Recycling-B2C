@@ -9,6 +9,7 @@ import org.springframework.stereotype.Service;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.Base64;
 
 @Service
 public class QRCodeGenerator {
@@ -16,14 +17,17 @@ public class QRCodeGenerator {
     private static final int WIDTH = 300;
     private static final int HEIGHT = 300;
 
-    // Method to generate qr-code based on device data sent as parameter
-    public byte[] generateQRCode(String data) throws WriterException, IOException {
+    // Modified: Now returns base64-encoded string
+    public String generateQRCode(String data) throws WriterException, IOException {
         QRCodeWriter qrCodeWriter = new QRCodeWriter();
         BitMatrix bitMatrix = qrCodeWriter.encode(data, BarcodeFormat.QR_CODE, WIDTH, HEIGHT);
 
         ByteArrayOutputStream outputStream = new ByteArrayOutputStream();
         MatrixToImageWriter.writeToStream(bitMatrix, "PNG", outputStream);
 
-        return outputStream.toByteArray();
+        byte[] qrBytes = outputStream.toByteArray();
+
+        // Modified: Convert to Base64 and prefix for data URI
+        return "data:image/png;base64," + Base64.getEncoder().encodeToString(qrBytes);
     }
 }
