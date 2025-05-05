@@ -2,9 +2,6 @@ package com.sheffield.ewaste.ordermanagement;
 
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
-import com.sheffield.ewaste.ordermanagement.RecycleOrderDTO;
-import com.sheffield.ewaste.ordermanagement.UnknownOrderEntity;
-import com.sheffield.ewaste.ordermanagement.UnknownOrderRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,18 +13,8 @@ import java.util.stream.Collectors;
 @RequiredArgsConstructor
 public class RecycleOrderManagementService {
 
-    private final DeviceRepository       deviceRepository;
+    private final DeviceRepository deviceRepository;
     private final UnknownOrderRepository unknownOrderRepository;
-
-    /**
-     * 列出所有回收订单，先 QRCode 再 Unknown
-     */
-    public List<RecycleOrderDTO> listAll() {
-        List<RecycleOrderDTO> qrList  = listQrOrders();
-        List<RecycleOrderDTO> unkList = listUnknownOrders();
-        qrList.addAll(unkList);
-        return qrList;
-    }
 
     /**
      * 列出所有 QRCode 订单 (classification 为 "CURRENT" 或 "RECYCLED")
@@ -64,7 +51,7 @@ public class RecycleOrderManagementService {
      * 列出所有 Unknown 订单
      */
     @Transactional(readOnly = true)
-    public List<RecycleOrderDTO> listUnknownOrders() {
+    public List<UnknownOrderDTO> listUnknownOrders() {
         return unknownOrderRepository.findAll().stream()
                 .map(this::toUnknownDTO)
                 .collect(Collectors.toList());
@@ -74,7 +61,7 @@ public class RecycleOrderManagementService {
      * 查询单个 Unknown 订单
      */
     @Transactional(readOnly = true)
-    public RecycleOrderDTO getUnknownOrder(String orderNumber) {
+    public UnknownOrderDTO getUnknownOrder(String orderNumber) {
         UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Unknown order not found: " + orderNumber));
@@ -85,7 +72,7 @@ public class RecycleOrderManagementService {
      * 取消 Unknown 订单
      */
     @Transactional
-    public RecycleOrderDTO cancelUnknown(String orderNumber) {
+    public UnknownOrderDTO cancelUnknown(String orderNumber) {
         UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Unknown order not found: " + orderNumber));
@@ -98,7 +85,7 @@ public class RecycleOrderManagementService {
      * 审核人员回复 Unknown 订单
      */
     @Transactional
-    public RecycleOrderDTO replyUnknown(String orderNumber, String replyText) {
+    public UnknownOrderDTO replyUnknown(String orderNumber, String replyText) {
         UnknownOrderEntity u = unknownOrderRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() ->
                         new IllegalArgumentException("Unknown order not found: " + orderNumber));
@@ -108,7 +95,7 @@ public class RecycleOrderManagementService {
         return toUnknownDTO(u);
     }
 
-    /* ------------------- private mapping helpers ------------------- */
+    /* ------------------- Private mapping helpers ------------------- */
 
     private RecycleOrderDTO toDeviceDTO(DeviceEntity d) {
         RecycleOrderDTO dto = new RecycleOrderDTO();
@@ -122,16 +109,15 @@ public class RecycleOrderManagementService {
         return dto;
     }
 
-    private RecycleOrderDTO toUnknownDTO(UnknownOrderEntity u) {
-        RecycleOrderDTO dto = new RecycleOrderDTO();
+    private UnknownOrderDTO toUnknownDTO(UnknownOrderEntity u) {
+        UnknownOrderDTO dto = new UnknownOrderDTO();
         dto.setId(u.getId());
-        dto.setOrderNumber(u.getOrderNumber());
-        dto.setServiceType("RecycleService");
         dto.setDeviceClassification(u.getDeviceClassification());
-        dto.setStatus(u.getStatus() == null
-                ? OrderStatus.IN_PROGRESS
-                : u.getStatus());
-        dto.setPrice(null);
+        dto.setDescription(u.getDescription());
+        dto.setImageUrls(u.getImageUrls());
+        dto.setOrderNumber(u.getOrderNumber());
+        dto.setStatus(u.getStatus() == null ? OrderStatus.IN_PROGRESS : u.getStatus());
+        dto.setReplyText(u.getReplyText());
         dto.setCreatedAt(u.getCreatedAt());
         return dto;
     }

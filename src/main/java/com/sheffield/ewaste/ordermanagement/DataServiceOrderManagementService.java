@@ -21,10 +21,9 @@ public class DataServiceOrderManagementService {
                 .map(this::toDTO)
                 .collect(Collectors.toList()); }
 
-    /** View a single DataService order */
-    public DataOrderDTO getById(Long id) {
-        DataEntity d = dataRepository.findById(id)
-                .orElseThrow(() -> new IllegalArgumentException("Data order not found: " + id));
+    public DataOrderDTO getByOrderNumber(String orderNumber) {
+        DataEntity d = dataRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() -> new IllegalArgumentException("Data order not found: " + orderNumber));
         return toDTO(d);
     }
 

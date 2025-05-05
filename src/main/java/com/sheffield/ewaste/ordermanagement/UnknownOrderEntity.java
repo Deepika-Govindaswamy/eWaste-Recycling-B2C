@@ -1,5 +1,7 @@
 package com.sheffield.ewaste.ordermanagement;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import com.sheffield.ewaste.deviceowner.DeviceOwnerEntity;
 import jakarta.persistence.*;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
@@ -14,6 +16,12 @@ import java.util.List;
 @AllArgsConstructor
 @Builder
 public class UnknownOrderEntity {
+
+    @ManyToOne
+    @JoinColumn(name = "device_owner_id", nullable = false)
+    @JsonIgnore
+    private DeviceOwnerEntity deviceOwner;
+
     @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
@@ -31,6 +39,7 @@ public class UnknownOrderEntity {
     private String orderNumber;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = false)
     private OrderStatus status;
 
     @Column(columnDefinition = "TEXT")
