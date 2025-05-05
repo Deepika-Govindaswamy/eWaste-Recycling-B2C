@@ -59,19 +59,23 @@ public class QRCodeController {
             @RequestParam Integer deviceOwnerId,
             @RequestParam Integer deviceId) {
 
-        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(deviceOwnerId);
-        Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
+        Map<String, Object> result = new HashMap<>();
 
-        if (userOpt.isEmpty() || deviceOpt.isEmpty()) {
-            Map<String, Object> error = new HashMap<>();
-            error.put("message", "User or device not found.");
-            return ResponseEntity.status(404).body(error);
+        Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(deviceOwnerId);
+        if (userOpt.isEmpty()) {
+            result.put("message", "Device owner not found.");
+            return ResponseEntity.status(404).body(result);
+        }
+
+        Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
+        if (deviceOpt.isEmpty()) {
+            result.put("message", "Device not found.");
+            return ResponseEntity.status(404).body(result);
         }
 
         DeviceOwnerEntity user = userOpt.get();
         DeviceEntity device = deviceOpt.get();
 
-        Map<String, Object> result = new HashMap<>();
         result.put("username", user.getUsername());
         result.put("email", user.getEmail());
         result.put("firstName", user.getFirstName());
@@ -85,9 +89,18 @@ public class QRCodeController {
         result.put("classification", device.getDeviceClassification());
         result.put("price", device.getPrice());
 
+        try {
+            String data = String.format("deviceOwnerId=%d&deviceId=%d", deviceOwnerId, deviceId);
+            String qrBase64 = qrCodeGenerator.generateQRCode(data);
+            result.put("qrCode", qrBase64);
+        } catch (Exception e) {
+            result.put("qrCodeError", "Failed to generate QR code: " + e.getMessage());
+        }
+
         return ResponseEntity.ok(result);
     }
 }
+
 //@RestController
 //@RequiredArgsConstructor
 //public class QRCodeController {
