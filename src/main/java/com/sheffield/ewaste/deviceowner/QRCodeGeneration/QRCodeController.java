@@ -29,7 +29,7 @@ public class QRCodeController {
      * Generate QR code and jump to the front-end page (with parameters)
      */
     @GetMapping("/generate")
-    public ResponseEntity<byte[]> generateQRCode(
+    public ResponseEntity<String> generateQRCode(
             @RequestParam Integer deviceOwnerId,
             @RequestParam Integer deviceId) throws WriterException, IOException {
 
@@ -37,18 +37,20 @@ public class QRCodeController {
         Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
 
         if (userOpt.isEmpty() || deviceOpt.isEmpty()) {
-            return ResponseEntity.status(404).body(null);
+            return ResponseEntity.status(404).body("Device owner or device not found.");
         }
 
-        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with the real front-end link
+        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with real frontend URL
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
-        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrContent).getBytes();
+        String base64Qr = qrCodeGenerator.generateQRCode(qrContent); // 返回 Base64 字符串
+
+        // 添加前缀方便前端直接使用 <img src="...">
+        String dataUrl = "data:image/png;base64," + base64Qr;
 
         return ResponseEntity.ok()
-                .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
-                .contentType(MediaType.IMAGE_PNG)
-                .body(qrCodeImage);
+                .contentType(MediaType.TEXT_PLAIN)
+                .body(dataUrl);
     }
 
     /**
@@ -59,23 +61,19 @@ public class QRCodeController {
             @RequestParam Integer deviceOwnerId,
             @RequestParam Integer deviceId) {
 
-        Map<String, Object> result = new HashMap<>();
-
         Optional<DeviceOwnerEntity> userOpt = deviceOwnerRepository.findById(deviceOwnerId);
-        if (userOpt.isEmpty()) {
-            result.put("message", "Device owner not found.");
-            return ResponseEntity.status(404).body(result);
-        }
-
         Optional<DeviceEntity> deviceOpt = deviceRepository.findById(deviceId);
-        if (deviceOpt.isEmpty()) {
-            result.put("message", "Device not found.");
-            return ResponseEntity.status(404).body(result);
+
+        if (userOpt.isEmpty() || deviceOpt.isEmpty()) {
+            Map<String, Object> error = new HashMap<>();
+            error.put("message", "User or device not found.");
+            return ResponseEntity.status(404).body(error);
         }
 
         DeviceOwnerEntity user = userOpt.get();
         DeviceEntity device = deviceOpt.get();
 
+        Map<String, Object> result = new HashMap<>();
         result.put("username", user.getUsername());
         result.put("email", user.getEmail());
         result.put("firstName", user.getFirstName());
@@ -89,18 +87,9 @@ public class QRCodeController {
         result.put("classification", device.getDeviceClassification());
         result.put("price", device.getPrice());
 
-        try {
-            String data = String.format("deviceOwnerId=%d&deviceId=%d", deviceOwnerId, deviceId);
-            String qrBase64 = qrCodeGenerator.generateQRCode(data);
-            result.put("qrCode", qrBase64);
-        } catch (Exception e) {
-            result.put("qrCodeError", "Failed to generate QR code: " + e.getMessage());
-        }
-
         return ResponseEntity.ok(result);
     }
 }
-
 //@RestController
 //@RequiredArgsConstructor
 //public class QRCodeController {
