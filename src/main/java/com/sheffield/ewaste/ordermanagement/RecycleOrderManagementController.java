@@ -14,27 +14,26 @@ public class RecycleOrderManagementController {
 
     private final RecycleOrderManagementService service;
 
-    /** 列出所有 QRCode 订单 */
+    /** List all QRCode orders */
     @GetMapping("/qr")
     public ResponseEntity<List<RecycleOrderDTO>> listQr() {
         return ResponseEntity.ok(service.listQrOrders());
     }
 
-    /** 查看单个 QRCode 订单 */
-    @GetMapping("/qr/{orderNumber}")
+    /** View a single QRCode order */ @GetMapping("/qr/{orderNumber}")
     public ResponseEntity<RecycleOrderDTO> getQRCode(
             @PathVariable String orderNumber
     ) {
         return ResponseEntity.ok(service.getQRCodeOrder(orderNumber));
     }
 
-    /** 列出所有 Unknown 订单 */
+    /** List all Unknown orders */
     @GetMapping("/unknown")
     public ResponseEntity<List<UnknownOrderDTO>> listUnknown() {
         return ResponseEntity.ok(service.listUnknownOrders());
     }
 
-    /** 查看单个 Unknown 订单 */
+    /** View a single Unknown order */
     @GetMapping("/unknown/{orderNumber}")
     public ResponseEntity<UnknownOrderDTO> getUnknown(
             @PathVariable String orderNumber
@@ -42,8 +41,7 @@ public class RecycleOrderManagementController {
         return ResponseEntity.ok(service.getUnknownOrder(orderNumber));
     }
 
-    /** 取消 Unknown 订单 */
-    @PostMapping("/unknown/{orderNumber}/cancel")
+    /** Cancel Unknown order */ @PostMapping("/unknown/{orderNumber}/cancel")
     public ResponseEntity<UnknownOrderDTO> cancelUnknown(
             @PathVariable String orderNumber
     ) {
@@ -55,7 +53,7 @@ public class RecycleOrderManagementController {
         private String replyText;
     }
 
-    /** 回复 Unknown 订单 */
+    /** Reply to Unknown order */
     @PostMapping("/unknown/{orderNumber}/reply")
     public ResponseEntity<UnknownOrderDTO> replyUnknown(
             @PathVariable String orderNumber,

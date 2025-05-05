@@ -24,8 +24,8 @@ public class RecycleOrderManagementService {
         return deviceRepository.findAll().stream()
                 .filter(d -> {
                     String cls = d.getDeviceClassification();
-                    return "CURRENT".equalsIgnoreCase(cls)
-                            || "RECYCLED".equalsIgnoreCase(cls);
+                    return "current".equalsIgnoreCase(cls)
+                            || "recycle".equalsIgnoreCase(cls);
                 })
                 .map(this::toDeviceDTO)
                 .collect(Collectors.toList());
