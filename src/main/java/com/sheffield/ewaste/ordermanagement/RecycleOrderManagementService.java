@@ -17,7 +17,7 @@ public class RecycleOrderManagementService {
     private final UnknownOrderRepository unknownOrderRepository;
 
     /**
-     * 列出所有 QRCode 订单 (classification 为 "CURRENT" 或 "RECYCLED")
+     * List all QRCode orders (classification is "CURRENT" or "RECYCLED")
      */
     @Transactional(readOnly = true)
     public List<RecycleOrderDTO> listQrOrders() {
@@ -32,7 +32,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 查询单个 QRCode 订单，并校验分类
+     * Retrieve a single QRCode order and validate its classification
      */
     @Transactional(readOnly = true)
     public RecycleOrderDTO getQRCodeOrder(String orderNumber) {
@@ -48,7 +48,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 列出所有 Unknown 订单
+     * List all Unknown orders
      */
     @Transactional(readOnly = true)
     public List<UnknownOrderDTO> listUnknownOrders() {
@@ -58,7 +58,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 查询单个 Unknown 订单
+     * Retrieve a single Unknown order
      */
     @Transactional(readOnly = true)
     public UnknownOrderDTO getUnknownOrder(String orderNumber) {
@@ -69,7 +69,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 取消 Unknown 订单
+     * Cancel an Unknown order
      */
     @Transactional
     public UnknownOrderDTO cancelUnknown(String orderNumber) {
@@ -82,7 +82,7 @@ public class RecycleOrderManagementService {
     }
 
     /**
-     * 审核人员回复 Unknown 订单
+     * Admin replies to an Unknown order
      */
     @Transactional
     public UnknownOrderDTO replyUnknown(String orderNumber, String replyText) {
@@ -107,7 +107,7 @@ public class RecycleOrderManagementService {
         dto.setPrice(d.getPrice());
         dto.setCreatedAt(d.getCreatedAt());
 
-        // —— 新增的映射 ——
+        // —— Newly added mappings ——
         dto.setDeviceName(d.getDeviceName());
         dto.setDeviceType(d.getDeviceType());
         dto.setDeviceBrand(d.getDeviceBrand());

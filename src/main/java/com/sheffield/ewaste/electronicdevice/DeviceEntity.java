@@ -27,7 +27,7 @@ public class DeviceEntity {
     private String deviceType;
 
     /**
-     * 设备的原始分类，如 “Phone”、“Radar” 等
+     * The original classification of the device, such as "Phone", "Radar", etc.
      */
     @Column(name = "device_classification")
     private String deviceClassification;
@@ -47,24 +47,24 @@ public class DeviceEntity {
     @Column(name = "device_feature")
     private String deviceFeature;
 
-    /** Submit 确认回收时生成 */
+    /** Generated when Submit confirms recycling */
     @Column(name="order_number", unique=true)
     private String orderNumber;
     /**
-     * 订单状态：IN_PROGRESS / COMPLETED / CANCELLED / REPLIED
+     * Order status: IN_PROGRESS / COMPLETED / CANCELLED / REPLIED
      */
     @Enumerated(EnumType.STRING)
     @Column(name = "order_status")
     private OrderStatus status;
 
     /**
-     * 回收的价格
+     * Price of recycling
      */
     @Column(name = "price")
     private BigDecimal price;
 
     /**
-     * 记录创建时间
+     * Record creation time
      */
     @CreationTimestamp
     @Column(name="created_at", updatable=false)

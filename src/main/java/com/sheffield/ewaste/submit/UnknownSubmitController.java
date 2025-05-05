@@ -13,9 +13,9 @@ public class UnknownSubmitController {
     private final UnknownSubmitService unknownSubmitService;
 
     /**
-     * 用户点击 “Submit” 后调用：
+     * Called after the user clicks "Submit":
      * POST /api/recycle-orders/unknown/{id}/confirm
-     * 仅生成 orderNumber 并将 status 置为 IN_PROGRESS
+     * Only generate orderNumber and set status to IN_PROGRESS
      */
     @PostMapping("/{id}/confirm")
     public ResponseEntity<UnknownOrderDTO> confirmUnknown(@PathVariable Long id) {

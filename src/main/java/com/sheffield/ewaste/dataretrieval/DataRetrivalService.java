@@ -75,13 +75,13 @@ public class DataRetrivalService {
     public DataEntity saveDataRetrival(Integer deviceOwnerId, String deviceName, 
                                             String dataType, String dataSize, 
                                             String storageDuration, Float price) {
-        
-        // 查找设备所有者
+
+        // Find the device owner
         Optional<DeviceOwnerEntity> ownerOptional = deviceOwnerRepository.findByDeviceOwnerId(deviceOwnerId);
         if (ownerOptional.isEmpty()) {
             return null;
         }
-        
+
         DataEntity dataEntity = new DataEntity();
         dataEntity.setDeviceOwner(ownerOptional.get());
         dataEntity.setDeviceName(deviceName);
@@ -89,7 +89,7 @@ public class DataRetrivalService {
         dataEntity.setDataSize(dataSize);
         dataEntity.setStorageDuration(storageDuration);
         dataEntity.setPrice(price);
-        dataEntity.setState(false); // 默认状态为false
+        dataEntity.setState(false); //The default state is false
         
         return dataRepository.save(dataEntity);
     }

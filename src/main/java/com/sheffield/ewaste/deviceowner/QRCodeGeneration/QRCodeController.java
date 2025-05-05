@@ -26,7 +26,7 @@ public class QRCodeController {
     private final DeviceRepository deviceRepository;
 
     /**
-     * 生成二维码，跳转到前端页面（带参数）
+     * Generate QR code and jump to the front-end page (with parameters)
      */
     @GetMapping("/generate")
     public ResponseEntity<byte[]> generateQRCode(
@@ -40,7 +40,7 @@ public class QRCodeController {
             return ResponseEntity.status(404).body(null);
         }
 
-        String frontendUrl = "https://your-frontend-domain.com/device-info"; // 替换为真实前端链接
+        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with the real front-end link
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
         byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrContent);
@@ -52,7 +52,7 @@ public class QRCodeController {
     }
 
     /**
-     * 前端根据二维码中的参数拉取设备与用户信息
+     * The front end pulls the device and user information according to the parameters in the QR code
      */
     @GetMapping("/info")
     public ResponseEntity<Map<String, Object>> getQrInfo(

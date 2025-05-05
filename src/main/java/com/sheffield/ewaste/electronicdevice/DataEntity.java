@@ -31,17 +31,17 @@ public class DataEntity {
     @JsonIgnore
     private DeviceOwnerEntity deviceOwner;
 
-    /** 生成的订单号 */
+    /** Generated order number */
     @Column(unique = true)
     private String orderNumber;
 
-    /** 取回服务总价 */
+    /** Retrieve the total price of the service */
     private Float price;
 
-    /** 通用订单状态 */
+    /** General order status */
     private Boolean state;
 
-    /** 记录创建时间（作为 StartTime） */
+    /** Record creation time (as StartTime) */
     @CreationTimestamp
     @Column(updatable = false)
     private LocalDateTime createdAt;

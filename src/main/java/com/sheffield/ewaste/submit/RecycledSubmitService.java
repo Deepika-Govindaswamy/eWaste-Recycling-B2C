@@ -40,11 +40,11 @@ public class RecycledSubmitService {
         dto.setId(d.getDeviceId().longValue());
         dto.setOrderNumber(d.getOrderNumber());
         dto.setServiceType("RecycleService");
-        // 对应 DTO 中的 deviceClassification 字段
+        // Corresponds to the deviceClassification field in DTO
         dto.setDeviceClassification(d.getDeviceClassification());
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getPrice());
-        // 对应 DTO 中的 createdAt 字段
+        // Corresponds to the createdAt field in DTO
         dto.setCreatedAt(d.getCreatedAt());
         return dto;
     }

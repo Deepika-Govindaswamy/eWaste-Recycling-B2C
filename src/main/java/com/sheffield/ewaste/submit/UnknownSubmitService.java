@@ -17,15 +17,15 @@ public class UnknownSubmitService {
     private final OrderNumberGeneratorService orderNumberGenerator;
 
     /**
-     * 提交 Unknown recycling order，生成 orderNumber 并设为 IN_PROGRESS，
-     * 返回 DTO 供前端展示。
+     * Submit Unknown recycling order, generate orderNumber and set it to IN_PROGRESS,
+     * Return DTO for front-end display.
      */
     @Transactional
     public UnknownOrderDTO submit(Long id) {
         UnknownOrderEntity u = unknownOrderRepository.findById(id)
                 .orElseThrow(() -> new IllegalArgumentException("Unknown order not found: " + id));
 
-        // 只有在未生成过单号时才赋值并保存
+// Assign and save only if no order number has been generated.
         if (u.getOrderNumber() == null || u.getOrderNumber().isEmpty()) {
             u.setOrderNumber(orderNumberGenerator.generate("UN"));
             u.setStatus(OrderStatus.IN_PROGRESS);
@@ -43,7 +43,7 @@ public class UnknownSubmitService {
         dto.setImageUrls(u.getImageUrls());
         dto.setOrderNumber(u.getOrderNumber());
         dto.setStatus(u.getStatus());
-        // replyText 只有在 REPLIED 时才有值，entity 中可能为 null
+        // replyText only has a value when REPLIED, and may be null in entity
         dto.setReplyText(u.getReplyText());
         dto.setCreatedAt(u.getCreatedAt());
         return dto;
