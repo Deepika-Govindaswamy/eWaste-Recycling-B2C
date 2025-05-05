@@ -4,6 +4,7 @@ import com.sheffield.ewaste.electronicdevice.DataEntity;
 import com.sheffield.ewaste.electronicdevice.DataRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
+import org.springframework.web.bind.annotation.PathVariable;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -21,7 +22,7 @@ public class DataServiceOrderManagementService {
                 .map(this::toDTO)
                 .collect(Collectors.toList()); }
 
-    public DataOrderDTO getByOrderNumber(String orderNumber) {
+    public DataOrderDTO getByOrderNumber(@PathVariable String orderNumber) {
         DataEntity d = dataRepository.findByOrderNumber(orderNumber)
                 .orElseThrow(() -> new IllegalArgumentException("Data order not found: " + orderNumber));
         return toDTO(d);
