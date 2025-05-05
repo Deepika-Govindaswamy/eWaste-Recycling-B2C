@@ -40,7 +40,7 @@ public class RecycleOrderManagementService {
                 .orElseThrow(() ->
                         new IllegalArgumentException("QR order not found: " + orderNumber));
         String cls = d.getDeviceClassification();
-        if (!"CURRENT".equalsIgnoreCase(cls) && !"RECYCLED".equalsIgnoreCase(cls)) {
+        if (!"current".equalsIgnoreCase(cls) && !"recycle".equalsIgnoreCase(cls)) {
             throw new IllegalArgumentException(
                     "Order " + orderNumber + " is not a QRCode order (classification=" + cls + ")");
         }
