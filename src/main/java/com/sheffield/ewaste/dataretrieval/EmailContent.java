@@ -10,7 +10,7 @@ public class EmailContent {
     private String dataType;
     private String dataSize;
     private String dataDuration;
-    private String secureLink;
+    private String secureLink = "https://www.google.com";
 
     public EmailContent(String emailTo,
                         String chargeAmount,
@@ -36,7 +36,7 @@ public class EmailContent {
                         "Your subscribed data duration is : %s,%n" +
                         "Data storage type: %s,%n" +
                         "Data storage capacity: %s.%n%n" +
-//                        "You can access it from : %s.%n%n" +
+                        "You can access it from : %s.%n%n" +
                         "Best regards,%neWaste Team",
                 dataDuration, dataType, dataSize, secureLink);
     }
