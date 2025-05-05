@@ -19,9 +19,9 @@ public class DataServiceOrderManagementController {
         return ResponseEntity.ok(service.listAll());
     }
 
-    /** GET /api/data-orders/by-order-number/{orderNumber} — View a DataService order by orderNumber */
     @GetMapping("/by-order-number/{orderNumber}")
     public ResponseEntity<DataOrderDTO> getByOrderNumber(@PathVariable String orderNumber) {
         return ResponseEntity.ok(service.getByOrderNumber(orderNumber));
     }
+
 }
