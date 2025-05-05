@@ -30,22 +30,31 @@ public class DataServiceOrderManagementService {
     /** Entity → DTO mapping */
     private DataOrderDTO toDTO(DataEntity d) {
         DataOrderDTO dto = new DataOrderDTO();
-        // Corresponding to the serviceId in your entity
         dto.setId(d.getServiceId());
         dto.setOrderNumber(d.getOrderNumber());
         dto.setServiceType("DataService");
         dto.setOrderType("DataRetrieval");
-        // state: true means COMPLETED, false means IN_PROGRESS
         dto.setStatus(Boolean.TRUE.equals(d.getState())
-                ?OrderStatus.COMPLETED
+                ? OrderStatus.COMPLETED
                 : OrderStatus.IN_PROGRESS);
-        // Float price to BigDecimal
         dto.setPrice(
                 d.getPrice() != null
                         ? BigDecimal.valueOf(d.getPrice())
                         : BigDecimal.ZERO
         );
         dto.setCreatedTime(d.getCreatedAt());
+
+        // Fill extra fields
+        dto.setDeviceName(d.getDeviceName());
+        dto.setDataType(d.getDataType());
+        dto.setDataSize(d.getDataSize());
+        dto.setStorageDuration(d.getStorageDuration());
+        dto.setDeviceOwnerId(
+                d.getDeviceOwner() != null
+                        ? d.getDeviceOwner().getDeviceOwnerId()
+                        : null
+        );
+
         return dto;
     }
 }

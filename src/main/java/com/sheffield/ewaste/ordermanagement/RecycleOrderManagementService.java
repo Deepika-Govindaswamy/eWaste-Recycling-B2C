@@ -106,6 +106,21 @@ public class RecycleOrderManagementService {
         dto.setStatus(d.getStatus());
         dto.setPrice(d.getPrice());
         dto.setCreatedAt(d.getCreatedAt());
+
+        // —— 新增的映射 ——
+        dto.setDeviceName(d.getDeviceName());
+        dto.setDeviceType(d.getDeviceType());
+        dto.setDeviceBrand(d.getDeviceBrand());
+        dto.setDeviceStorageCapacity(d.getDeviceStorageCapacity());
+        dto.setDeviceColor(d.getDeviceColor());
+        dto.setDeviceGrade(d.getDeviceGrade());
+        dto.setDeviceFeature(d.getDeviceFeature());
+        dto.setDeviceOwnerId(
+                d.getDeviceOwner() != null
+                        ? d.getDeviceOwner().getDeviceOwnerId()
+                        : null
+        );
+
         return dto;
     }
 
