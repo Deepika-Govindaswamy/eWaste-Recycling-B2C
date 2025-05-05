@@ -41,7 +41,7 @@ public class QRCodeController {
         }
 
 //        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with real frontend URL
-        String frontendUrl = "http://254a84583s.qicp.vip"; // Replace with real frontend URL
+        String frontendUrl = "http://254a84583s.qicp.vip/device-info"; // Replace with real frontend URL
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
         String base64Qr = qrCodeGenerator.generateQRCode(qrContent); // 返回 Base64 字符串
