@@ -9,6 +9,7 @@ import com.sheffield.ewaste.deviceowner.DeviceOwnerRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.math.BigDecimal;
 import java.util.List;
 import java.util.Optional;
 import java.util.stream.Collectors;
@@ -147,7 +148,7 @@ public class DeviceRecycleService {
      * @return Saved device entity
      */
     public DeviceEntity saveDevice(int userId, String classification, String type, String brand,
-                                   String name, String color, String storage, String grade) {
+                                   String name, String color, String storage, String grade,float price) {
         // Find user
         Optional<DeviceOwnerEntity> ownerOptional = deviceOwnerRepository.findByDeviceOwnerId(userId);
 
@@ -163,6 +164,7 @@ public class DeviceRecycleService {
         device.setDeviceStorageCapacity(storage);
         device.setDeviceGrade(grade);
         device.setDeviceOwner(owner);
+        device.setPrice(BigDecimal.valueOf(price));
 
         // Save device to the database
         return deviceRepository.save(device);

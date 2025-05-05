@@ -89,11 +89,12 @@ public class DeviceRecycleController {
             @RequestParam String name,
             @RequestParam String color,
             @RequestParam String storage,
-            @RequestParam String grade) {
+            @RequestParam String grade,
+            @RequestParam float price) {
         
         try {
             DeviceEntity savedDevice = deviceRecycleService.saveDevice(
-                    userid, classification, type, brand, name, color, storage, grade);
+                    userid, classification, type, brand, name, color, storage, grade,price);
             
             return ResponseEntity.ok(savedDevice);
         } catch (Exception e) {

@@ -43,9 +43,8 @@ public class QRCodeController {
         String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with real frontend URL
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
-        String base64Qr = qrCodeGenerator.generateQRCode(qrContent); // 返回 Base64 字符串
+        String base64Qr = qrCodeGenerator.generateQRCode(qrContent);
 
-        // 添加前缀方便前端直接使用 <img src="...">
         String dataUrl = "data:image/png;base64," + base64Qr;
 
         return ResponseEntity.ok()
