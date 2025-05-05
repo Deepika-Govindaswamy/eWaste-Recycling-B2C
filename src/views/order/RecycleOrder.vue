@@ -186,7 +186,7 @@ getAllOrderCategory();
             <el-table-column label="deviceClassification" prop="deviceClassification"></el-table-column>
             <el-table-column label="Status" prop="status"></el-table-column>
             <el-table-column label="Price" prop="price"></el-table-column>
-            <el-table-column label="DisCRIPTION" prop="description"></el-table-column>
+            <el-table-column label="Discraption" prop="description"></el-table-column>
             <el-table-column label="create time" prop="createdAt"></el-table-column>
             <el-table-column label="option" width="100" v-if="activeName ==='third'">
                 <template #default="{ row }">
@@ -200,10 +200,12 @@ getAllOrderCategory();
     </el-card>
     <el-dialog v-model="dialogVisibleEdit" title="Reply Order" width="30%" @close="resetReplyData">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
-                <el-form-item label="description:" />
+                <el-form-item label="description:" >
                 <el-input v-model="description " />
-                <el-form-item label="reply:" />
+                </el-form-item>
+                <el-form-item label="reply:" >
                 <el-input v-model="reply" />
+                </el-form-item>
             </el-form>
             <template #footer>
                 <span class="dialog-footer">
@@ -214,18 +216,18 @@ getAllOrderCategory();
             </template>
         </el-dialog>
         <el-dialog v-model="dialogVisibleCreate" title="Create Device" width="30%"  @close="resetDeviceData">
-            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
-                <el-form-item label="type:" />
+            <el-form :model="categoryModel" :rules="rules" label-position="left" label-width="100px" style="padding-right: 30px">
+                <el-form-item label="type:" class="tight-item"/>
                 <el-input v-model="DeviceData.type" />
-                <el-form-item label="brand:" />
+                <el-form-item label="brand:" class="tight-item"/>
                 <el-input v-model="DeviceData.brand" />
-                <el-form-item label="name:" />
+                <el-form-item label="name:" class="tight-item"/>
                 <el-input v-model="DeviceData.name" />
-                <el-form-item label="storange:" />
+                <el-form-item label="storange:" class="tight-item"/>
                 <el-input v-model="DeviceData.storage" />
-                <el-form-item label="color:" />
+                <el-form-item label="color:" class="tight-item"/>
                 <el-input v-model="DeviceData.color" />
-                <el-form-item label="price:" />
+                <el-form-item label="price:" class="tight-item"/>
                 <el-input v-model="DeviceData.price" />
             </el-form>
             <template #footer>
@@ -267,5 +269,12 @@ getAllOrderCategory();
       transform: rotate(90deg); 
     }
   }
+}
+.tight-item {
+  margin-bottom: 1px; 
+}
+
+.tight-item .el-form-item__label {
+  margin-bottom: 1px; /* 默认是 8px，减小它让 label 更贴近 input */
 }
 </style>

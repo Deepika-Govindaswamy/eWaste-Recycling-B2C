@@ -257,18 +257,18 @@ const searchDevice = async() =>{
             </template>
         </el-dialog>
         <el-dialog v-model="dialogVisibleCreate" title="Create Device" width="30%"  @close="resetDeviceData">
-            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
-                <el-form-item label="type:" />
+            <el-form :model="categoryModel" :rules="rules" label-position="left" label-width="100px" style="padding-right: 30px">
+                <el-form-item label="type:" class="tight-item"/>
                 <el-input v-model="DeviceData.type" />
-                <el-form-item label="brand:" />
+                <el-form-item label="brand:" class="tight-item"/>
                 <el-input v-model="DeviceData.brand" />
-                <el-form-item label="name:" />
+                <el-form-item label="name:" class="tight-item"/>
                 <el-input v-model="DeviceData.name" />
-                <el-form-item label="storange:" />
+                <el-form-item label="storange:" class="tight-item"/>
                 <el-input v-model="DeviceData.storage" />
-                <el-form-item label="color:" />
+                <el-form-item label="color:" class="tight-item"/>
                 <el-input v-model="DeviceData.color" />
-                <el-form-item label="price:" />
+                <el-form-item label="price:" class="tight-item"/>
                 <el-input v-model="DeviceData.price" />
             </el-form>
             <template #footer>
@@ -279,18 +279,18 @@ const searchDevice = async() =>{
             </template>
         </el-dialog>
         <el-dialog v-model="dialogVisibleEdit" title="Edit Device" width="30%">
-            <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
-                <el-form-item label="type:" />
+            <el-form :model="categoryModel" :rules="rules" label-position="left" label-width="100px" style="padding-right: 30px">
+                <el-form-item label="type:" class="tight-item"/>
                 <el-input v-model="type" />
-                <el-form-item label="brand:" />
+                <el-form-item label="brand:" class="tight-item"/>
                 <el-input v-model="brand" />
-                <el-form-item label="name:" />
+                <el-form-item label="name:" class="tight-item"/>
                 <el-input v-model="name" />
-                <el-form-item label="storange:" />
+                <el-form-item label="storange:" class="tight-item"/>
                 <el-input v-model="storage" />
-                <el-form-item label="color:" />
+                <el-form-item label="color:" class="tight-item"/>
                 <el-input v-model="color" />
-                <el-form-item label="price:" />
+                <el-form-item label="price:" class="tight-item"/>
                 <el-input v-model="price" />
             </el-form>
             <template #footer>
@@ -329,5 +329,12 @@ const searchDevice = async() =>{
       transform: rotate(90deg); 
     }
   }
+}
+.tight-item {
+  margin-bottom: 1px; /* 默认是 24px，可以按需减小 */
+}
+
+.tight-item .el-form-item__label {
+  margin-bottom: 1px; /* 默认是 8px，减小它让 label 更贴近 input */
 }
 </style>
