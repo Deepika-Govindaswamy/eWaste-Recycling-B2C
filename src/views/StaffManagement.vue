@@ -174,7 +174,7 @@ const Changeauthority = async() =>{
       dialogVisibleDelete.value = false;
       console.log("search result",categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
   dialogVisibleEdit.value = false
 }
@@ -192,7 +192,7 @@ const deleteStaff = async () => {
       dialogVisibleDelete.value = false;
       console.log("search result",categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 
@@ -207,7 +207,7 @@ const CreatStaff = async () => {
     resetStaffData()
     getStaffCategory(userInfo.id);
     if (error.response && error.response.data) {
-      // 后端返回的错误信息会在这里
+      
       ElMessage.error(error.response.data);
     }
   } catch (error) {

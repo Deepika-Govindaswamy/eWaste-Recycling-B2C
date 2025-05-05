@@ -4,7 +4,7 @@ import {
     Delete,
     Refresh
 } from '@element-plus/icons-vue'
-import { ref } from 'vue'
+import { ref,computed} from 'vue'
 import { useTokenStore } from '@/stores/token.js'
 import { RecycleOrderListService } from '@/api/order'
 import { QRListService } from '@/api/order'
@@ -21,7 +21,18 @@ const description = ref();
 const orderNum = ref('');
 const reply = ref('');
 const dialogVisibleCreate = ref(false)
+const dialogVisible = ref(false)
+const selectedOrder = ref(null)
 const userInfo = JSON.parse(useStore.token);
+const deleterow = ref('')
+
+const currentPage = ref(1)
+const pageSize = ref(10)
+const paginatedData = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return categorys.value.slice(start, end)
+})
 const tableRowClassName = ({ row }) => {
   if (row.states === "unknown") {
     return "warning-row"; 
@@ -61,6 +72,11 @@ const options = [
     label: 'Unknown',
   }
 ]
+
+const handleRowClick = (row) => {
+  selectedOrder.value = row
+  dialogVisible.value = true
+}
 
 const searchOrder = async() =>{
   try {
@@ -106,6 +122,7 @@ const getAllOrderCategory = async() => {
 
 const open = (row) => {
   description.value = row.description; 
+  reply.value = row.replyText;
   orderNum.value = row.orderNumber;
   dialogVisibleEdit.value = true; 
 };
@@ -179,14 +196,15 @@ getAllOrderCategory();
     <el-tab-pane label="QR order" name="second"></el-tab-pane>
     <el-tab-pane label="Unkown order" name="third"></el-tab-pane>
   </el-tabs>
-        <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName">
-            <el-table-column label="Orde Id" width="100"  prop="id"> </el-table-column>
+        <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName" @row-click="handleRowClick">
+            <el-table-column label="Id" width="100"  prop="id"> </el-table-column>
             <el-table-column label="Owner number" prop="orderNumber"></el-table-column>
-            <el-table-column label="Service type" prop="serviceType"></el-table-column>
-            <el-table-column label="deviceClassification" prop="deviceClassification"></el-table-column>
+            <el-table-column label="Service type" prop="serviceType" v-if="activeName ==='second'"></el-table-column>
+            <el-table-column label="Classification" prop="deviceClassification"></el-table-column>
             <el-table-column label="Status" prop="status"></el-table-column>
-            <el-table-column label="Price" prop="price"></el-table-column>
-            <el-table-column label="Discraption" prop="description"></el-table-column>
+            <el-table-column label="Price" prop="price" v-if="activeName==='second'"></el-table-column>
+            <el-table-column label="Discraption" prop="description" v-if="activeName ==='third'"></el-table-column>
+            <el-table-column label="Reply" prop="replyText" v-if="activeName ==='third'"></el-table-column>
             <el-table-column label="create time" prop="createdAt"></el-table-column>
             <el-table-column label="option" width="100" v-if="activeName ==='third'">
                 <template #default="{ row }">
@@ -197,6 +215,7 @@ getAllOrderCategory();
                 <el-empty description="no data" />
             </template>
         </el-table>
+        <el-pagination background layout="prev, pager, next" :total="categorys.length" :page-size="pageSize" v-model:current-page="currentPage" style="margin-top: 20px; text-align: right;"/>
     </el-card>
     <el-dialog v-model="dialogVisibleEdit" title="Reply Order" width="30%" @close="resetReplyData">
             <el-form :model="categoryModel" :rules="rules" label-width="100px" style="padding-right: 30px">
@@ -237,6 +256,45 @@ getAllOrderCategory();
                 </span>
             </template>
         </el-dialog>
+        <el-dialog
+    v-model="dialogVisible"
+    title="Order Details"
+    width="40%"
+    @close="selectedOrder = null"
+  >
+    <div v-if="selectedOrder">
+      <template v-if="activeName === 'third'">
+      <p><strong>ID:</strong> {{ selectedOrder.id }}</p>
+      <p><strong>Owner Number:</strong> {{ selectedOrder.orderNumber }}</p>
+      <p><strong>Classification:</strong> {{ selectedOrder.deviceClassification }}</p>
+      <p><strong>Status:</strong> {{ selectedOrder.status }}</p>
+      <p><strong>Description:</strong> {{ selectedOrder.description }}</p>
+      <p><strong>Reply:</strong> {{ selectedOrder.replyText }}</p>
+      <p><strong>Created At:</strong> {{ selectedOrder.createdAt }}</p>
+      </template>
+      <template v-if="activeName === 'second'">
+      <p><strong>Id:</strong> {{ selectedOrder.id }}</p>
+      <p><strong>DeviceId:</strong> {{ selectedOrder.id }}</p>
+      <p><strong>Order Number:</strong> {{ selectedOrder.orderNumber }}</p>
+      <p><strong>DeviceOwner Id:</strong> {{ selectedOrder.deviceOwnerId }}</p>
+      <p><strong>Service Type:</strong> {{ selectedOrder.serviceType }}</p>
+      <p><strong>Device Classification:</strong> {{ selectedOrder.deviceClassification }}</p>
+      <p><strong>Status:</strong> {{ selectedOrder.status }}</p>
+      <p><strong>Price:</strong> {{ selectedOrder.price }}</p>
+      <p><strong>Created Time:</strong> {{ selectedOrder.createdAt }}</p>
+      <p><strong>Device Name:</strong> {{ selectedOrder.deviceName }}</p>
+      <p><strong>Device Type:</strong> {{ selectedOrder.deviceType }}</p>
+      <p><strong>Device Brand:</strong> {{ selectedOrder.deviceBrand }}</p>
+      <p><strong>Device Storage</strong> {{ selectedOrder.deviceStorageCapacity }}</p>
+      <p><strong>Device Color</strong> {{ selectedOrder.deviceColor }}</p>
+      <p><strong>Device Grade</strong> {{ selectedOrder.deviceGrade }}</p>
+      <p><strong>Device Feature</strong> {{ selectedOrder.deviceFeature }}</p>
+      </template>
+    </div>
+    <template #footer>
+      <el-button @click="dialogVisible = false">Close</el-button>
+    </template>
+  </el-dialog>
 </template>
 
 <style lang="scss" scoped>
@@ -251,7 +309,7 @@ getAllOrderCategory();
     }
 }
 .warning-row {
-  background-color: #ffcccc !important; /* 轻微的红色背景 */
+  background-color: #ffcccc !important; 
 }
 .search-bar {
   display: flex;
@@ -275,6 +333,6 @@ getAllOrderCategory();
 }
 
 .tight-item .el-form-item__label {
-  margin-bottom: 1px; /* 默认是 8px，减小它让 label 更贴近 input */
+  margin-bottom: 1px; 
 }
 </style>

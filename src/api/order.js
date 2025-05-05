@@ -35,7 +35,7 @@ export const DataOrderListService = ()=>{
 export const OrderReplyService = (orderNumber, replyText) => {
   return request.post(
     `/api/recycle-orders/unknown/${orderNumber}/reply`, 
-    { replyText: replyText }, // 以对象形式发送 JSON
+    { replyText: replyText }, 
     {
       headers: {
         'Content-Type': 'application/json'

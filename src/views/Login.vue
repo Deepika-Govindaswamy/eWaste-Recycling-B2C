@@ -76,7 +76,6 @@ const login = async () => {
 </template>
 
 <style lang="scss" scoped>
-/* 样式 */
 .login-page {
     height: 100vh;
     background-color: #fff;

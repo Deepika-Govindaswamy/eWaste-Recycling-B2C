@@ -7,15 +7,12 @@ import {
     ShoppingCartFull,
     CreditCard,
     Files,
-    DocumentAdd,
-    TrendCharts,
     SwitchButton,
     CaretBottom
 } from '@element-plus/icons-vue'
 import avatar from '@/assets/default.png'
 import { useRouter } from 'vue-router'
 import { ElMessage } from 'element-plus'
-import StatisticManagement from './StatisticManagement.vue';
 const router = useRouter()
 
 const handleCommand = (command) => {
@@ -68,19 +65,11 @@ console.log("User Information： ",userInfo)
                     <el-icon><Files /></el-icon>
                     <span>Device Management</span>
                 </el-menu-item>
-              <!--  <el-menu-item index="/PageManagement" v-if="userInfo.pageManagement">
-                    <el-icon><DocumentAdd /></el-icon>
-                    <span>Page Management</span>
-                </el-menu-item>
-                <el-menu-item index="/StatisticManagement" v-if="userInfo.statisticManagement">
-                    <el-icon><TrendCharts /></el-icon>
-                    <span>Statistic Management</span>
-                </el-menu-item>-->
             </el-menu>
         </el-aside>
-        <!-- 右侧主区域 -->
+        <!-- right main -->
         <el-container>
-            <!-- 头部区域 -->
+            <!-- head -->
             <el-header>
                 <div>welcome to eWaste-staff system</div>
                 <el-dropdown placement="bottom-end" @command="handleCommand">
@@ -98,14 +87,14 @@ console.log("User Information： ",userInfo)
                     </template>
                 </el-dropdown>
             </el-header>
-            <!-- 中间区域 -->
+            <!-- middle -->
             <el-main>
                 <div style="width: 1290px; height: 570px;">
                     
         <router-view></router-view>
     </div>
             </el-main>
-            <!-- 底部区域 -->
+            <!-- bottom -->
             <el-footer>eWaste ©2025 Created by Team06</el-footer>
         </el-container>
     </el-container>

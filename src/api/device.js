@@ -11,8 +11,6 @@ export const DeviceListService = (id)=>{
 
 export const DeviceDeleteService = (id,name)=>{
   const tokenStore = useTokenStore()
-  console.log("Id:",id)
-  console.log("Name",name)
   return request.delete('/device-management/delete',{
     params: { staffId: id, deviceId: name }, 
     headers: { 'Authorization': tokenStore.token }
@@ -21,8 +19,6 @@ export const DeviceDeleteService = (id,name)=>{
 
 export const DeviceCreateService = (id,deviceData)=>{
   const params = new URLSearchParams();
-  console.log("Staffdata是：",deviceData)
-  console.log("Id:",id)
     return request.post('/device-management/create/single-create',deviceData,{
       params:{staffId:id},
       headers: {
@@ -32,8 +28,6 @@ export const DeviceCreateService = (id,deviceData)=>{
 }
 export const UpdateType = (id,name,authority)=>{
   const tokenStore = useTokenStore()
-  console.log("Id:",id)
-  console.log("Name",name)
   return request.patch('/device-management/update/type',{},  // PATCH==null
     {
         params: { staffId: id, deviceId: name, type:authority},  
@@ -98,8 +92,6 @@ export const UpdateBrand = (id,name,authority)=>{
 
 export const BatchDeviceCreateService = (id,file)=>{
   const tokenStore = useTokenStore()
-  console.log('上传文件', file);
-    console.log('adminId', id);
   const formData = new FormData(); 
   formData.append('staffId', id); 
   formData.append('file', file); 

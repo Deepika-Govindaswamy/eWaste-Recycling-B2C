@@ -76,8 +76,6 @@ export const StaffStateService = (id,state)=>{
 
 export const StaffCreateService = (id,staffData)=>{
   const params = new URLSearchParams();
-  console.log("Staffdata是：",staffData)
-  console.log("Id:",id)
     return request.post('/staff-management/create/single-create',staffData,{
       params:{adminId:id},
       headers: {
@@ -131,8 +129,6 @@ export const DeviceServiceM = (id,name,authority)=>{
 
 export const BatchCreateService = (id,file)=>{
   const tokenStore = useTokenStore()
-  console.log('上传文件', file);
-  console.log('adminId', id);
   const formData = new FormData(); 
   formData.append('adminId', id); 
   formData.append('file', file); 

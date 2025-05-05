@@ -4,7 +4,7 @@ import {
     Delete,
     Refresh
 } from '@element-plus/icons-vue'
-import { ref } from 'vue'
+import { ref,computed } from 'vue'
 import { useTokenStore } from '@/stores/token.js'
 import { DataOrderListService } from '@/api/order'
 import { DataSearchService } from '@/api/order'
@@ -13,6 +13,21 @@ const useStore = useTokenStore();
 const OrderNumber = ref('')
 const userInfo = JSON.parse(useStore.token);
 
+const dialogVisible = ref(false)
+const selectedOrder = ref(null)
+
+const currentPage = ref(1)
+const pageSize = ref(10)
+const paginatedData = computed(() => {
+  const start = (currentPage.value - 1) * pageSize.value
+  const end = start + pageSize.value
+  return categorys.value.slice(start, end)
+})
+
+const handleRowClick = (row) => {
+  selectedOrder.value = row
+  dialogVisible.value = true
+}
 
 const getOrderCategory = async() => {
     try {
@@ -56,7 +71,7 @@ getOrderCategory();
             </div>
         </template>
     
-        <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName">
+        <el-table :data="categorys" style="width: 100%" :row-class-name="tableRowClassName" @row-click="handleRowClick">
             <el-table-column label="Id" width="100" type="index" prop="id"> </el-table-column>
             <el-table-column label="Order Number" prop="orderNumber"></el-table-column>
             <el-table-column label="Service Type" prop="serviceType"></el-table-column>
@@ -68,7 +83,34 @@ getOrderCategory();
                 <el-empty description="no data" />
             </template>
         </el-table>
+        <el-pagination background layout="prev, pager, next" :total="categorys.length" :page-size="pageSize" v-model:current-page="currentPage" style="margin-top: 20px; text-align: right;"/>
     </el-card>
+
+    <el-dialog
+    v-model="dialogVisible"
+    title="Order Details"
+    width="40%"
+    @close="selectedOrder = null"
+  >
+    <div v-if="selectedOrder ">
+      <p><strong>Id:</strong> {{ selectedOrder.id }}</p>
+      <p><strong>DeviceId:</strong> {{ selectedOrder.id }}</p>
+      <p><strong>Order Number:</strong> {{ selectedOrder.orderNumber }}</p>
+      <p><strong>DeviceOwner Id:</strong> {{ selectedOrder.deviceOwnerId }}</p>
+      <p><strong>Service Type:</strong> {{ selectedOrder.serviceType }}</p>
+      <p><strong>Order Type:</strong> {{ selectedOrder.orderType }}</p>
+      <p><strong>Status:</strong> {{ selectedOrder.status }}</p>
+      <p><strong>Price:</strong> {{ selectedOrder.price }}</p>
+      <p><strong>Created Time:</strong> {{ selectedOrder.createdTime }}</p>
+      <p><strong>Device Name:</strong> {{ selectedOrder.deviceName }}</p>
+      <p><strong>Data Type:</strong> {{ selectedOrder.dataType }}</p>
+      <p><strong>Data Size:</strong> {{ selectedOrder.dataSize }}</p>
+      <p><strong>Storage Duration:</strong> {{ selectedOrder.storageDuration }}</p>
+    </div>
+    <template #footer>
+      <el-button @click="dialogVisible = false">Close</el-button>
+    </template>
+  </el-dialog>
 </template>
 
 <style lang="scss" scoped>

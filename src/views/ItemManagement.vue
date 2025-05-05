@@ -109,7 +109,7 @@ const deleteDevice = async () => {
       dialogVisibleDelete.value = false;
       console.log("search result",categorys.value)
     } catch (error) {
-        console.error('Error fetching categories:', error); // 捕获错误并打印
+        console.error('Error fetching categories:', error); 
     }
 }
 const createDevice = async () => {
@@ -331,10 +331,10 @@ const searchDevice = async() =>{
   }
 }
 .tight-item {
-  margin-bottom: 1px; /* 默认是 24px，可以按需减小 */
+  margin-bottom: 1px; 
 }
 
 .tight-item .el-form-item__label {
-  margin-bottom: 1px; /* 默认是 8px，减小它让 label 更贴近 input */
+  margin-bottom: 1px; 
 }
 </style>
