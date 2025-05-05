@@ -40,7 +40,8 @@ public class QRCodeController {
             return ResponseEntity.status(404).body("Device owner or device not found.");
         }
 
-        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with real frontend URL
+//        String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with real frontend URL
+        String frontendUrl = "http://254a84583s.qicp.vip"; // Replace with real frontend URL
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
         String base64Qr = qrCodeGenerator.generateQRCode(qrContent); // 返回 Base64 字符串
@@ -50,7 +51,7 @@ public class QRCodeController {
 
         return ResponseEntity.ok()
                 .contentType(MediaType.TEXT_PLAIN)
-                .body(dataUrl);
+                .body(base64Qr);
     }
 
     /**
