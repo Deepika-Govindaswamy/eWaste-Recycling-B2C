@@ -43,7 +43,7 @@ public class QRCodeController {
         String frontendUrl = "https://your-frontend-domain.com/device-info"; // Replace with the real front-end link
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
-        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrContent);
+        byte[] qrCodeImage = qrCodeGenerator.generateQRCode(qrContent).getBytes();
 
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "inline; filename=qr.png")
