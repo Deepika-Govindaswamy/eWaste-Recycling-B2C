@@ -17,10 +17,11 @@ export default defineConfig({
   },
   server:{
     proxy:{
-      '/api':{
-        target:'http://localhost:8081',
+      '/proxy':{
+        // target:'http://localhost:8081',
+        target:'http://api.ewaste.cc:8081',
         changeOrigin:true,
-        rewrite: (path) => path.replace(/^\/api/, '')
+        rewrite: (path) => path.replace(/^\/proxy/, '')
       }
     }
   }

@@ -3,7 +3,7 @@ import { ElMessage } from 'element-plus';
 import { useTokenStore } from '@/stores/token.js';
 import router from '@/router';
 
-const baseURL = '/api';
+const baseURL = '/proxy';
 const instance = axios.create({ baseURL });
 
 instance.interceptors.request.use(
