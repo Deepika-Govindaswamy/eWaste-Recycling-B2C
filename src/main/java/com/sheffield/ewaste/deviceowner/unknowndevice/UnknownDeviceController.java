@@ -20,16 +20,14 @@ public class UnknownDeviceController {
 
     @PostMapping("/upload-local")
     public ResponseEntity<?> uploadUnknownDevice(
-            @RequestPart("data") UnknownDeviceRequestDTO dto,
-            @RequestPart("images") List<MultipartFile> images,
+            @RequestParam Integer userId,
+            @RequestBody UnknownDeviceRequestDTO dto,
             HttpSession session
     ) {
         ResponseEntity<?> rejection = SessionUtils.rejectIfNotLoggedIn(session);
         if (rejection != null) return rejection;
-
-        Integer userId = SessionUtils.getUserIdOrNull(session);
         try {
-            UnknownDeviceEntity saved = unknownDeviceService.saveDeviceWithImages(userId, dto, images);
+            UnknownDeviceEntity saved = unknownDeviceService.saveDeviceWithImages(userId, dto);
             return ResponseEntity.ok(Map.of(
                     "message", "Upload successful",
                     "orderNumber", saved.getOrderNumber()

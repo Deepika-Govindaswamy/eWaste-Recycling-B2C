@@ -28,8 +28,7 @@ public class UnknownDeviceService {
 
     public UnknownDeviceEntity saveDeviceWithImages(
             Integer userId,
-            UnknownDeviceRequestDTO dto,
-            List<MultipartFile> images) {
+            UnknownDeviceRequestDTO dto) {
 
         DeviceOwnerEntity owner = deviceOwnerRepository.findById(userId)
                 .orElseThrow(() -> new RuntimeException("User not found"));
@@ -45,12 +44,11 @@ public class UnknownDeviceService {
         UnknownDeviceEntity saved = deviceRepository.save(device);
 
         List<UnknownDeviceImageEntity> imageEntities = new ArrayList<>();
-        for (MultipartFile file : images) {
-            String imageUrl = saveToLocal(file);
+        for (String fileUrl : dto.getImageUrls()) {
             imageEntities.add(
                     UnknownDeviceImageEntity.builder()
                             .order(saved)
-                            .imageUrl(imageUrl)
+                            .imageUrl(fileUrl)
                             .build()
             );
         }
