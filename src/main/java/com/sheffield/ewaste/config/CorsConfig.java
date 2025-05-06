@@ -1,4 +1,3 @@
-// src/main/java/com/sheffield/ewaste/config/CorsConfig.java
 package com.sheffield.ewaste.config;
 
 import org.springframework.context.annotation.Bean;
@@ -15,28 +14,26 @@ import java.util.List;
 @Configuration
 public class CorsConfig {
 
-    /**
-     * Register a global CorsFilter with the highest priority, allowing all domains, all methods, and all headers.
-     * Supports carrying Cookies and Authorization headers, and pre-checks and caches for 1 year.
-     */
-
     @Bean
     @Order(Ordered.HIGHEST_PRECEDENCE)
     public FilterRegistrationBean<CorsFilter> corsFilterRegistration() {
         CorsConfiguration config = new CorsConfiguration();
-        // Allow any domain name
-        config.setAllowedOriginPatterns(List.of("*"));
-        // Allow any HTTP method
-        config.setAllowedMethods(List.of("*"));
-        // Allow any request header
+
+        config.setAllowedOrigins(List.of(
+                "https://ewaste.cc",           // Main user site
+                "https://admin.ewaste.cc",     // Admin panel
+                "http://localhost:3000",
+                "http://127.0.0.1:3000",
+                "http://localhost:8081",
+                "http://localhost:5173"
+        ));
+
+        config.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS"));
         config.setAllowedHeaders(List.of("*"));
-        // Allow Cookie/Authorization header
         config.setAllowCredentials(true);
-        // Pre-check request validity period 1 year
-        config.setMaxAge(31_536_000L);
+        config.setMaxAge(3600L);
 
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
-        // Apply this configuration to all paths
         source.registerCorsConfiguration("/**", config);
 
         CorsFilter corsFilter = new CorsFilter(source);

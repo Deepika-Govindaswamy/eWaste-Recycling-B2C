@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.deviceowner.QRCodeGeneration;
+package com.sheffield.ewaste.deviceowner.qrcodegeneration;
 
 import com.google.zxing.BarcodeFormat;
 import com.google.zxing.WriterException;

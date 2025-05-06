@@ -1,11 +1,13 @@
 package com.sheffield.ewaste.deviceowner.unknowndevice;
 
+import com.sheffield.ewaste.util.SessionUtils;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
+import jakarta.servlet.http.HttpSession;
 import java.io.IOException;
 import java.util.*;
 
@@ -16,15 +18,16 @@ public class UnknownDeviceController {
 
     private final UnknownDeviceService unknownDeviceService;
 
-    /**
-     * 提交 unknown 设备信息 + 本地图片上传（支持 multipart）+ 用户绑定
-     */
     @PostMapping("/upload-local")
     public ResponseEntity<?> uploadUnknownDevice(
-            @RequestParam("userId") Integer userId,
             @RequestPart("data") UnknownDeviceRequestDTO dto,
-            @RequestPart("images") List<MultipartFile> images
+            @RequestPart("images") List<MultipartFile> images,
+            HttpSession session
     ) {
+        ResponseEntity<?> rejection = SessionUtils.rejectIfNotLoggedIn(session);
+        if (rejection != null) return rejection;
+
+        Integer userId = SessionUtils.getUserIdOrNull(session);
         try {
             UnknownDeviceEntity saved = unknownDeviceService.saveDeviceWithImages(userId, dto, images);
             return ResponseEntity.ok(Map.of(

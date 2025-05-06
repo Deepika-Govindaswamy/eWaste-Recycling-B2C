@@ -18,7 +18,7 @@ public class EmailServiceTests {
                 "dataSize",
                 "dataDuration",
                 "secureLink");
-        emailService.DataRetrievalConfirm(emailContent);
+        emailService.sendDataRetrievalConfirmation(emailContent);
     }
 
 }

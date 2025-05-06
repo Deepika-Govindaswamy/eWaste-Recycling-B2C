@@ -13,6 +13,27 @@ public class ChargeDTO {
     private long created;
     private boolean paid;
 
+    public double getAmount() {
+        return amount;
+    }
+
+    public String getCurrency() {
+        return currency;
+    }
+
+    public String getStatus() {
+        return status;
+    }
+
+    public long getCreated() {
+        return created;
+    }
+
+    public boolean isPaid() {
+        return paid;
+    }
+
+
     public ChargeDTO(Charge charge) {
         this.id = charge.getId();
         this.amount = charge.getAmount() / 100.0; // convert to correct number

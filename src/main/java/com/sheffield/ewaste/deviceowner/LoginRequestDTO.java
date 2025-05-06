@@ -1,4 +1,4 @@
-package com.sheffield.ewaste.deviceowner.LoginAndRegister;
+package com.sheffield.ewaste.deviceowner;
 import lombok.Data;
 
 @Data

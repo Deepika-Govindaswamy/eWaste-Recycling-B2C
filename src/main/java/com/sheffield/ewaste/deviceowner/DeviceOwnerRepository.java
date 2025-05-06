@@ -16,6 +16,7 @@ public interface DeviceOwnerRepository extends JpaRepository<DeviceOwnerEntity, 
     //Optional<DeviceOwnerEntity> findByEmailAndPassword(String username, String password);
     //boolean existsByUsernameAndPassword(String username, String password);
     boolean existsByEmail(String email);
+    Optional<DeviceOwnerEntity> findByEmail(String email);
     List<DeviceOwnerEntity> findByUsernameContainingIgnoreCase(String username);
 
     List<DeviceOwnerEntity> findByFirstNameContainingIgnoreCase(String firstName);

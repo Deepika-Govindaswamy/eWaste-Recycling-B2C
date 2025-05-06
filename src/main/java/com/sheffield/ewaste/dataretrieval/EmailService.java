@@ -15,12 +15,17 @@ public class EmailService {
         this.mailSender = mailSender;
     }
 
-    public void DataRetrievalConfirm(EmailContent emailContent) {
-        SimpleMailMessage message = new SimpleMailMessage();
-        message.setFrom("ewastercom610306@gmail.com");
-        message.setTo(emailContent.getEmailTo());
-        message.setSubject(emailContent.emailSubject());
-        message.setText(emailContent.emailContent());
-        mailSender.send(message);
+    public void sendDataRetrievalConfirmation(EmailContent emailContent) {
+        try {
+            SimpleMailMessage message = new SimpleMailMessage();
+            message.setFrom("ewastercom610306@gmail.com");
+            message.setTo(emailContent.getEmailTo());
+            message.setSubject(emailContent.emailSubject());
+            message.setText(emailContent.emailContent());
+            mailSender.send(message);
+            System.out.println("Email sent to: " + emailContent.getEmailTo());
+        } catch (Exception e) {
+            System.err.println("Failed to send email to " + emailContent.getEmailTo() + ": " + e.getMessage());
+        }
     }
 }

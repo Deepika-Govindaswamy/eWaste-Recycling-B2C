@@ -10,40 +10,35 @@ import org.springframework.stereotype.Service;
 
 @Service
 public class ChargeService {
-    /**
-     * api key
-     */
+
     @Value("${stripe.api.test-private-key}")
     private String stripeTestPrivateKey;
-    final String DEFAULT_CURRENCY_CODE = "GBP";
-    final int CONVERT_CONSTANT = 100;
 
-    /**
-     * This is the special way because I move the key to application.properties
-     * Initial after inject
-     * Assigned apiKey to Stripe.
-     * Using Secret key here instead of Publishable key.
-     */
+    private static final String DEFAULT_CURRENCY_CODE = "GBP";
+
     @PostConstruct
-    public void init() {Stripe.apiKey = stripeTestPrivateKey;}
+    public void init() {
+        Stripe.apiKey = stripeTestPrivateKey;
+    }
 
     /**
-     * Build charge object
-     * Stripe use the smallest coin units, so need multiple a constant to convert
-     * https://docs.stripe.com/connect/testing
-     * @param token Stripe return token
-     * @param amount money
-     * @return charge object to allow backend handle charge
-     * @throws StripeException error on payment
+     * Charge credit card with a pre-calculated amount in cents.
+     * Stripe requires the smallest currency unit (e.g., cents).
+     *
+     * @param token Stripe token from frontend
+     * @param amountInCents amount to charge in cents (e.g., £29.99 → 2999)
+     * @return Stripe Charge object
+     * @throws StripeException if payment fails
      */
-    public Charge chargeCreditCard(String token, double amount) throws StripeException {
-        System.out.println("Charge credit card"+stripeTestPrivateKey);
+    public Charge chargeCreditCard(String token, int amountInCents) throws StripeException {
+        System.out.println("Charging card with key: " + stripeTestPrivateKey);
+
         ChargeCreateParams chargeCreateParams = ChargeCreateParams.builder()
-                .setAmount((long)amount * CONVERT_CONSTANT)
+                .setAmount((long) amountInCents)
                 .setCurrency(DEFAULT_CURRENCY_CODE)
                 .setSource(token)
                 .build();
-        Charge charge = Charge.create(chargeCreateParams);
-        return charge;
+
+        return Charge.create(chargeCreateParams);
     }
 }
