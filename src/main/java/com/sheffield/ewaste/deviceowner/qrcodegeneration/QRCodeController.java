@@ -42,7 +42,7 @@ public class QRCodeController {
             return ResponseEntity.status(404).body("Device owner or device not found.");
         }
 
-        String frontendUrl = "https://ewaste.cc/info";
+        String frontendUrl = "https://ewaste.cc/device-info";
         String qrContent = frontendUrl + "?userId=" + deviceOwnerId + "&deviceId=" + deviceId;
 
         String base64Qr = qrCodeGenerator.generateQRCode(qrContent);
