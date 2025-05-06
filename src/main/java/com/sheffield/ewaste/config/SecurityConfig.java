@@ -1,4 +1,3 @@
-// src/main/java/com/sheffield/ewaste/config/SecurityConfig.java
 package com.sheffield.ewaste.config;
 
 import org.springframework.context.annotation.Bean;
@@ -12,18 +11,23 @@ import org.springframework.security.web.SecurityFilterChain;
 @EnableWebSecurity
 public class SecurityConfig {
 
-    /**
-     * Spring Security configuration: enable CORS, disable CSRF, and allow all requests.
-     */
-
     @Bean
     public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
         http
-                .cors(Customizer.withDefaults())   // 使用上面 CorsFilter 的规则
-                .csrf(csrf -> csrf.disable())      // 关闭 CSRF
+                .cors(Customizer.withDefaults())
+                .csrf(csrf -> csrf.disable())
                 .authorizeHttpRequests(auth -> auth
-                        .anyRequest().permitAll()      // 放行所有请求
-                );
+                        .requestMatchers(
+                                "/auth/**",
+                                "/oauth2/**",
+                                "/swagger-ui/**",
+                                "/v3/api-docs/**",
+                                "/uploads/**",
+                                "/file/**"
+                        ).permitAll()
+                        .anyRequest().permitAll() // 或根据需要设置为 authenticated()
+                )
+                .oauth2Login(Customizer.withDefaults());
         return http.build();
     }
 }
