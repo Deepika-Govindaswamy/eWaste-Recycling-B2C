@@ -5,5 +5,4 @@
 
 
 URL:
-PC:https://ewaste.cc/pc
-Mobile:https://ewaste.cc/mobile
+USER：https://ewaste.cc
