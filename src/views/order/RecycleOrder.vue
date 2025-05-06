@@ -208,7 +208,7 @@ getAllOrderCategory();
             <el-table-column label="create time" prop="createdAt"></el-table-column>
             <el-table-column label="option" width="100" v-if="activeName ==='third'">
                 <template #default="{ row }">
-                    <el-button :icon="Edit" circle plain type="primary" @Click="open(row)"></el-button>
+                    <el-button :icon="Edit" circle plain type="primary" @Click="open(row)" @click.stop="open(row)"></el-button>
                 </template>
             </el-table-column>
             <template #empty>

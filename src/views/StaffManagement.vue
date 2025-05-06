@@ -363,9 +363,6 @@ const closeCreate = () =>{
         <el-checkbox v-model="StaffData.deviceManagement">
           Device Management
         </el-checkbox>
-        <el-checkbox v-model="StaffData.pageManagement">
-          Page Management
-        </el-checkbox>
     <template #footer>
       <div class="dialog-footer">
         <el-button @Click="closeCreate()">Cancel</el-button>
@@ -378,7 +375,6 @@ const closeCreate = () =>{
   <el-dialog v-model="dialogVisibleEdit" title="Edit Authority" width="500" >
     <span>choose authority</span>
         <el-checkbox v-model="user_mamagement" >User-management</el-checkbox>
-        <el-checkbox v-model="page_mamagement" >Page-management</el-checkbox>
         <el-checkbox v-model="order_mamagement" >Order-management</el-checkbox>
         <el-checkbox v-model="device_mamagement">Device-management</el-checkbox>
     <template #footer>
