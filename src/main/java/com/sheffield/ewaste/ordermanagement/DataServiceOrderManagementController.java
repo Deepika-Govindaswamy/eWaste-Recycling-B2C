@@ -18,7 +18,11 @@ public class DataServiceOrderManagementController {
     public ResponseEntity<List<DataOrderDTO>> listAll() {
         return ResponseEntity.ok(service.listAll());
     }
-
+    /** GET /api/data-orders/by-device-owner/{deviceOwnerId} — List orders for a specific device owner */
+    @GetMapping("/by-device-owner/{deviceOwnerId}")
+    public ResponseEntity<List<DataOrderDTO>> getByDeviceOwnerId(@PathVariable Integer deviceOwnerId) {
+        return ResponseEntity.ok(service.listByDeviceOwnerId(deviceOwnerId));
+    }
     /** GET /api/data-orders/by-order-number/{orderNumber} — View a DataService order by orderNumber */
     @GetMapping("/by-order-number/{orderNumber}")
     public ResponseEntity<DataOrderDTO> getByOrderNumber(@PathVariable String orderNumber) {

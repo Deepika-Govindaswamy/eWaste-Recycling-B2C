@@ -47,6 +47,14 @@ public class RecycleOrderManagementService {
         return toDeviceDTO(d);
     }
 
+    @Transactional(readOnly = true)
+    public List<RecycleOrderDTO> listByDeviceOwnerId(Integer deviceOwnerId) {
+        return deviceRepository.findByDeviceOwner_DeviceOwnerId(deviceOwnerId).stream()
+                .map(this::toDeviceDTO)
+                .collect(Collectors.toList());
+    }
+
+
     /**
      * List all Unknown orders
      */
@@ -95,6 +103,12 @@ public class RecycleOrderManagementService {
         return toUnknownDTO(u);
     }
 
+    @Transactional(readOnly = true)
+    public List<UnknownOrderDTO> listUnknownOrdersByDeviceOwnerId(Integer deviceOwnerId) {
+        return unknownOrderRepository.findByDeviceOwner_DeviceOwnerId(deviceOwnerId).stream()
+                .map(this::toUnknownDTO)
+                .collect(Collectors.toList());
+    }
     /* ------------------- Private mapping helpers ------------------- */
 
     private RecycleOrderDTO toDeviceDTO(DeviceEntity d) {

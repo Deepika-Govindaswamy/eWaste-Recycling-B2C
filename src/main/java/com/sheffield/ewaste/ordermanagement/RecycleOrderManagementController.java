@@ -53,6 +53,22 @@ public class RecycleOrderManagementController {
         private String replyText;
     }
 
+    /** GET /api/recycle-orders/by-device-owner/{deviceOwnerId} — List RecycleService orders for a specific user */
+    @GetMapping("/by-device-owner/{deviceOwnerId}")
+    public ResponseEntity<List<RecycleOrderDTO>> getByDeviceOwner(
+            @PathVariable Integer deviceOwnerId
+    ) {
+        return ResponseEntity.ok(service.listByDeviceOwnerId(deviceOwnerId));
+    }
+
+    /** GET /api/recycle-orders/unknown/by-device-owner/{deviceOwnerId} */
+    @GetMapping("/unknown/by-device-owner/{deviceOwnerId}")
+    public ResponseEntity<List<UnknownOrderDTO>> getUnknownOrdersByOwner(
+            @PathVariable Integer deviceOwnerId
+    ) {
+        return ResponseEntity.ok(service.listUnknownOrdersByDeviceOwnerId(deviceOwnerId));
+    }
+
     /** Reply to Unknown order */
     @PostMapping("/unknown/{orderNumber}/reply")
     public ResponseEntity<UnknownOrderDTO> replyUnknown(

@@ -27,6 +27,12 @@ public class DataServiceOrderManagementService {
         return toDTO(d);
     }
 
+    public List<DataOrderDTO> listByDeviceOwnerId(Integer deviceOwnerId) {
+        return dataRepository.findByDeviceOwner_DeviceOwnerId(deviceOwnerId).stream()
+                .map(this::toDTO)
+                .collect(Collectors.toList());
+    }
+
     /** Entity → DTO mapping */
     private DataOrderDTO toDTO(DataEntity d) {
         DataOrderDTO dto = new DataOrderDTO();
