@@ -10,7 +10,7 @@ public class EmailContent {
     private String dataType;
     private String dataSize;
     private String dataDuration;
-    private String secureLink = "https://www.google.com";
+    private String secureLink;
 
     public EmailContent(String emailTo,
                         String chargeAmount,
