@@ -1,16 +1,13 @@
 package com.sheffield.ewaste.payment;
 
 import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.NotNull;
 import lombok.Data;
 
 @Data
 public class ChargeRequest {
+
     @NotBlank
     private String token;
-
-    @NotNull
-    private Double amount;
 
     @NotBlank
     private String dataType;

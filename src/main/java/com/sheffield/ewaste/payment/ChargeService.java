@@ -5,9 +5,11 @@ import com.stripe.exception.StripeException;
 import com.stripe.model.Charge;
 import com.stripe.param.ChargeCreateParams;
 import jakarta.annotation.PostConstruct;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
+@Slf4j
 @Service
 public class ChargeService {
 
@@ -19,26 +21,26 @@ public class ChargeService {
     @PostConstruct
     public void init() {
         Stripe.apiKey = stripeTestPrivateKey;
+        log.info("Stripe API key initialized.");
     }
 
     /**
-     * Charge credit card with a pre-calculated amount in cents.
-     * Stripe requires the smallest currency unit (e.g., cents).
+     * Charge a credit card using Stripe.
      *
-     * @param token Stripe token from frontend
-     * @param amountInCents amount to charge in cents (e.g., £29.99 → 2999)
-     * @return Stripe Charge object
-     * @throws StripeException if payment fails
+     * @param token           Stripe token received from frontend
+     * @param amountInCents   Amount to charge in the smallest currency unit (e.g., pence)
+     * @return Charge object returned by Stripe
+     * @throws StripeException If Stripe fails to process the payment
      */
-    public Charge chargeCreditCard(String token, int amountInCents) throws StripeException {
-        System.out.println("Charging card with key: " + stripeTestPrivateKey);
+    public Charge chargeCreditCard(String token, long amountInCents) throws StripeException {
+        log.info("Charging card with amount: {} {}", amountInCents, DEFAULT_CURRENCY_CODE);
 
-        ChargeCreateParams chargeCreateParams = ChargeCreateParams.builder()
-                .setAmount((long) amountInCents)
+        ChargeCreateParams params = ChargeCreateParams.builder()
+                .setAmount(amountInCents)
                 .setCurrency(DEFAULT_CURRENCY_CODE)
                 .setSource(token)
                 .build();
 
-        return Charge.create(chargeCreateParams);
+        return Charge.create(params);
     }
 }

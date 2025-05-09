@@ -21,7 +21,6 @@ public class ThirdPartLoginController {
 
     private final DeviceOwnerRepository deviceOwnerRepository;
 
-    // 自定义 Google 登录跳转
     @GetMapping("/login/google")
     public ResponseEntity<Void> redirectToGoogle() {
         return ResponseEntity.status(HttpStatus.FOUND)
@@ -29,7 +28,6 @@ public class ThirdPartLoginController {
                 .build();
     }
 
-    // 自定义 GitHub 登录跳转
     @GetMapping("/login/github")
     public ResponseEntity<Void> redirectToGithub() {
         return ResponseEntity.status(HttpStatus.FOUND)
@@ -37,7 +35,6 @@ public class ThirdPartLoginController {
                 .build();
     }
 
-    // 登录回调统一处理
     @GetMapping("/oauth2/redirect")
     public ResponseEntity<Void> handleOAuth2Login(Principal principal, HttpSession session) {
         if (!(principal instanceof OAuth2AuthenticationToken oauthToken)) {
@@ -48,50 +45,37 @@ public class ThirdPartLoginController {
         String registrationId = oauthToken.getAuthorizedClientRegistrationId();
 
         String email = null;
+        String username = "";
         String firstName = "";
         String lastName = "";
-        String username = "";
+
+        long count = deviceOwnerRepository.count() + 1;
 
         if ("google".equalsIgnoreCase(registrationId)) {
             email = (String) attrs.get("email");
-            firstName = (String) attrs.getOrDefault("given_name", "");
-            lastName = (String) attrs.getOrDefault("family_name", "");
             username = email != null && email.contains("@")
                     ? email.substring(0, email.indexOf("@"))
-                    : "google_user";
+                    : "google_user_" + count;
+            firstName = "Bruce" + count;
+            lastName = "Wayne" + count;
         } else if ("github".equalsIgnoreCase(registrationId)) {
-            username = (String) attrs.getOrDefault("login", "github_user");
-            String fullName = (String) attrs.getOrDefault("name", username);
-            String[] names = fullName.trim().split(" ", 2);
-            firstName = names.length > 0 ? names[0] : "";
-            lastName = names.length > 1 ? names[1] : "";
+            String githubLogin = (String) attrs.getOrDefault("login", "github_user_" + count);
             String githubId = String.valueOf(attrs.getOrDefault("id", System.currentTimeMillis()));
             email = "github_" + githubId + "@github.fake";
+            username = githubLogin;
+            firstName = "Bruce" + count;
+            lastName = "Wayne" + count;
         }
 
         DeviceOwnerEntity user = deviceOwnerRepository.findByEmail(email).orElse(null);
 
         if (user == null) {
-            long count = deviceOwnerRepository.count();
-
-            if (firstName.isBlank()) {
-                firstName = "John" + (count + 1);
-            }
-
-            if (lastName.isBlank()) {
-                lastName = "Doe" + (count + 1);
-            }
-
-            if (username.isBlank()) {
-                username = email.contains("@") ? email.substring(0, email.indexOf("@")) : email;
-            }
-
             user = DeviceOwnerEntity.builder()
                     .email(email)
-                    .password("") // no password for OAuth users
+                    .username(username)
                     .firstName(firstName)
                     .lastName(lastName)
-                    .username(username)
+                    .password("") // OAuth 登录不需要密码
                     .state(true)
                     .build();
 
@@ -101,10 +85,14 @@ public class ThirdPartLoginController {
             log.info("OAuth2 user already exists: {}", email);
         }
 
+        // 设置 session 属性
         session.setAttribute("userId", user.getDeviceOwnerId());
+        session.setAttribute("username", user.getUsername());
+        session.setAttribute("firstName", user.getFirstName());
+        session.setAttribute("lastName", user.getLastName());
 
         HttpHeaders headers = new HttpHeaders();
-        headers.setLocation(URI.create("https://ewaste.cc/")); // Replace with your actual frontend home
+        headers.setLocation(URI.create("https://ewaste.cc/"));
         return new ResponseEntity<>(headers, HttpStatus.FOUND);
     }
 }

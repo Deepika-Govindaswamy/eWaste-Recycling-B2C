@@ -39,6 +39,7 @@ public class DataEntity {
     private Float price;
 
     /** General order status */
+    @Column(columnDefinition = "BOOLEAN DEFAULT false")
     private Boolean state;
 
     /** Record creation time (as StartTime) */

@@ -46,8 +46,10 @@ public class DataRetrivalController {
         ResponseEntity<?> rejection = SessionUtils.rejectIfNotLoggedIn(session);
         if (rejection != null) return rejection;
 
-        DataEntity savedData = dataRetrivalService.saveDataRetrival(
-                deviceOwnerId, deviceName, dataType, dataSize, storageDuration, price);
+        // 调用 Service 中封装的保存逻辑（自动生成 order number）
+        DataEntity savedData = dataRetrivalService.saveDataRetrivalWithOrderNumber(
+                deviceOwnerId, deviceName, dataType, dataSize, storageDuration, price
+        );
 
         if (savedData == null) {
             return ResponseEntity.status(404)

@@ -7,6 +7,9 @@ import com.sheffield.ewaste.electronicdevice.DataRepository;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.Optional;
 
 @Service
@@ -72,25 +75,38 @@ public class DataRetrivalService {
         return price;
     }
 
-    public DataEntity saveDataRetrival(Integer deviceOwnerId, String deviceName, 
-                                            String dataType, String dataSize, 
-                                            String storageDuration, Float price) {
+    private String generateOrderNumber() {
+        String timestamp = LocalDateTime.now().format(DateTimeFormatter.ofPattern("yyyyMMddHHmmss"));
+        long countToday = dataRepository.countByCreatedDate(LocalDate.now());
+        String sequence = String.format("%04d", countToday + 1);
+        return "DO" + timestamp + sequence;
+    }
 
-        // Find the device owner
-        Optional<DeviceOwnerEntity> ownerOptional = deviceOwnerRepository.findByDeviceOwnerId(deviceOwnerId);
-        if (ownerOptional.isEmpty()) {
+    public DataEntity saveDataRetrivalWithOrderNumber(
+            Integer deviceOwnerId,
+            String deviceName,
+            String dataType,
+            String dataSize,
+            String storageDuration,
+            Float price) {
+
+        Optional<DeviceOwnerEntity> ownerOpt = deviceOwnerRepository.findById(deviceOwnerId);
+        if (ownerOpt.isEmpty()) {
             return null;
         }
 
-        DataEntity dataEntity = new DataEntity();
-        dataEntity.setDeviceOwner(ownerOptional.get());
-        dataEntity.setDeviceName(deviceName);
-        dataEntity.setDataType(dataType);
-        dataEntity.setDataSize(dataSize);
-        dataEntity.setStorageDuration(storageDuration);
-        dataEntity.setPrice(price);
-        dataEntity.setState(false); //The default state is false
-        
-        return dataRepository.save(dataEntity);
+        String orderNumber = generateOrderNumber();
+
+        DataEntity data = new DataEntity();
+        data.setDeviceOwner(ownerOpt.get());
+        data.setDeviceName(deviceName);
+        data.setDataType(dataType);
+        data.setDataSize(dataSize);
+        data.setStorageDuration(storageDuration);
+        data.setPrice(price);
+        data.setState(false);
+        data.setOrderNumber(orderNumber);
+
+        return dataRepository.save(data);
     }
 } 

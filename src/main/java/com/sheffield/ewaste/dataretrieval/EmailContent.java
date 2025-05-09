@@ -1,16 +1,16 @@
 package com.sheffield.ewaste.dataretrieval;
 
 /**
- * this the class more like data retrieval entity, however, it not write into database,
- * so just keep the current name
+ * Represents the content of an email confirmation for data retrieval payment.
+ * This class is not persisted to a database.
  */
 public class EmailContent {
-    private String emailTo;
-    private String chargeAmount;
-    private String dataType;
-    private String dataSize;
-    private String dataDuration;
-    private String secureLink = "https://www.google.com";
+    private final String emailTo;
+    private final String chargeAmount;
+    private final String dataType;
+    private final String dataSize;
+    private final String dataDuration;
+    private final String secureLink;
 
     public EmailContent(String emailTo,
                         String chargeAmount,
@@ -23,27 +23,52 @@ public class EmailContent {
         this.dataType = dataType;
         this.dataSize = dataSize;
         this.dataDuration = dataDuration;
-        this.secureLink = secureLink;
+        this.secureLink = secureLink != null ? secureLink : "https://www.google.com";
     }
 
     public String getEmailTo() {
         return emailTo;
     }
 
-    public String emailContent() {
-        return String.format("Dear Customer,%n%n" +
-                        "Thank you for using our data retrieval service.%n%n" +
-                        "Your subscribed data duration: %s%n" +
-                        "Data storage type: %s%n" +
-                        "Data storage capacity: %s%n" +
-                        "Payment amount: £%s%n%n" +
-                        "You can access your data at: %s%n%n" +
-                        "Best regards,%n" +
-                        "eWaste Team",
-                dataDuration, dataType, dataSize, chargeAmount, secureLink);
+    public String getChargeAmount() {
+        return chargeAmount;
     }
 
-    public String emailSubject() {
-        return "Payment confirmation - Data Retrieval Service";
+    public String getDataType() {
+        return dataType;
+    }
+
+    public String getDataSize() {
+        return dataSize;
+    }
+
+    public String getDataDuration() {
+        return dataDuration;
+    }
+
+    public String getSecureLink() {
+        return secureLink;
+    }
+
+    public String getEmailSubject() {
+        return "Payment Confirmation - Data Retrieval Service";
+    }
+
+    public String getEmailBody() {
+        return String.format("""
+                Dear Customer,
+
+                Thank you for using our data retrieval service.
+
+                Your subscribed data duration: %s
+                Data storage type: %s
+                Data storage capacity: %s
+                Payment amount: £%s
+
+                You can access your data at: %s
+
+                Best regards,
+                eWaste Team
+                """, dataDuration, dataType, dataSize, chargeAmount, secureLink);
     }
 }
