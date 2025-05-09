@@ -25,9 +25,12 @@ public class SecurityConfig {
                                 "/uploads/**",
                                 "/file/**"
                         ).permitAll()
-                        .anyRequest().permitAll() // 或根据需要设置为 authenticated()
+                        .anyRequest().permitAll()
                 )
-                .oauth2Login(Customizer.withDefaults());
+                .oauth2Login(oauth2 -> oauth2
+                        .defaultSuccessUrl("https://ewaste.cc", true)
+                );
+
         return http.build();
     }
 }
