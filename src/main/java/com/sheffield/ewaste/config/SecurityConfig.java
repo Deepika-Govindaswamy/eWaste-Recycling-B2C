@@ -27,9 +27,7 @@ public class SecurityConfig {
                         ).permitAll()
                         .anyRequest().permitAll()
                 )
-                .oauth2Login(oauth2 -> oauth2
-                        .defaultSuccessUrl("https://ewaste.cc", true)
-                );
+                .oauth2Login(Customizer.withDefaults());
 
         return http.build();
     }
