@@ -2,6 +2,8 @@ package com.sheffield.ewaste.deviceowner;
 
 import com.sheffield.ewaste.electronicdevice.DeviceRepository;
 import com.sheffield.ewaste.util.SessionUtils;
+import jakarta.servlet.http.Cookie;
+import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
@@ -219,6 +221,25 @@ public class DeviceOwnerController {
         return ResponseEntity.ok(Map.of(
                 "message", "Registration successful",
                 "redirect", "/"
+        ));
+    }
+
+    @GetMapping("/test-cookie")
+    public ResponseEntity<?> testCookie(HttpServletRequest request) {
+        Cookie[] cookies = request.getCookies();
+
+        if (cookies == null || cookies.length == 0) {
+            return ResponseEntity.ok(Map.of("message", "No cookies found"));
+        }
+
+        Map<String, String> cookieMap = new HashMap<>();
+        for (Cookie cookie : cookies) {
+            cookieMap.put(cookie.getName(), cookie.getValue());
+        }
+
+        return ResponseEntity.ok(Map.of(
+                "message", "Cookies received",
+                "cookies", cookieMap
         ));
     }
 
