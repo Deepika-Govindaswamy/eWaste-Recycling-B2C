@@ -37,7 +37,6 @@ public class ChargeService {
      * @throws StripeException error on payment
      */
     public Charge chargeCreditCard(String token, double amount) throws StripeException {
-        System.out.println("Charge credit card"+stripeTestPrivateKey);
         ChargeCreateParams chargeCreateParams = ChargeCreateParams.builder()
                 .setAmount((long)amount * CONVERT_CONSTANT)
                 .setCurrency(DEFAULT_CURRENCY_CODE)
