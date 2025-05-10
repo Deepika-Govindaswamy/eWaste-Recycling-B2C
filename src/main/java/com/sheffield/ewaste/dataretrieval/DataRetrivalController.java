@@ -1,6 +1,7 @@
 package com.sheffield.ewaste.dataretrieval;
 
 import com.sheffield.ewaste.electronicdevice.DataEntity;
+import com.sheffield.ewaste.electronicdevice.DataRepository;
 import com.sheffield.ewaste.util.SessionUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -8,15 +9,20 @@ import org.springframework.web.bind.annotation.*;
 
 import jakarta.servlet.http.HttpSession;
 
+import java.util.Map;
+import java.util.Optional;
+
 @RestController
 @RequestMapping("/api/data-retrieval")
 public class DataRetrivalController {
 
+    private final DataRepository dataRepository;
     private final DataRetrivalService dataRetrivalService;
 
     @Autowired
-    public DataRetrivalController(DataRetrivalService dataRetrivalService) {
+    public DataRetrivalController(DataRetrivalService dataRetrivalService, DataRepository dataRepository) {
         this.dataRetrivalService = dataRetrivalService;
+        this.dataRepository = dataRepository;
     }
 
     @PostMapping("/calculate-price")
@@ -46,7 +52,6 @@ public class DataRetrivalController {
         ResponseEntity<?> rejection = SessionUtils.rejectIfNotLoggedIn(session);
         if (rejection != null) return rejection;
 
-        // 调用 Service 中封装的保存逻辑（自动生成 order number）
         DataEntity savedData = dataRetrivalService.saveDataRetrivalWithOrderNumber(
                 deviceOwnerId, deviceName, dataType, dataSize, storageDuration, price
         );
@@ -57,5 +62,16 @@ public class DataRetrivalController {
         }
 
         return ResponseEntity.ok(savedData);
+    }
+
+    @GetMapping("/order/{orderNumber}")
+    public ResponseEntity<?> getOrderDetail(@PathVariable String orderNumber, HttpSession session) {
+        ResponseEntity<?> rejection = SessionUtils.rejectIfNotLoggedIn(session);
+        if (rejection != null) return rejection;
+
+        Optional<DataEntity> data = dataRepository.findByOrderNumber(orderNumber);
+        return data.<ResponseEntity<?>>map(d -> ResponseEntity.ok(d))
+                .orElseGet(() -> ResponseEntity.status(404)
+                        .body(Map.of("message", "Order not found")));
     }
 }
