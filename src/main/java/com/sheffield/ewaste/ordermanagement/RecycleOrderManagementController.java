@@ -47,7 +47,12 @@ public class RecycleOrderManagementController {
     ) {
         return ResponseEntity.ok(service.cancelUnknown(orderNumber));
     }
-
+    /** POST /api/recycle-orders/qr/{orderNumber}/cancel — Cancel a QRCode order */
+    @PostMapping("/qr/{orderNumber}/cancel")
+    public ResponseEntity<RecycleOrderDTO> cancelQRCode(
+            @PathVariable String orderNumber) {
+        return ResponseEntity.ok(service.cancelQRCodeOrder(orderNumber));
+    }
     @Data
     static class ReplyDTO {
         private String replyText;

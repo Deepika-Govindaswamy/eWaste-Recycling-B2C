@@ -2,6 +2,7 @@ package com.sheffield.ewaste.ordermanagement;
 
 import com.sheffield.ewaste.electronicdevice.DataEntity;
 import com.sheffield.ewaste.electronicdevice.DataRepository;
+import jakarta.transaction.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -32,7 +33,15 @@ public class DataServiceOrderManagementService {
                 .map(this::toDTO)
                 .collect(Collectors.toList());
     }
-
+    @Transactional
+    public DataOrderDTO cancelDataOrder(String orderNumber) {
+        DataEntity d = dataRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("Data order not found: " + orderNumber));
+        d.setState(false);  // or whatever field indicates “cancelled”
+        dataRepository.save(d);
+        return toDTO(d);
+    }
     /** Entity → DTO mapping */
     private DataOrderDTO toDTO(DataEntity d) {
         DataOrderDTO dto = new DataOrderDTO();

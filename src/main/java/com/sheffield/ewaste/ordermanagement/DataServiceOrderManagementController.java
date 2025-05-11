@@ -23,6 +23,12 @@ public class DataServiceOrderManagementController {
     public ResponseEntity<List<DataOrderDTO>> getDataOrderByDeviceOwnerId(@PathVariable Integer deviceOwnerId) {
         return ResponseEntity.ok(service.listByDeviceOwnerId(deviceOwnerId));
     }
+    /** POST /api/data-orders/{orderNumber}/cancel — Cancel a DataService order */
+    @PostMapping("/{orderNumber}/cancel")
+    public ResponseEntity<DataOrderDTO> cancelDataOrder(
+            @PathVariable String orderNumber) {
+        return ResponseEntity.ok(service.cancelDataOrder(orderNumber));
+    }
     /** GET /api/data-orders/by-order-number/{orderNumber} — View a DataService order by orderNumber */
     @GetMapping("/by-order-number/{orderNumber}")
     public ResponseEntity<DataOrderDTO> getByOrderNumber(@PathVariable String orderNumber) {

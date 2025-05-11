@@ -89,6 +89,21 @@ public class RecycleOrderManagementService {
         return toUnknownDTO(u);
     }
 
+    @Transactional
+    public RecycleOrderDTO cancelQRCodeOrder(String orderNumber) {
+        DeviceEntity d = deviceRepository.findByOrderNumber(orderNumber)
+                .orElseThrow(() ->
+                        new IllegalArgumentException("QR order not found: " + orderNumber));
+        String cls = d.getDeviceClassification();
+        if (!"current".equalsIgnoreCase(cls) && !"recycle".equalsIgnoreCase(cls)) {
+            throw new IllegalArgumentException(
+                    "Order " + orderNumber + " is not cancellable (classification=" + cls + ")");
+        }
+        d.setStatus(OrderStatus.CANCELLED);
+        deviceRepository.save(d);
+        return toDeviceDTO(d);
+    }
+
     /**
      * Admin replies to an Unknown order
      */
