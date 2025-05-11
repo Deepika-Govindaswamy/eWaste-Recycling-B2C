@@ -21,7 +21,7 @@ import static org.springframework.test.web.servlet.request.MockMvcRequestBuilder
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(MockitoExtension.class)
-@WithMockUser           // 模拟已登录用户
+@WithMockUser           //Simulate logged in user
 class AuthControllerTest {
 
     @InjectMocks
