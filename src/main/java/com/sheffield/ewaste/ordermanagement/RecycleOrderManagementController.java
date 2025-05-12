@@ -41,7 +41,8 @@ public class RecycleOrderManagementController {
         return ResponseEntity.ok(service.getUnknownOrder(orderNumber));
     }
 
-    /** Cancel Unknown order */ @PostMapping("/unknown/{orderNumber}/cancel")
+    /** Cancel Unknown order */
+    @PostMapping("/unknown/{orderNumber}/cancel")
     public ResponseEntity<UnknownOrderDTO> cancelUnknown(
             @PathVariable String orderNumber
     ) {

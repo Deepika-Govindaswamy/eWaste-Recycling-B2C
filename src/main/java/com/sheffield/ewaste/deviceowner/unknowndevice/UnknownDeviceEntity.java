@@ -41,4 +41,5 @@ public class UnknownDeviceEntity {
 
     @CreationTimestamp
     private LocalDateTime createdAt;
+
 }
