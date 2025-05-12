@@ -27,9 +27,9 @@ public class EmailService {
 
         try {
             mailSender.send(message);
-            System.out.println("✅ Email successfully sent to: " + content.getEmailTo());
+            System.out.println("Email successfully sent to: " + content.getEmailTo());
         } catch (Exception e) {
-            System.err.println("❌ Failed to send email to " + content.getEmailTo());
+            System.err.println("Failed to send email to " + content.getEmailTo());
             e.printStackTrace();
         }
     }
