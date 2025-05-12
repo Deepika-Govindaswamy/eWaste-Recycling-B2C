@@ -26,13 +26,13 @@ public class DataRetrivalService {
         
         switch (dataType) {
             case "Full Backup":
-                price += 10.0f;
+                price += 60.0f;
                 break;
             case "Files":
-                price += 15.0f;
+                price += 10.0f;
                 break;
             case "Media":
-                price += 60.0f;
+                price += 15.0f;
                 break;
             default:
                 break;
