@@ -37,7 +37,7 @@ class AuthControllerTest {
     void setUp() {
         mockMvc = MockMvcBuilders
                 .standaloneSetup(controller)
-                .apply(SecurityMockMvcConfigurers.springSecurity())  // 启用安全过滤
+                .apply(SecurityMockMvcConfigurers.springSecurity())
                 .build();
     }
 

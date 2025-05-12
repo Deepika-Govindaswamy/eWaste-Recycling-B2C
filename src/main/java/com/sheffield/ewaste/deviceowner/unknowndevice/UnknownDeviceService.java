@@ -75,7 +75,7 @@ public class UnknownDeviceService {
     private String generateOrderNumber() {
         String prefix = "UNK";
         String datePart = LocalDate.now().format(DateTimeFormatter.ofPattern("yyyyMMdd"));
-        String uuidPart = UUID.randomUUID().toString().substring(0, 6).toUpperCase(); // 简短一点
+        String uuidPart = UUID.randomUUID().toString().substring(0, 6).toUpperCase();
         return prefix + datePart + uuidPart;
     }
 }

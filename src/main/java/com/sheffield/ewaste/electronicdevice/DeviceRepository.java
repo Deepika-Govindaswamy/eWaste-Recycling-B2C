@@ -12,6 +12,4 @@ public interface DeviceRepository
 
     List<DeviceEntity> findByDeviceOwner_DeviceOwnerId(Integer deviceOwnerId);
     Optional<DeviceEntity> findByOrderNumber(String orderNumber);
-
-// findByDeviceId can be omitted, JpaRepository already provides findById(Integer)
 }
