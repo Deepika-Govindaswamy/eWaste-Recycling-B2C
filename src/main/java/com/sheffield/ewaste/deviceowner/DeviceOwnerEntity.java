@@ -35,8 +35,8 @@ public class DeviceOwnerEntity {
     @Column(unique = true)
     private String email;
 
-    @Size(min = 6, message = "Password must be at least 6 characters long")
-    @NotBlank(message = "Password is required")
+    @NotBlank(message = "Password is required", groups = PasswordRequiredGroup.class)
+    @Size(min = 6, message = "Password must be at least 6 characters long", groups = PasswordRequiredGroup.class)
     private String password;
 
     private Boolean state = true;

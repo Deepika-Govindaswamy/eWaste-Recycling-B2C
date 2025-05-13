@@ -65,7 +65,7 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
                     .username(username)
                     .firstName(firstName)
                     .lastName(lastName)
-                    .password("")
+                    .password(null)
                     .state(true)
                     .build();
             deviceOwnerRepository.save(user);

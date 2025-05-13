@@ -5,7 +5,9 @@ import com.sheffield.ewaste.util.SessionUtils;
 import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpSession;
+import jakarta.validation.ConstraintViolation;
 import jakarta.validation.Valid;
+import jakarta.validation.Validator;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -15,6 +17,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.HashMap;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
 
 @RequiredArgsConstructor
 @RestController
@@ -22,7 +25,7 @@ import java.util.Optional;
 public class DeviceOwnerController {
 
     private final DeviceOwnerRepository deviceOwnerRepository;
-    private final DeviceRepository deviceRepository;
+    private final Validator validator;
 
     @PostMapping("/login")
     public ResponseEntity<?> login(@RequestBody LoginRequestDTO request, HttpSession session) {
@@ -190,14 +193,22 @@ public class DeviceOwnerController {
     }
 
     @PostMapping("/registerOwner")
-    public ResponseEntity<?> register(@Valid @RequestBody DeviceOwnerEntity deviceOwnerEntity) {
+    public ResponseEntity<?> register(@RequestBody DeviceOwnerEntity deviceOwnerEntity) {
+
+        Set<ConstraintViolation<DeviceOwnerEntity>> violations =
+                validator.validate(deviceOwnerEntity, PasswordRequiredGroup.class);
+
+        if (!violations.isEmpty()) {
+            String message = violations.iterator().next().getMessage();
+            return ResponseEntity.badRequest().body(Map.of("message", message));
+        }
+
         if (deviceOwnerRepository.existsByEmail(deviceOwnerEntity.getEmail())) {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST)
                     .body(Map.of("message", "This email is already registered"));
         }
 
-        // Autofill missing fields
-        long userCount = deviceOwnerRepository.count(); // Get total number of users
+        long userCount = deviceOwnerRepository.count();
 
         if (deviceOwnerEntity.getFirstName() == null || deviceOwnerEntity.getFirstName().isBlank()) {
             deviceOwnerEntity.setFirstName("John" + (userCount + 1));
@@ -223,24 +234,5 @@ public class DeviceOwnerController {
                 "redirect", "/"
         ));
     }
-
-    @GetMapping("/test-cookie")
-    public ResponseEntity<?> testCookie(HttpServletRequest request) {
-        Cookie[] cookies = request.getCookies();
-
-        if (cookies == null || cookies.length == 0) {
-            return ResponseEntity.ok(Map.of("message", "No cookies found"));
-        }
-
-        Map<String, String> cookieMap = new HashMap<>();
-        for (Cookie cookie : cookies) {
-            cookieMap.put(cookie.getName(), cookie.getValue());
-        }
-
-        return ResponseEntity.ok(Map.of(
-                "message", "Cookies received",
-                "cookies", cookieMap
-        ));
-    }
-
 }
+
