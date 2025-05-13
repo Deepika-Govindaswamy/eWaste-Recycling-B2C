@@ -8,7 +8,6 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
-import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
 
@@ -32,33 +31,34 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
             return;
         }
 
-        OAuth2User oauthUser = oauthToken.getPrincipal();
-        Map<String, Object> attrs = oauthUser.getAttributes();
+        Map<String, Object> attributes = oauthToken.getPrincipal().getAttributes();
         String registrationId = oauthToken.getAuthorizedClientRegistrationId();
 
         String email = null;
-        String username = "";
-        String firstName = "";
-        String lastName = "";
+        String username;
+        String firstName;
+        String lastName;
+
         long count = deviceOwnerRepository.count() + 1;
 
         if ("google".equalsIgnoreCase(registrationId)) {
-            email = (String) attrs.get("email");
-            username = email != null && email.contains("@")
-                    ? email.substring(0, email.indexOf("@"))
-                    : "google_user_" + count;
-            firstName = "Bruce" + count;
-            lastName = "Wayne" + count;
+            email = (String) attributes.get("email");
+            username = email != null && email.contains("@") ? email.substring(0, email.indexOf("@")) : "google_user_" + count;
         } else if ("github".equalsIgnoreCase(registrationId)) {
-            String githubLogin = (String) attrs.getOrDefault("login", "github_user_" + count);
-            String githubId = String.valueOf(attrs.getOrDefault("id", System.currentTimeMillis()));
+            String githubLogin = (String) attributes.getOrDefault("login", "github_user_" + count);
+            String githubId = String.valueOf(attributes.getOrDefault("id", System.currentTimeMillis()));
             email = "github_" + githubId + "@github.fake";
             username = githubLogin;
-            firstName = "Bruce" + count;
-            lastName = "Wayne" + count;
+        } else {
+            response.sendRedirect("/login?error");
+            return;
         }
 
+        firstName = "Bruce" + count;
+        lastName = "Wayne" + count;
+
         DeviceOwnerEntity user = deviceOwnerRepository.findByEmail(email).orElse(null);
+
         if (user == null) {
             user = DeviceOwnerEntity.builder()
                     .email(email)
@@ -69,15 +69,14 @@ public class OAuth2SuccessHandler implements AuthenticationSuccessHandler {
                     .state(true)
                     .build();
             deviceOwnerRepository.save(user);
-            log.info("New OAuth2 user saved: {}", user);
+            log.info("New OAuth user created: {}", email);
         } else {
-            log.info("OAuth2 user already exists: {}", email);
+            log.info("OAuth user login: {}", email);
         }
+
         HttpSession session = request.getSession();
         session.setAttribute("userId", user.getDeviceOwnerId());
         session.setAttribute("username", user.getUsername());
-        session.setAttribute("firstName", user.getFirstName());
-        session.setAttribute("lastName", user.getLastName());
 
         response.sendRedirect("https://ewaste.cc");
     }

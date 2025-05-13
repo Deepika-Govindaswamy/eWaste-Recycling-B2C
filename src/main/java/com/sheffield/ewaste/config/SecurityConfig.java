@@ -30,7 +30,7 @@ public class SecurityConfig {
                                 "/uploads/**",
                                 "/file/**"
                         ).permitAll()
-                        .anyRequest().permitAll()
+                        .anyRequest().authenticated()
                 )
                 .oauth2Login(oauth2 -> oauth2
                         .successHandler(oAuth2SuccessHandler)
