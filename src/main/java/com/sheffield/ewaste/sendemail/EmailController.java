@@ -26,7 +26,7 @@ public class EmailController {
     public ResponseEntity<?> sendSecureLink(@RequestParam String email,
                                             @RequestParam String orderNumber) {
 
-        String link = "https://ewaste.cc/mobile-order-detail" + orderNumber;
+        String link = "https://ewaste.cc/mobile-order-detail?orderId=" + orderNumber;
 
         EmailContent secureEmail = EmailContent.secureLink(email, link);
         emailService.sendEmail(secureEmail);
