@@ -8,6 +8,17 @@
 |      Wenhu Yang      |
 |     Ziteng Zhao      | 
 
+
+# How to run the code:
+
+## The online address is:
+User side: https://ewaste.cc
+Administrator side: https://admin.ewaste.cc
+API address: http://api.ewaste.cc:8081 (Not directly accessible, use API connection only)
+API documentation: http://api.ewaste.cc:8081/swagger-ui.html
+
+## For deployment, please refer to the Setup Guide section of the report.
+
 # eWaste Recycling and Data Processing System - Development Plan 
 **2025/03/05 JIALIN LI**
 
