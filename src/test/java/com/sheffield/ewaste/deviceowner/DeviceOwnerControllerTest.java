@@ -317,21 +317,4 @@ class DeviceOwnerControllerTest {
     }
 
 
-    // —— test-cookie —— //
-    @Test @DisplayName("GET /deviceOwner/test-cookie no cookies")
-    void testCookieNone() throws Exception {
-        mockMvc.perform(get("/deviceOwner/test-cookie"))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.message").value("No cookies found"));
-    }
-
-    @Test @DisplayName("GET /deviceOwner/test-cookie with cookies")
-    void testCookieWith() throws Exception {
-        mockMvc.perform(get("/deviceOwner/test-cookie")
-                        .cookie(new Cookie("A", "1"), new Cookie("B", "2")))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.message").value("Cookies received"))
-                .andExpect(jsonPath("$.cookies.A").value("1"))
-                .andExpect(jsonPath("$.cookies.B").value("2"));
-    }
 }

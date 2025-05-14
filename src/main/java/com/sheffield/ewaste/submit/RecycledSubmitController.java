@@ -17,6 +17,7 @@ public class RecycledSubmitController {
      * POST /api/recycle-orders/qr/{id}/confirm
      * Only generate orderNumber and set status to IN_PROGRESS
      */
+
     @PostMapping("/{id}/confirm")
     public ResponseEntity<RecycleOrderDTO> confirmQRCode(@PathVariable("id") Integer deviceId) {
         RecycleOrderDTO dto = recycledSubmitService.submitQRCode(deviceId);
