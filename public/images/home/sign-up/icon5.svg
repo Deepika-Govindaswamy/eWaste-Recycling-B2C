@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<svg version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="172px" height="206px" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path d="M 0 0  L 108 0  L 108 132  L 0 132  Z " fill-rule="evenodd" fill="black" id="path42" />
+    <clipPath id="clip43">
+      <use xlink:href="#path42" />
+    </clipPath>
+    <defs node-id="13"></defs>
+    <g node-id="15">
+      <path d="M 70.20 5.90 L 94.30 19.80 L 96.70 21.50 L 98.70 23.40 L 100.20 25.70 L 101.40 28.20 L 102.10 30.80 L 102.30 33.50 L 102.10 36.30 L 101.40 39.00 L 100.20 41.60 L 56.00 118.20 L 54.30 120.60 L 52.30 122.60 L 50.00 124.10 L 47.50 125.30 L 44.90 126.00 L 42.20 126.20 L 39.40 126.00 L 36.80 125.30 L 34.10 124.10 L 10.00 110.20 L 70.20 5.90 Z" fill="#2cccff" fill-rule="nonzero" group-id="1" id="矩形_2379" node-id="4" stroke="none" target-height="120.299995" target-width="92.3" target-x="10" target-y="5.9" />
+      <g node-id="17">
+        <path d="M 58.20 89.20 L 56.10 91.80 L 54.80 92.70 L 52.50 93.60 L 50.20 93.90 L 48.50 93.80 L 45.40 92.70 L 42.90 90.50 L 41.90 89.20 L 41.00 87.00 L 40.70 84.60 L 41.30 81.40 L 42.00 79.80 L 44.10 77.30 L 45.50 76.40 L 47.70 75.50 L 50.10 75.20 L 51.70 75.30 L 54.80 76.40 L 57.30 78.60 L 58.30 79.90 L 59.20 82.10 L 59.50 84.50 L 59.40 86.10 L 58.20 89.20 Z" fill="#45304f" fill-rule="nonzero" group-id="1,3" id="椭圆_302" node-id="5" stroke="none" target-height="18.700005" target-width="18.8" target-x="40.7" target-y="75.2" />
+      </g>
+      <g node-id="18">
+        <path d="M 83.10 36.80 L 82.30 37.80 L 80.30 39.00 L 77.90 39.00 L 76.70 38.50 L 75.00 36.80 L 74.30 34.40 L 74.50 33.30 L 75.00 32.10 L 76.70 30.30 L 79.00 29.70 L 81.40 30.40 L 82.40 31.20 L 83.60 33.20 L 83.60 35.60 L 83.10 36.80 Z" fill="#45304f" fill-rule="nonzero" group-id="1,4" id="椭圆_303" node-id="6" stroke="none" target-height="9.299999" target-width="9.299995" target-x="74.3" target-y="29.7" />
+      </g>
+      <g node-id="19">
+        <path d="M 73.70 53.00 L 72.90 54.00 L 70.90 55.20 L 68.50 55.20 L 67.30 54.70 L 65.60 53.00 L 65.00 50.70 L 65.10 49.50 L 65.60 48.30 L 67.30 46.60 L 69.60 46.00 L 72.00 46.60 L 73.00 47.40 L 74.20 49.50 L 74.20 51.80 L 73.70 53.00 Z" fill="#45304f" fill-rule="nonzero" group-id="1,5" id="椭圆_304" node-id="7" stroke="none" target-height="9.200001" target-width="9.199997" target-x="65" target-y="46" />
+      </g>
+      <g node-id="20">
+        <path d="M 33.00 101.70 L 32.20 102.70 L 30.10 103.90 L 27.70 103.90 L 26.50 103.40 L 25.50 102.70 L 24.40 100.60 L 24.30 98.20 L 24.80 97.00 L 25.60 96.00 L 27.70 94.90 L 30.00 94.80 L 31.20 95.30 L 32.20 96.10 L 33.40 98.20 L 33.40 100.50 L 33.00 101.70 Z" fill="#45304f" fill-rule="nonzero" group-id="1,6" id="椭圆_307" node-id="8" stroke="none" target-height="9.099998" target-width="9.100002" target-x="24.3" target-y="94.8" />
+      </g>
+      <g node-id="21">
+        <path d="M 68.90 39.40 L 68.10 40.40 L 66.10 41.60 L 63.70 41.60 L 62.50 41.10 L 60.80 39.40 L 60.20 37.10 L 60.30 35.90 L 60.80 34.70 L 62.50 33.00 L 64.80 32.40 L 67.20 33.00 L 68.20 33.80 L 69.40 35.90 L 69.40 38.20 L 68.90 39.40 Z" fill="#45304f" fill-rule="nonzero" group-id="1,7" id="椭圆_305" node-id="9" stroke="none" target-height="9.199997" target-width="9.200001" target-x="60.2" target-y="32.4" />
+      </g>
+      <path d="M 87.90 50.40 L 87.10 51.40 L 85.00 52.60 L 82.70 52.60 L 81.50 52.10 L 79.70 50.40 L 79.10 48.00 L 79.30 46.90 L 79.80 45.70 L 81.50 43.90 L 83.80 43.30 L 86.20 44.00 L 87.20 44.80 L 88.40 46.80 L 88.40 49.20 L 87.90 50.40 Z" fill="#45304f" fill-rule="nonzero" group-id="1,8" id="椭圆_306" node-id="10" stroke="none" target-height="9.299999" target-width="9.300003" target-x="79.1" target-y="43.3" />
+    </g>
+    <path d="M 71.10 6.30 L 10.80 110.60 L 7.40 107.70 L 6.20 105.90 L 4.80 101.90 L 4.70 97.60 L 6.30 93.50 L 54.00 10.80 L 55.30 9.00 L 58.60 6.20 L 62.60 4.80 L 66.90 4.70 L 71.10 6.30 Z" fill="#45304f" fill-rule="nonzero" group-id="2" id="矩形_2379-2" node-id="11" stroke="none" target-height="105.9" target-width="66.4" target-x="4.7" target-y="4.7" />
+    <filter x="-50.00%" y="-50.00%" width="200.00%" height="200.00%" filterUnits="objectBoundingBox" color-interpolation-filters="sRGB" id="Filter44">
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 1 0  " in="SourceGraphic" />
+    </filter>
+  </defs>
+  <g transform="matrix(1 0 0 1 -1727 -8023 )">
+    <g transform="matrix(1.4074074074074074 0 0 1.4074074074074074 1732 8028.111111111111 )" clip-path="url(#clip43)" filter="url(#Filter44)">
+      <g node-id="15">
+        <path d="M 70.20 5.90 L 94.30 19.80 L 96.70 21.50 L 98.70 23.40 L 100.20 25.70 L 101.40 28.20 L 102.10 30.80 L 102.30 33.50 L 102.10 36.30 L 101.40 39.00 L 100.20 41.60 L 56.00 118.20 L 54.30 120.60 L 52.30 122.60 L 50.00 124.10 L 47.50 125.30 L 44.90 126.00 L 42.20 126.20 L 39.40 126.00 L 36.80 125.30 L 34.10 124.10 L 10.00 110.20 L 70.20 5.90 Z" fill="#2cccff" fill-rule="nonzero" group-id="1" id="矩形_2379" node-id="4" stroke="none" target-height="120.299995" target-width="92.3" target-x="10" target-y="5.9" />
+        <g node-id="17">
+          <path d="M 58.20 89.20 L 56.10 91.80 L 54.80 92.70 L 52.50 93.60 L 50.20 93.90 L 48.50 93.80 L 45.40 92.70 L 42.90 90.50 L 41.90 89.20 L 41.00 87.00 L 40.70 84.60 L 41.30 81.40 L 42.00 79.80 L 44.10 77.30 L 45.50 76.40 L 47.70 75.50 L 50.10 75.20 L 51.70 75.30 L 54.80 76.40 L 57.30 78.60 L 58.30 79.90 L 59.20 82.10 L 59.50 84.50 L 59.40 86.10 L 58.20 89.20 Z" fill="#45304f" fill-rule="nonzero" group-id="1,3" id="椭圆_302" node-id="5" stroke="none" target-height="18.700005" target-width="18.8" target-x="40.7" target-y="75.2" />
+        </g>
+        <g node-id="18">
+          <path d="M 83.10 36.80 L 82.30 37.80 L 80.30 39.00 L 77.90 39.00 L 76.70 38.50 L 75.00 36.80 L 74.30 34.40 L 74.50 33.30 L 75.00 32.10 L 76.70 30.30 L 79.00 29.70 L 81.40 30.40 L 82.40 31.20 L 83.60 33.20 L 83.60 35.60 L 83.10 36.80 Z" fill="#45304f" fill-rule="nonzero" group-id="1,4" id="椭圆_303" node-id="6" stroke="none" target-height="9.299999" target-width="9.299995" target-x="74.3" target-y="29.7" />
+        </g>
+        <g node-id="19">
+          <path d="M 73.70 53.00 L 72.90 54.00 L 70.90 55.20 L 68.50 55.20 L 67.30 54.70 L 65.60 53.00 L 65.00 50.70 L 65.10 49.50 L 65.60 48.30 L 67.30 46.60 L 69.60 46.00 L 72.00 46.60 L 73.00 47.40 L 74.20 49.50 L 74.20 51.80 L 73.70 53.00 Z" fill="#45304f" fill-rule="nonzero" group-id="1,5" id="椭圆_304" node-id="7" stroke="none" target-height="9.200001" target-width="9.199997" target-x="65" target-y="46" />
+        </g>
+        <g node-id="20">
+          <path d="M 33.00 101.70 L 32.20 102.70 L 30.10 103.90 L 27.70 103.90 L 26.50 103.40 L 25.50 102.70 L 24.40 100.60 L 24.30 98.20 L 24.80 97.00 L 25.60 96.00 L 27.70 94.90 L 30.00 94.80 L 31.20 95.30 L 32.20 96.10 L 33.40 98.20 L 33.40 100.50 L 33.00 101.70 Z" fill="#45304f" fill-rule="nonzero" group-id="1,6" id="椭圆_307" node-id="8" stroke="none" target-height="9.099998" target-width="9.100002" target-x="24.3" target-y="94.8" />
+        </g>
+        <g node-id="21">
+          <path d="M 68.90 39.40 L 68.10 40.40 L 66.10 41.60 L 63.70 41.60 L 62.50 41.10 L 60.80 39.40 L 60.20 37.10 L 60.30 35.90 L 60.80 34.70 L 62.50 33.00 L 64.80 32.40 L 67.20 33.00 L 68.20 33.80 L 69.40 35.90 L 69.40 38.20 L 68.90 39.40 Z" fill="#45304f" fill-rule="nonzero" group-id="1,7" id="椭圆_305" node-id="9" stroke="none" target-height="9.199997" target-width="9.200001" target-x="60.2" target-y="32.4" />
+        </g>
+        <path d="M 87.90 50.40 L 87.10 51.40 L 85.00 52.60 L 82.70 52.60 L 81.50 52.10 L 79.70 50.40 L 79.10 48.00 L 79.30 46.90 L 79.80 45.70 L 81.50 43.90 L 83.80 43.30 L 86.20 44.00 L 87.20 44.80 L 88.40 46.80 L 88.40 49.20 L 87.90 50.40 Z" fill="#45304f" fill-rule="nonzero" group-id="1,8" id="椭圆_306" node-id="10" stroke="none" target-height="9.299999" target-width="9.300003" target-x="79.1" target-y="43.3" />
+      </g>
+      <path d="M 71.10 6.30 L 10.80 110.60 L 7.40 107.70 L 6.20 105.90 L 4.80 101.90 L 4.70 97.60 L 6.30 93.50 L 54.00 10.80 L 55.30 9.00 L 58.60 6.20 L 62.60 4.80 L 66.90 4.70 L 71.10 6.30 Z" fill="#45304f" fill-rule="nonzero" group-id="2" id="矩形_2379-2" node-id="11" stroke="none" target-height="105.9" target-width="66.4" target-x="4.7" target-y="4.7" />
+    </g>
+  </g>
+  <style>svg { filter: drop-shadow(5px 5px 5px rgba(0, 0, 0, 0.34901960784313724)); }</style>
+</svg>
