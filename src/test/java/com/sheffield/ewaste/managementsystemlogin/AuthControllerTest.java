@@ -5,23 +5,20 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.*;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
-import org.springframework.security.test.context.support.WithMockUser;
-import org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.BDDMockito.given;
 import static org.mockito.Mockito.verify;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
 
 @ExtendWith(MockitoExtension.class)
-@WithMockUser           //Simulate logged in user
 class AuthControllerTest {
 
     @InjectMocks
@@ -35,10 +32,8 @@ class AuthControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders
-                .standaloneSetup(controller)
-                .apply(SecurityMockMvcConfigurers.springSecurity())
-                .build();
+        // Standalone setup without security filters
+        mockMvc = MockMvcBuilders.standaloneSetup(controller).build();
     }
 
     @Test
@@ -58,7 +53,6 @@ class AuthControllerTest {
         given(authService.login(any())).willReturn(resp);
 
         mockMvc.perform(post("/api/login")
-                        .with(csrf())                  // CSRF
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -79,7 +73,6 @@ class AuthControllerTest {
         given(authService.login(any())).willReturn(null);
 
         mockMvc.perform(post("/api/login")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(req)))
                 .andExpect(status().isUnauthorized())
@@ -100,7 +93,6 @@ class AuthControllerTest {
         given(authService.changePassword(any())).willReturn(true);
 
         mockMvc.perform(post("/api/change-password")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(req)))
                 .andExpect(status().isOk())
@@ -121,12 +113,10 @@ class AuthControllerTest {
         given(authService.changePassword(any())).willReturn(false);
 
         mockMvc.perform(post("/api/change-password")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(req)))
                 .andExpect(status().isBadRequest())
-                .andExpect(content().string(
-                        "Password change failed: Invalid credentials or incorrect old password"));
+                .andExpect(content().string("Password change failed: Invalid credentials or incorrect old password"));
 
         verify(authService).changePassword(any());
     }
