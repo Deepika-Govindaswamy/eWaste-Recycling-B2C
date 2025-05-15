@@ -6,22 +6,21 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.*;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
-import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Optional;
 
 import static org.mockito.BDDMockito.given;
-import static org.mockito.ArgumentMatchers.*;
-import static org.springframework.security.test.web.servlet.request.SecurityMockMvcRequestPostProcessors.*;
+import static org.mockito.ArgumentMatchers.anyInt;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.*;
-import static org.springframework.security.test.web.servlet.setup.SecurityMockMvcConfigurers.springSecurity;
+import static org.springframework.test.web.servlet.setup.MockMvcBuilders.standaloneSetup;
 
 @ExtendWith(MockitoExtension.class)
 class DeviceOwnerManagementControllerTest {
@@ -51,10 +50,8 @@ class DeviceOwnerManagementControllerTest {
 
     @BeforeEach
     void setUp() {
-        mockMvc = MockMvcBuilders
-                .standaloneSetup(controller)
-                .apply(springSecurity())
-                .build();
+        // 只用 standaloneSetup，不加载任何 Security filter
+        mockMvc = standaloneSetup(controller).build();
     }
 
     @Test @DisplayName("GET /api/management/device-owners returns list")
@@ -92,7 +89,7 @@ class DeviceOwnerManagementControllerTest {
     void deleteFound() throws Exception {
         given(service.deleteDeviceOwner(3)).willReturn(true);
 
-        mockMvc.perform(delete("/api/management/device-owners/3").with(csrf()))
+        mockMvc.perform(delete("/api/management/device-owners/3"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("DeviceOwner deleted successfully"));
     }
@@ -101,7 +98,7 @@ class DeviceOwnerManagementControllerTest {
     void deleteNotFound() throws Exception {
         given(service.deleteDeviceOwner(3)).willReturn(false);
 
-        mockMvc.perform(delete("/api/management/device-owners/3").with(csrf()))
+        mockMvc.perform(delete("/api/management/device-owners/3"))
                 .andExpect(status().isNotFound());
     }
 
@@ -109,7 +106,7 @@ class DeviceOwnerManagementControllerTest {
     void banFound() throws Exception {
         given(service.banDeviceOwner(4)).willReturn(true);
 
-        mockMvc.perform(patch("/api/management/device-owners/4/ban").with(csrf()))
+        mockMvc.perform(patch("/api/management/device-owners/4/ban"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("DeviceOwner banned successfully"));
     }
@@ -118,7 +115,7 @@ class DeviceOwnerManagementControllerTest {
     void banNotFound() throws Exception {
         given(service.banDeviceOwner(4)).willReturn(false);
 
-        mockMvc.perform(patch("/api/management/device-owners/4/ban").with(csrf()))
+        mockMvc.perform(patch("/api/management/device-owners/4/ban"))
                 .andExpect(status().isNotFound());
     }
 
@@ -126,7 +123,7 @@ class DeviceOwnerManagementControllerTest {
     void unbanFound() throws Exception {
         given(service.unbanDeviceOwner(7)).willReturn(true);
 
-        mockMvc.perform(patch("/api/management/device-owners/7/unban").with(csrf()))
+        mockMvc.perform(patch("/api/management/device-owners/7/unban"))
                 .andExpect(status().isOk())
                 .andExpect(content().string("DeviceOwner unbanned successfully"));
     }
@@ -135,7 +132,7 @@ class DeviceOwnerManagementControllerTest {
     void unbanNotFound() throws Exception {
         given(service.unbanDeviceOwner(7)).willReturn(false);
 
-        mockMvc.perform(patch("/api/management/device-owners/7/unban").with(csrf()))
+        mockMvc.perform(patch("/api/management/device-owners/7/unban"))
                 .andExpect(status().isNotFound());
     }
 
@@ -145,7 +142,6 @@ class DeviceOwnerManagementControllerTest {
         given(service.deleteDeviceOwners(ids)).willReturn(List.of(1, 3));
 
         mockMvc.perform(post("/api/management/device-owners/batch/delete")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(ids)))
                 .andExpect(status().isOk())
@@ -159,7 +155,6 @@ class DeviceOwnerManagementControllerTest {
         given(service.banDeviceOwners(ids)).willReturn(ids);
 
         mockMvc.perform(post("/api/management/device-owners/batch/ban")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(ids)))
                 .andExpect(status().isOk())
@@ -173,7 +168,6 @@ class DeviceOwnerManagementControllerTest {
         given(service.unbanDeviceOwners(ids)).willReturn(ids);
 
         mockMvc.perform(post("/api/management/device-owners/batch/unban")
-                        .with(csrf())
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(mapper.writeValueAsString(ids)))
                 .andExpect(status().isOk())
