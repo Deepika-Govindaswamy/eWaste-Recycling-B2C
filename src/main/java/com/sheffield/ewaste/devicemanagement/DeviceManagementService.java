@@ -297,6 +297,11 @@ public class DeviceManagementService {
 
             Float price = Float.parseFloat(parts[5]);
 
+            boolean exist = deviceRepository
+                    .findByTypeAndBrandAndNameAndStorageAndColorAndPrice(type, brand, name, storage, color, price)
+                    .isPresent();
+            if (exist) continue;
+
             MarketDeviceEntity device = new MarketDeviceEntity();
             device.setType(type);
             device.setBrand(brand);
@@ -313,6 +318,20 @@ public class DeviceManagementService {
         }
 
         return "Batch creation of devices is successful.";
+    }
+
+    /**
+     * Find devices by name
+     * @param staffId
+     * @param deviceName
+     * @return list of Market Device
+     */
+    public List<MarketDeviceEntity> searchDeviceByName(String staffId, String deviceName) {
+        if (validateStaff(staffId) == null) {
+            return new ArrayList<>();
+        }
+
+        return deviceRepository.findByNameContainingIgnoreCase(deviceName);
     }
 
 } 

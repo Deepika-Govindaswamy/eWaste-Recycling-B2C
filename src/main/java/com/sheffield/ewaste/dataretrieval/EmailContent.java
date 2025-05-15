@@ -33,17 +33,15 @@ public class EmailContent {
     public String emailContent() {
         return String.format("Dear Customer,%n%n" +
                         "Thank you for using our data retrieval service.%n%n" +
-                        "Your subscribed data duration: %s%n" +
-                        "Data storage type: %s%n" +
-                        "Data storage capacity: %s%n" +
-                        "Payment amount: £%s%n%n" +
-                        "You can access your data at: %s%n%n" +
-                        "Best regards,%n" +
-                        "eWaste Team",
-                dataDuration, dataType, dataSize, chargeAmount, secureLink);
+                        "Your subscribed data duration is : %s,%n" +
+                        "Data storage type: %s,%n" +
+                        "Data storage capacity: %s.%n%n" +
+//                        "You can access it from : %s.%n%n" +
+                        "Best regards,%neWaste Team",
+                dataDuration, dataType, dataSize, secureLink);
     }
 
     public String emailSubject() {
-        return "Payment confirmation - Data Retrieval Service";
+        return "Payment of of data retrieval success.";
     }
 }

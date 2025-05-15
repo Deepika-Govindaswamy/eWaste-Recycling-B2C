@@ -2,6 +2,9 @@ package com.sheffield.ewaste.deviceowner;
 
 import com.sheffield.ewaste.electronicdevice.DeviceEntity;
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.hibernate.annotations.CreationTimestamp;
 
@@ -14,7 +17,7 @@ import java.util.List;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Table (name = "Device_Owner")
+@Table(name = "device_owner")
 public class DeviceOwnerEntity {
 
     @Id
@@ -27,9 +30,14 @@ public class DeviceOwnerEntity {
 
     private String username;
 
-    private String password;
-
+    @Email(message = "Invalid email format")
+    @NotBlank(message = "Email is required")
+    @Column(unique = true)
     private String email;
+
+    @NotBlank(message = "Password is required", groups = PasswordRequiredGroup.class)
+    @Size(min = 6, message = "Password must be at least 6 characters long", groups = PasswordRequiredGroup.class)
+    private String password;
 
     private Boolean state = true;
 

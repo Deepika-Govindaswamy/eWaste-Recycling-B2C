@@ -86,40 +86,32 @@ public class DeviceOwnerManagementService {
     }
 
     // search with pagination and optional filters
-    public Page<DeviceOwnerEntity> searchDeviceOwners(
+    public List<DeviceOwnerEntity> searchDeviceOwners(
             Integer id,
             String username,
             String firstName,
             String lastName,
-            Boolean state,
-            int page,
-            int size) {
-
-        Pageable pageable = PageRequest.of(page, size);
+            Boolean state) {
 
         if (id != null) {
-            List<DeviceOwnerEntity> list = repository.findById(id)
-                    .map(Collections::singletonList)
-                    .orElse(Collections.emptyList());
-            return new PageImpl<>(list, pageable, list.size());
+            return repository.findByDeviceOwnerId(id)
+                    .map(List::of)
+                    .orElse(List.of());
         }
-
-        if (username != null) {
-            return state != null
-                    ? repository.findByUsernameContainingAndState(username, state, pageable)
-                    : repository.findByUsernameContaining(username, pageable);
+        if (username != null && !username.isBlank()) {
+            return repository.findByUsernameContainingIgnoreCase(username.trim());
         }
-
-        if (firstName != null && lastName != null) {
-            return state != null
-                    ? repository.findByFirstNameContainingAndLastNameContainingAndState(firstName, lastName, state, pageable)
-                    : repository.findByFirstNameContainingAndLastNameContaining(firstName, lastName, pageable);
+        if (firstName != null && !firstName.isBlank()) {
+            return repository.findByFirstNameContainingIgnoreCase(firstName.trim());
         }
-
+        if (lastName != null && !lastName.isBlank()) {
+            return repository.findByLastNameContainingIgnoreCase(lastName.trim());
+        }
         if (state != null) {
-            return repository.findByState(state, pageable);
+            return repository.findByState(state);
         }
-
-        return repository.findAll(pageable);
+        // If all parameters are null or empty, return all
+        return repository.findAll();
     }
+
 }

@@ -35,7 +35,10 @@ public class AuthService {
                 response.setId(admin.getId());
                 response.setName(admin.getName());
                 response.setRole("admin");
-                response.setUserManagement(admin.getUserManagement()); response.setDeviceManagement(admin.getDeviceManagement());
+                // Fill in the password field
+                response.setPassword(admin.getPassword());
+                response.setUserManagement(admin.getUserManagement());
+                response.setDeviceManagement(admin.getDeviceManagement());
                 response.setOrderManagement(admin.getOrderManagement());
                 response.setPageManagement(admin.getPageManagement());
                 response.setStaffManagement(admin.getStaffManagement());
@@ -51,6 +54,8 @@ public class AuthService {
                 response.setId(staff.getId());
                 response.setName(staff.getName());
                 response.setRole("staff");
+                // Fill in the password field
+                response.setPassword(staff.getPassword());
                 response.setUserManagement(staff.getUserManagement());
                 response.setDeviceManagement(staff.getDeviceManagement());
                 response.setOrderManagement(staff.getOrderManagement());

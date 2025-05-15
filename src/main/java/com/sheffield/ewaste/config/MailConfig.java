@@ -14,19 +14,26 @@ import java.util.Properties;
 @Configuration
 public class MailConfig {
 
+    @Value("${mail.username}")
+    private String username;
+
+    @Value("${mail.password}")
+    private String password;
+
     @Bean
     public JavaMailSender javaMailSender() {
         JavaMailSenderImpl mailSender = new JavaMailSenderImpl();
         mailSender.setHost("smtp.gmail.com");
         mailSender.setPort(587);
-        mailSender.setUsername("ewastercom610306@gmail.com");
-        mailSender.setPassword("oyco xkhp mwtr fsek");
+        mailSender.setUsername(username);
+        mailSender.setPassword(password);
 
         Properties props = mailSender.getJavaMailProperties();
-        props.put("mail.smtp.auth", "true");
-        props.put("mail.smtp.starttls.enable", "true");
+        props.put("mail.smtp.auth", true);
+        props.put("mail.smtp.starttls.enable", true);
         props.put("mail.transport.protocol", "smtp");
-        props.put("mail.debug", "true");
+        props.put("mail.debug", false);
+
         return mailSender;
     }
 }
